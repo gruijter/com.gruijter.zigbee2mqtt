@@ -26,7 +26,7 @@ import { Z2MDevice, Z2MGroup } from '../../types';
 import Zigbee2MQTTDevice from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeGroup extends Zigbee2MQTTDevice {
-  eventListenerGroupListUpdate: any;
+  listUpdateEvent = 'grouplistupdate';
 
   getDeviceInfo() {
     if (!this.bridge || !this.bridge.devices || !this.bridge.groups) {
@@ -51,21 +51,6 @@ module.exports = class ZigbeeGroup extends Zigbee2MQTTDevice {
   async onInit() {
     this.zigbee2MqttType = 'Group';
     await super.onInit();
-  }
-
-  // register homey event listeners
-  async registerHomeyEventListeners() {
-    if (this.eventListenerGroupListUpdate) this.homey.removeListener('grouplistupdate', this.eventListenerGroupListUpdate);
-    this.eventListenerGroupListUpdate = () => {
-      this.checkChangedOrDeleted().catch((error) => this.error(error));
-    };
-    this.homey.on('grouplistupdate', this.eventListenerGroupListUpdate);
-    await super.registerHomeyEventListeners();
-  }
-
-  destroyListeners() {
-    super.destroyListeners();
-    if (this.eventListenerGroupListUpdate) this.homey.removeListener('grouplistupdate', this.eventListenerGroupListUpdate);
   }
 
 };

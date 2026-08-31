@@ -26,7 +26,7 @@ import { Z2MDevice } from '../../types';
 import Zigbee2MQTTDevice from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
-  eventListenerDeviceListUpdate: any;
+  listUpdateEvent = 'devicelistupdate';
 
   getDeviceInfo() {
     if (!this.bridge || !this.bridge.devices) {
@@ -51,21 +51,6 @@ module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
   async onInit() {
     this.zigbee2MqttType = 'Device';
     await super.onInit();
-  }
-
-  // register homey event listeners
-  async registerHomeyEventListeners() {
-    if (this.eventListenerDeviceListUpdate) this.homey.removeListener('devicelistupdate', this.eventListenerDeviceListUpdate);
-    this.eventListenerDeviceListUpdate = () => {
-      this.checkChangedOrDeleted().catch((error) => this.error(error));
-    };
-    this.homey.on('devicelistupdate', this.eventListenerDeviceListUpdate);
-    await super.registerHomeyEventListeners();
-  }
-
-  destroyListeners() {
-    super.destroyListeners();
-    if (this.eventListenerDeviceListUpdate) this.homey.removeListener('devicelistupdate', this.eventListenerDeviceListUpdate);
   }
 
 };

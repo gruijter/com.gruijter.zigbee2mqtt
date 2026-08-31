@@ -57,6 +57,9 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   availability: DeviceAvailability['availability'];
   zigbee2MqttType: string;
   eventListenerBridgeOffline: ((offline: boolean) => void) | null;
+  eventListenerListUpdate: (() => void) | null;
+  // Homey event that signals the Zigbee2MQTT device or group list was updated
+  abstract listUpdateEvent: string;
   bridgeOffline: boolean;
   capabilityListeners: Record<string, boolean>;
   unmappedLogged: Set<string> = new Set();
@@ -625,6 +628,12 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // ============================================================================
 
   async registerHomeyEventListeners() {
+    this.removeListUpdateListener();
+    this.eventListenerListUpdate = () => {
+      this.checkChangedOrDeleted().catch((error) => this.error(error));
+    };
+    this.homey.on(this.listUpdateEvent, this.eventListenerListUpdate);
+
     if (this.eventListenerBridgeOffline) {
       this.homey.removeListener('bridgeoffline', this.eventListenerBridgeOffline);
     }
@@ -701,11 +710,21 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     this.capabilityListeners[homeyCapability] = true;
   }
 
+  private removeListUpdateListener() {
+    if (this.eventListenerListUpdate) {
+      this.homey.removeListener(this.listUpdateEvent, this.eventListenerListUpdate);
+      this.eventListenerListUpdate = null;
+    }
+  }
+
   destroyListeners() {
-    if (!this.bridge?.client) return;
     this.log('removing listeners', this.getName());
-    this.removeBridgeListeners();
-    if (this.eventListenerBridgeOffline) this.homey.removeListener('bridgeoffline', this.eventListenerBridgeOffline);
+    this.removeListUpdateListener();
+    if (this.eventListenerBridgeOffline) {
+      this.homey.removeListener('bridgeoffline', this.eventListenerBridgeOffline);
+      this.eventListenerBridgeOffline = null;
+    }
+    this.removeBridgeListeners(); // returns early when there is no bridge client
   }
 
 }
