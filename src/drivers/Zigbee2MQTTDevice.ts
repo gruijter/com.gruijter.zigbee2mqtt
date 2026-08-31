@@ -25,7 +25,9 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 import Homey from 'homey';
 import crypto from 'crypto';
 import util from 'util';
-import { mapCapabilities, getCapabilityConverters, isPropertySupported } from '../capabilitymap';
+import {
+  mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature,
+} from '../capabilitymap';
 import {
   CapabilityMapping, CapabilityMappings, DeviceAvailability, Z2MDevice, Z2MGroup, DeviceSettings, CapabilityOptions, Z2MState,
 } from '../types';
@@ -185,9 +187,11 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       const discoveredProperties = this.store?.discoveredProperties || [];
       const capabilityMappings = mapCapabilities(device, { isGroup, discoveredProperties });
 
+      // Compare on the fields the app acts on, so a Zigbee2MQTT release that only reworded a
+      // description does not migrate every device
       const needsUpdate = !this.store?.capabilityMappings
-        || !util.isDeepStrictEqual(this.store.capabilityMappings, capabilityMappings)
-        || this.store.storeVersion !== STORE_VERSION;
+        || this.store.storeVersion !== STORE_VERSION
+        || capabilityMappingsSignature(this.store.capabilityMappings) !== capabilityMappingsSignature(capabilityMappings);
 
       if (needsUpdate) {
         this.log(`Updating capabilityMappings in store for ${this.getName()}`);
@@ -588,10 +592,11 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       this.setUnavailable(`${this.zigbee2MqttType} went missing in Zigbee2MQTT`).catch(this.error);
       this.availability = 'offline';
     } else {
-      if (!this.isStoreUpToDate()) {
-        // Device reappeared or store outdated
-        this.log('Store outdated, retrying migration...');
-        await this.migrateStore();
+      // A Zigbee2MQTT upgrade can change what a device exposes while the app stays on the same
+      // version, and this runs on every device list update, so let migrateStore compare the live
+      // definition against the stored mapping. It also covers a store that is simply outdated.
+      if (await this.migrateStore()) {
+        this.log(`Mapping changed for ${this.getName()}, migrating...`);
         await this.migrate();
         await this.registerListeners();
       }

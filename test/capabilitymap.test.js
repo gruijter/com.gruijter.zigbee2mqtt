@@ -129,3 +129,61 @@ test('voltage maps to volts or millivolts depending on the expose unit', () => {
   assert.deepEqual(getCapabilityConverters('voltage', numeric('voltage', { unit: 'V' })).z2mToHomey(3.2, {}), { measure_voltage: 3.2 });
   assert.deepEqual(getCapabilityConverters('voltage', numeric('voltage', { unit: 'mV' })).z2mToHomey(3200, {}), { measure_voltage_mv: 3200 });
 });
+
+// --- capabilityMappingsSignature: decides whether a Z2M upgrade needs a migration ---
+
+const { capabilityMappingsSignature } = require('../.homeybuild/capabilitymap');
+
+const withExpose = (overrides) => ({
+  brightness: {
+    homeyCapabilities: ['dim'],
+    expose: {
+      type: 'numeric', name: 'brightness', property: 'brightness', access: 3, ...overrides,
+    },
+  },
+});
+
+test('the signature ignores expose fields the app never reads', () => {
+  const before = withExpose({ description: 'Brightness of this light', value_min: 0, value_max: 254, label: 'Brightness' });
+  const after = withExpose({ description: 'The brightness of this light', value_min: 1, value_max: 254, label: 'Brightness level' });
+  assert.equal(capabilityMappingsSignature(before), capabilityMappingsSignature(after),
+    'a reworded description must not migrate every device');
+});
+
+test('the signature changes when something the app acts on changes', () => {
+  const base = withExpose({});
+  const changes = [
+    ['access', withExpose({ access: 1 })], // no longer settable
+    ['unit', withExpose({ unit: '%' })], // capability options change
+    ['type', withExpose({ type: 'enum' })], // command validation changes
+    ['name', withExpose({ name: 'brightness_l1' })], // capability title changes
+  ];
+  changes.forEach(([what, mappings]) => {
+    assert.notEqual(capabilityMappingsSignature(base), capabilityMappingsSignature(mappings), what);
+  });
+});
+
+test('the signature changes when Z2M adds or removes a property', () => {
+  const base = withExpose({});
+  const extra = { ...withExpose({}), action_level: { homeyCapabilities: ['action_level'], expose: { name: 'action_level', property: 'action_level', access: 1 } } };
+  assert.notEqual(capabilityMappingsSignature(base), capabilityMappingsSignature(extra));
+});
+
+test('the signature changes when a property maps to another capability', () => {
+  const before = { voltage: { homeyCapabilities: ['measure_voltage'], expose: { type: 'numeric', name: 'voltage', property: 'voltage', unit: 'V', access: 1 } } };
+  const after = { voltage: { homeyCapabilities: ['measure_voltage_mv'], expose: { type: 'numeric', name: 'voltage', property: 'voltage', unit: 'mV', access: 1 } } };
+  assert.notEqual(capabilityMappingsSignature(before), capabilityMappingsSignature(after));
+});
+
+test('the signature does not depend on property order', () => {
+  const a = { onoff: { homeyCapabilities: ['onoff'], expose: { name: 'state', property: 'state', access: 3 } }, ...withExpose({}) };
+  const b = { ...withExpose({}), onoff: { homeyCapabilities: ['onoff'], expose: { name: 'state', property: 'state', access: 3 } } };
+  assert.equal(capabilityMappingsSignature(a), capabilityMappingsSignature(b));
+});
+
+test('the signature follows a changed enum value list', () => {
+  const before = { preset: { homeyCapabilities: ['preset'], expose: { type: 'enum', name: 'preset', property: 'preset', access: 3, values: ['auto', 'manual'] } } };
+  const after = { preset: { homeyCapabilities: ['preset'], expose: { type: 'enum', name: 'preset', property: 'preset', access: 3, values: ['auto', 'manual', 'holiday'] } } };
+  assert.notEqual(capabilityMappingsSignature(before), capabilityMappingsSignature(after),
+    'setCommand validates enum values against this list');
+});

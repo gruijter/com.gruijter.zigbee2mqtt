@@ -412,6 +412,39 @@ export function getCapabilityConverters(z2mProperty: string, expose: zigbeeHerds
   };
 }
 
+// The expose fields the app acts on: the capability mapping itself (name, type, features), the
+// command handling (access, values) and the capability options (unit, name). Everything else that
+// Z2M puts in an expose (description, label, value_min/max/step, category, ...) can change in a
+// Zigbee2MQTT release without any effect here, so it must not trigger a capability migration.
+function significantExpose(expose: zigbeeHerdsmanConverter.Expose) {
+  const exp = expose as any;
+  return {
+    name: exp.name,
+    property: exp.property,
+    type: exp.type,
+    access: exp.access,
+    unit: exp.unit,
+    values: exp.values,
+    value_on: exp.value_on,
+    value_off: exp.value_off,
+    features: exp.features?.map((feature: any) => feature.name),
+  };
+}
+
+/**
+ * Stable signature of everything the app derives from the Z2M exposes: the Homey capabilities plus
+ * the expose fields listed above. Two mappings with the same signature behave identically, so a
+ * Zigbee2MQTT upgrade only needs a migration when the signature changes.
+ */
+export function capabilityMappingsSignature(mappings: CapabilityMappings): string {
+  const significant = Object.keys(mappings).sort().map((property) => ({
+    property,
+    caps: mappings[property].homeyCapabilities,
+    expose: significantExpose(mappings[property].expose),
+  }));
+  return JSON.stringify(significant);
+}
+
 export function isPropertySupported(z2mProperty: string): boolean {
   return z2mProperty in capabilityMap;
 }
