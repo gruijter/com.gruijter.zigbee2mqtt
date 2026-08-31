@@ -134,3 +134,15 @@ test('every capability icon referenced by the manifest exists', () => {
     .map(([id, def]) => `${id} -> ${def.icon}`);
   assert.deepEqual(missing, []);
 });
+
+test('pairing stores the store version alongside the mappings', () => {
+  // Without it isStoreUpToDate() is false on the first onInit, and state messages arriving between
+  // connectBridge() and migrateStore() are dropped
+  ['device', 'group'].forEach((driver) => {
+    const src = fs.readFileSync(path.join(root, 'src', 'drivers', driver, 'driver.ts'), 'utf8');
+    assert.match(src, /store:\s*\{\s*capabilityMappings,\s*storeVersion: STORE_VERSION\s*\}/,
+      `${driver} driver must pair with a versioned store`);
+    assert.match(src, /import \{ STORE_VERSION \} from '\.\.\/Zigbee2MQTTDevice';/,
+      `${driver} driver must use the shared constant, not a copy`);
+  });
+});

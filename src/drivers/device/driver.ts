@@ -26,6 +26,7 @@ import Zigbee2MQTTBridgeDriver from '../bridge/driver';
 import Zigbee2MQTTBridge from '../bridge/device';
 import { mapCapabilities, mapClassAndIcon } from '../../capabilitymap';
 import { DeviceSettings } from '../../types';
+import { STORE_VERSION } from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeDeviceDriver extends Zigbee2MQTTDriver {
 
@@ -64,7 +65,7 @@ module.exports = class ZigbeeDeviceDriver extends Zigbee2MQTTDriver {
                 },
                 icon, // "/my_icon.svg", // relative to: /drivers/<driver_id>/assets/
                 capabilities: Object.values(capabilityMappings).flatMap((m) => m.homeyCapabilities),
-                store: { capabilityMappings },
+                store: { capabilityMappings, storeVersion: STORE_VERSION },
                 settings,
               });
             });

@@ -36,8 +36,10 @@ import Zigbee2MQTTBridge from './bridge/device';
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
-// Store version - increment when CapabilityMappings format changes
-const STORE_VERSION = 2;
+// Store version - increment when CapabilityMappings format changes.
+// Exported so the drivers write it when they store the mappings during pairing: without it the
+// store counts as outdated on the first onInit, and incoming state is dropped until it is rewritten.
+export const STORE_VERSION = 2;
 
 // Capabilities that support transition duration (when the Z2M device has the transition option).
 // Sub-capabilities of a light family are included as well, so dim.11, dim.l1, light_temperature.11
