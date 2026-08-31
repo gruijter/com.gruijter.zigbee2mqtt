@@ -43,8 +43,17 @@ module.exports = class ZigbeeGroup extends Zigbee2MQTTDevice {
       this.log('Could not find group with id', this.settings.uid, 'in bridge groups');
       return null;
     }
-    const members = group.members.map((member: any) => member.ieee_address);
-    const devices = allDevices.filter((dev: Z2MDevice) => dev.definition && dev.definition.exposes && members.includes(dev.ieee_address));
+    // A group can be published without members (empty group, or a group Zigbee2MQTT is still
+    // writing), and getDeviceInfo must never throw: callers treat a member-less group the same as
+    // one whose members are not interviewed yet.
+    const members = (group.members || []).map((member: any) => member.ieee_address);
+    const devices = allDevices
+      .filter((dev: Z2MDevice) => dev.definition && dev.definition.exposes && members.includes(dev.ieee_address))
+      // The capability mapping is derived from devices[0], so it must not depend on the order in
+      // which Zigbee2MQTT happens to list the devices: re-pairing a member or a rebuilt Z2M
+      // database would otherwise silently remap the whole group. ieee_address is stable per
+      // device, so sorting on it keeps the same member in front for the life of the group.
+      .sort((a: Z2MDevice, b: Z2MDevice) => a.ieee_address.localeCompare(b.ieee_address));
 
     return { type: 'group' as const, device: group, devices };
   }

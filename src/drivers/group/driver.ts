@@ -46,10 +46,14 @@ module.exports = class ZigbeeGroupDriver extends Zigbee2MQTTDriver {
         const groups: any[] = [];
         bridges.forEach((bridge) => {
           bridge.groups
-            .filter((group) => group.members.length > 0)
+            .filter((group) => group.members && group.members.length > 0)
             .forEach((group) => {
               const members = group.members.map((member) => member.ieee_address);
-              const devices = bridge.devices.filter((dev) => dev.definition && dev.definition.exposes && members.includes(dev.ieee_address));
+              const devices = bridge.devices
+                .filter((dev) => dev.definition && dev.definition.exposes && members.includes(dev.ieee_address))
+                // Same stable ordering as ZigbeeGroup.getDeviceInfo, so the mapping stored here
+                // matches the one the device derives on its first onInit and no migration is needed
+                .sort((a, b) => a.ieee_address.localeCompare(b.ieee_address));
               const models = [...new Set(devices.map((dev) => dev.definition.model).filter((n) => n))].join(', ');
               const description = [...new Set(devices.map((dev) => dev.definition.description).filter((n) => n))].join(', ');
 

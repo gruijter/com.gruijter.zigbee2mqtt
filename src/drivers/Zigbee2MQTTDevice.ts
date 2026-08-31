@@ -53,7 +53,15 @@ function supportsDurationOption(homeyCapability: string): boolean {
 }
 
 export default abstract class Zigbee2MQTTDevice extends Homey.Device {
-  store: { capabilityMappings: CapabilityMappings; storeVersion: number; discoveredProperties?: string[] };
+  store: {
+    capabilityMappings: CapabilityMappings;
+    storeVersion: number;
+    discoveredProperties?: string[];
+    // Signature of capabilityMappings as stored, so comparing against a freshly mapped definition
+    // does not have to re-serialize the stored mapping on every device list update
+    mappingsSignature?: string;
+  };
+
   settings: DeviceSettings;
   bridge: Zigbee2MQTTBridge;
   deviceTopic: string;
@@ -66,10 +74,25 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // Homey event that signals the Zigbee2MQTT device or group list was updated
   abstract listUpdateEvent: string;
   bridgeOffline: boolean;
-  capabilityListeners: Record<string, boolean>;
+  // Maps a listener key to the capabilities it was registered for. Homey drops a capability
+  // listener together with the capability, so the registered set has to be remembered rather than
+  // just the fact that something was registered once.
+  capabilityListeners: Record<string, string>;
   unmappedLogged: Set<string> = new Set();
   // Identifies this onInit run, so slow work can detect that a restart superseded it
   sessionId: string | null;
+  // Migrations are triggered both by the device list update and by a property discovered in a
+  // status report, which can overlap while Zigbee2MQTT restarts. syncCapabilities works from a
+  // capability snapshot taken before its per-capability waits, so a second run starting midway
+  // would remove and re-add from a stale list and lose the values the first run is restoring.
+  private migrationChain: Promise<unknown> = Promise.resolve();
+
+  // Runs fn after any migration that is already in flight for this device has settled
+  private runExclusive<T>(fn: () => Promise<T>): Promise<T> {
+    const run = this.migrationChain.then(fn, fn);
+    this.migrationChain = run.catch(() => undefined);
+    return run;
+  }
 
   // Returns null (never throws) when the bridge is not ready yet, or when the device/group is
   // not present in the bridge data. Callers must handle null.
@@ -94,8 +117,10 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       await this.migrateStore();
       await this.registerHomeyEventListeners();
       await this.checkChangedOrDeleted();
-      await this.migrate();
-      await this.registerListeners();
+      await this.runExclusive(async () => {
+        await this.migrate();
+        await this.registerListeners();
+      });
       try {
         await this.getStatus({ state: '' }, 'appInit');
       } catch (err: any) {
@@ -165,7 +190,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
     // Remove unexpected store values
     if (this.store) {
-      const keysToKeep = ['capabilityMappings', 'storeVersion', 'discoveredProperties'];
+      const keysToKeep = ['capabilityMappings', 'storeVersion', 'discoveredProperties', 'mappingsSignature'];
       for (const key of Object.keys(this.store)) {
         if (!keysToKeep.includes(key)) {
           this.log(`Removing deprecated ${key} from store for ${this.getName()}`);
@@ -175,43 +200,59 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       }
     }
 
+    // Deprecated keys removed above are already gone from the store, so this.store has to be
+    // refreshed and the change reported even when the mapping itself cannot be checked yet.
+    // Returning early without doing so would unset the same keys again on every list update.
+    const finish = () => {
+      if (storeChanged) this.store = this.getStore();
+      return storeChanged;
+    };
+
     const deviceInfo = this.getDeviceInfo();
 
-    if (deviceInfo) {
-      const isGroup = deviceInfo.type === 'group';
-      const device = isGroup ? deviceInfo.devices[0] : deviceInfo.device;
-      if (!device) {
-        // Group without supported members, or members not interviewed yet. Keep the existing
-        // store and retry on the next device/group list update.
-        this.log(`Cannot migrate store for ${this.getName()}: no supported member devices`);
-        return false;
-      }
-      const discoveredProperties = this.store?.discoveredProperties || [];
-      const capabilityMappings = mapCapabilities(device, { isGroup, discoveredProperties });
-
-      // Compare on the fields the app acts on, so a Zigbee2MQTT release that only reworded a
-      // description does not migrate every device
-      const needsUpdate = !this.store?.capabilityMappings
-        || this.store.storeVersion !== STORE_VERSION
-        || capabilityMappingsSignature(this.store.capabilityMappings) !== capabilityMappingsSignature(capabilityMappings);
-
-      if (needsUpdate) {
-        this.log(`Updating capabilityMappings in store for ${this.getName()}`);
-        await this.setStoreValue('capabilityMappings', capabilityMappings);
-        await this.setStoreValue('storeVersion', STORE_VERSION);
-        this.unmappedLogged.clear();
-        storeChanged = true;
-      }
-    } else {
+    if (!deviceInfo) {
       this.log(`Cannot migrate store for ${this.getName()}: device info not available yet`);
-      return false;
+      return finish();
     }
 
-    if (storeChanged) {
+    const isGroup = deviceInfo.type === 'group';
+    const device = isGroup ? deviceInfo.devices[0] : deviceInfo.device;
+    if (!device) {
+      // Group without supported members, or members not interviewed yet. Keep the existing
+      // store and retry on the next device/group list update.
+      this.log(`Cannot migrate store for ${this.getName()}: no supported member devices`);
+      return finish();
+    }
+
+    const discoveredProperties = this.store?.discoveredProperties || [];
+    const capabilityMappings = mapCapabilities(device, { isGroup, discoveredProperties });
+
+    // Compare on the fields the app acts on, so a Zigbee2MQTT release that only reworded a
+    // description does not migrate every device. The stored signature is kept in the store, so
+    // this runs on every device list update without re-serializing the stored mapping as well.
+    const mappingsSignature = capabilityMappingsSignature(capabilityMappings);
+    const storedSignature = this.store?.mappingsSignature
+      ?? (this.store?.capabilityMappings && capabilityMappingsSignature(this.store.capabilityMappings));
+    const needsUpdate = !this.store?.capabilityMappings
+      || this.store.storeVersion !== STORE_VERSION
+      || storedSignature !== mappingsSignature;
+
+    if (needsUpdate) {
+      this.log(`Updating capabilityMappings in store for ${this.getName()}`);
+      await this.setStoreValue('capabilityMappings', capabilityMappings);
+      await this.setStoreValue('mappingsSignature', mappingsSignature);
+      await this.setStoreValue('storeVersion', STORE_VERSION);
+      this.unmappedLogged.clear();
+      storeChanged = true;
+    } else if (this.store.mappingsSignature !== mappingsSignature) {
+      // Store written by an older version (or during pairing) without the signature: backfill it
+      // so the next update takes the cheap path. The mapping itself did not change, so this must
+      // not report a change to the caller and trigger a pointless migration.
+      await this.setStoreValue('mappingsSignature', mappingsSignature);
       this.store = this.getStore();
     }
 
-    return storeChanged;
+    return finish();
   }
 
   async migrate() {
@@ -512,9 +553,11 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     if (requiresMigration) {
       await this.setStoreValue('discoveredProperties', discoveredProperties);
       this.store.discoveredProperties = discoveredProperties;
-      await this.migrateStore();
-      await this.migrate();
-      await this.registerListeners();
+      await this.runExclusive(async () => {
+        await this.migrateStore();
+        await this.migrate();
+        await this.registerListeners();
+      });
     }
 
     // Second pass: process the capability values
@@ -587,11 +630,13 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       // A Zigbee2MQTT upgrade can change what a device exposes while the app stays on the same
       // version, and this runs on every device list update, so let migrateStore compare the live
       // definition against the stored mapping. It also covers a store that is simply outdated.
-      if (await this.migrateStore()) {
-        this.log(`Mapping changed for ${this.getName()}, migrating...`);
-        await this.migrate();
-        await this.registerListeners();
-      }
+      await this.runExclusive(async () => {
+        if (await this.migrateStore()) {
+          this.log(`Mapping changed for ${this.getName()}, migrating...`);
+          await this.migrate();
+          await this.registerListeners();
+        }
+      });
 
       if (deviceInfo.device.friendly_name !== this.settings.friendly_name) {
         // Device renamed
@@ -645,13 +690,19 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
   private registerMultiCapListener(z2mProperty: string, mapping: CapabilityMapping) {
     const listenerKey = `multi_${z2mProperty}`;
-    if (this.capabilityListeners[listenerKey]) return;
 
     const converters = getCapabilityConverters(z2mProperty, mapping.expose);
     if (!converters?.homeyToZ2m) return;
 
     const deviceCaps = mapping.homeyCapabilities.filter((cap) => this.getCapabilities().includes(cap));
-    if (deviceCaps.length === 0) return;
+    if (deviceCaps.length === 0) {
+      // Every capability of this mapping is gone, and Homey removed the listener with them
+      delete this.capabilityListeners[listenerKey];
+      return;
+    }
+    // Re-register when the set of capabilities changed: a capability that Zigbee2MQTT dropped and
+    // later exposes again is added back without a listener, so its control would do nothing
+    if (this.capabilityListeners[listenerKey] === deviceCaps.join(',')) return;
 
     this.log(`${this.getName()} adding multi-capability listener for ${z2mProperty}: ${deviceCaps.join(', ')}`);
     this.registerMultipleCapabilityListener(
@@ -667,7 +718,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       },
       500,
     );
-    this.capabilityListeners[listenerKey] = true;
+    this.capabilityListeners[listenerKey] = deviceCaps.join(',');
   }
 
   private registerSingleCapListener(z2mProperty: string, mapping: CapabilityMapping) {
@@ -675,18 +726,24 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     if (!converters?.homeyToZ2m) return;
 
     const [homeyCapability] = mapping.homeyCapabilities;
-    if (!this.getCapabilities().includes(homeyCapability)) return;
+    if (!this.getCapabilities().includes(homeyCapability)) {
+      // Homey drops the listener with the capability, so forget it here: otherwise a capability
+      // that Zigbee2MQTT exposes again later is skipped below and its control does nothing
+      delete this.capabilityListeners[homeyCapability];
+      return;
+    }
     if (this.capabilityListeners[homeyCapability]) return;
 
     this.log(`${this.getName()} adding capability listener ${homeyCapability}`);
     this.registerCapabilityListener(homeyCapability, async (val: any, opts: any) => {
       const command = converters.homeyToZ2m?.({ [homeyCapability]: val }, (cap) => this.getCapabilityValue(cap));
       if (command) {
-        command.transition = Zigbee2MQTTDevice.durationToTransition(opts?.duration);
+        const transition = Zigbee2MQTTDevice.durationToTransition(opts?.duration);
+        if (transition !== undefined) command.transition = transition;
         await this.setCommand(command, 'app');
       }
     });
-    this.capabilityListeners[homeyCapability] = true;
+    this.capabilityListeners[homeyCapability] = homeyCapability;
   }
 
   private removeListUpdateListener() {
