@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The Y-axis changed",
+    "nl": "De Y-as is gewijzigd",
+    "da": "Y-aksen er ændret",
+    "de": "Die Y-Achse hat sich geändert",
+    "es": "El eje Y ha cambiado",
+    "fr": "L'axe des Y a changé",
+    "it": "L'asse Y è cambiato",
+    "no": "Y-aksen har endret seg",
+    "sv": "Y-axeln har ändrats",
+    "pl": "Oś Y została zmieniona",
+    "ru": "Ось Y изменилась",
+    "ko": "Y축이 변경되었습니다",
+    "ar": "تغير المحور Y"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_axis_y"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_axis_y",
+      "type": "number",
+      "title": {
+        "en": "Y axis",
+        "nl": "Y-as",
+        "da": "Y-akse",
+        "de": "Y-Achse",
+        "es": "Eje Y",
+        "fr": "Axe des Y",
+        "it": "Asse Y",
+        "no": "Y-akse",
+        "sv": "Y-axel",
+        "pl": "Oś Y",
+        "ru": "Ось Y",
+        "ko": "Y축",
+        "ar": "المحور Y"
+      },
+      "example": 48
+    }
+  ]
+}

@@ -347,25 +347,6 @@
       },
       "uiComponent": "button",
       "uiQuickAction": false
-    },
-    "onoff.system_mode": {
-      "title": {
-        "en": "System mode",
-        "nl": "Systeemmodus",
-        "da": "Systemtilstand",
-        "de": "Systemmodus",
-        "es": "Modo del sistema",
-        "fr": "Mode du système",
-        "it": "Modalità sistema",
-        "no": "Systemmodus",
-        "sv": "Systemläge",
-        "pl": "Tryb systemu",
-        "ru": "Режим системы",
-        "ko": "시스템 모드",
-        "ar": "وضع النظام"
-      },
-      "uiComponent": "button",
-      "uiQuickAction": false
     }
   },
   "platforms": [

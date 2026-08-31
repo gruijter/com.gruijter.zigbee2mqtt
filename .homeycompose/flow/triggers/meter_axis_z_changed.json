@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The Z-axis changed",
+    "nl": "De Z-as is gewijzigd",
+    "da": "Z-aksen er ændret",
+    "de": "Die Z-Achse hat sich geändert",
+    "es": "El eje Z ha cambiado",
+    "fr": "L'axe des Z a changé",
+    "it": "L'asse Z è cambiato",
+    "no": "Z-aksen har endret seg",
+    "sv": "Z-axeln har ändrats",
+    "pl": "Oś Z została zmieniona",
+    "ru": "Ось Z изменилась",
+    "ko": "Z축이 변경되었습니다",
+    "ar": "تغير المحور Z"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_axis_z"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_axis_z",
+      "type": "number",
+      "title": {
+        "en": "Z axis",
+        "nl": "Z-as",
+        "da": "Z-akse",
+        "de": "Z-Achse",
+        "es": "Eje Z",
+        "fr": "Axe des Z",
+        "it": "Asse Z",
+        "no": "Z-akse",
+        "sv": "Z-axel",
+        "pl": "Oś Z",
+        "ru": "Ось Z",
+        "ko": "Z축",
+        "ar": "المحور Z"
+      },
+      "example": 48
+    }
+  ]
+}

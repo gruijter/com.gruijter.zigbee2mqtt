@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The motion sensitivity changed",
+    "nl": "De bewegingsgevoeligheid is gewijzigd",
+    "da": "Bevægelsesfølsomheden er ændret",
+    "de": "Die Bewegungsempfindlichkeit hat sich geändert",
+    "es": "La sensibilidad de movimiento ha cambiado",
+    "fr": "La sensibilité de mouvement a changé",
+    "it": "La sensibilità al movimento è cambiata",
+    "no": "Bevegelsesfølsomheten har endret seg",
+    "sv": "Rörelsekänsligheten har ändrats",
+    "pl": "Czułość ruchu została zmieniona",
+    "ru": "Чувствительность к движению изменилась",
+    "ko": "모션 감도가 변경되었습니다",
+    "ar": "تغيرت حساسية الحركة"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=sensitivity.motion"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "sensitivity.motion",
+      "type": "string",
+      "title": {
+        "en": "Motion sensitivity",
+        "nl": "Bewegingsgevoeligheid",
+        "da": "Bevægelsesfølsomhed",
+        "de": "Bewegungsempfindlichkeit",
+        "es": "Sensibilidad de movimiento",
+        "fr": "Sensibilité de mouvement",
+        "it": "Sensibilità al movimento",
+        "no": "Bevegelsesfølsomhet",
+        "sv": "Rörelsekänslighet",
+        "pl": "Czułość ruchu",
+        "ru": "Чувствительность к движению",
+        "ko": "모션 감도",
+        "ar": "حساسية الحركة"
+      },
+      "example": "low"
+    }
+  ]
+}

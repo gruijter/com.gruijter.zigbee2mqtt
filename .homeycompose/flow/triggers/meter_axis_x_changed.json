@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The X-axis changed",
+    "nl": "De X-as is gewijzigd",
+    "da": "X-aksen er ændret",
+    "de": "Die X-Achse hat sich geändert",
+    "es": "El eje X ha cambiado",
+    "fr": "L'axe des X a changé",
+    "it": "L'asse X è cambiato",
+    "no": "X-aksen har endret seg",
+    "sv": "X-axeln har ändrats",
+    "pl": "Oś X została zmieniona",
+    "ru": "Ось X изменилась",
+    "ko": "X축이 변경되었습니다",
+    "ar": "تغير المحور X"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_axis_x"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_axis_x",
+      "type": "number",
+      "title": {
+        "en": "X axis",
+        "nl": "X-as",
+        "da": "X-akse",
+        "de": "X-Achse",
+        "es": "Eje X",
+        "fr": "Axe des X",
+        "it": "Asse X",
+        "no": "X-akse",
+        "sv": "X-axel",
+        "pl": "Oś X",
+        "ru": "Ось X",
+        "ko": "X축",
+        "ar": "المحور X"
+      },
+      "example": 48
+    }
+  ]
+}

@@ -58,6 +58,11 @@ import { hsToXy, xyYToHueSat } from './utilities';
  * -----
  * - For custom/sub capabilities, create trigger flows in .homeycompose/flow/triggers
  * - For settable custom/sub capabilities, create action flows in .homeycompose/flow/actions
+ * - Deliberately WITHOUT a trigger flow, do not add them:
+ *     effect, effect.11   Z2M exposes these as SET only, so the value only changes when Homey
+ *                         writes it and the trigger would echo our own flow action
+ *     button.identify     the converter only ever yields false, so it cannot change
+ *     last_seen           updates on every message from the device, a trigger would spam flows
  * - The only file to modify to add device support is this capabilitymap
  */
 

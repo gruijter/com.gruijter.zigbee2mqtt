@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The weather condition changed",
+    "nl": "De weerconditie is gewijzigd",
+    "da": "Vejrforholdene er ændret",
+    "de": "Die Wetterbedingungen haben sich geändert",
+    "es": "La condición meteorológica ha cambiado",
+    "fr": "La condition météorologique a changé",
+    "it": "La condizione meteorologica è cambiata",
+    "no": "Værforholdene er endret",
+    "sv": "Väderförhållandena har ändrats",
+    "pl": "Warunki pogodowe uległy zmianie",
+    "ru": "Погодные условия изменились",
+    "ko": "날씨 상태가 변경되었습니다",
+    "ar": "تغيرت حالة الطقس"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=weather_condition"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "weather_condition",
+      "type": "string",
+      "title": {
+        "en": "Weather condition",
+        "nl": "Weerconditie",
+        "da": "Vejrforhold",
+        "de": "Wetterbedingungen",
+        "es": "Condición meteorológica",
+        "fr": "Condition météorologique",
+        "it": "Condizione meteorologica",
+        "no": "Værforhold",
+        "sv": "Väderförhållanden",
+        "pl": "Warunki pogodowe",
+        "ru": "Погодные условия",
+        "ko": "날씨 상태",
+        "ar": "حالة الطقس"
+      },
+      "example": "sunny"
+    }
+  ]
+}

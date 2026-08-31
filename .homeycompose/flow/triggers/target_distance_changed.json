@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The target distance changed",
+    "nl": "De doelafstand is gewijzigd",
+    "da": "Målafstanden er ændret",
+    "de": "Die Zieldistanz hat sich geändert",
+    "es": "La distancia objetivo ha cambiado",
+    "fr": "La distance cible a changé",
+    "it": "La distanza target è cambiata",
+    "no": "Måldistansen er endret",
+    "sv": "Målavståndet har ändrats",
+    "pl": "Odległość docelowa uległa zmianie",
+    "ru": "Целевая дистанция изменилась",
+    "ko": "목표 거리가 변경되었습니다",
+    "ar": "تغيرت المسافة المستهدفة"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=target_distance"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "target_distance",
+      "type": "number",
+      "title": {
+        "en": "Target distance",
+        "nl": "Doelafstand",
+        "da": "Målafstand",
+        "de": "Zieldistanz",
+        "es": "Distancia objetivo",
+        "fr": "Distance cible",
+        "it": "Distanza target",
+        "no": "Måldistanse",
+        "sv": "Målavstånd",
+        "pl": "Odległość docelowa",
+        "ru": "Целевая дистанция",
+        "ko": "목표 거리",
+        "ar": "المسافة المستهدفة"
+      },
+      "example": 1.5
+    }
+  ]
+}

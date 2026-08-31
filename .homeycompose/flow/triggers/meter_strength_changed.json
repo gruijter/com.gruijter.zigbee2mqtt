@@ -19,12 +19,12 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=device|group&capabilities=custom_number.strength"
+      "filter": "driver_id=device|group&capabilities=meter_strength"
     }
   ],
   "tokens": [
     {
-      "name": "custom_number.strength",
+      "name": "meter_strength",
       "type": "number",
       "title": {
         "en": "Strength",

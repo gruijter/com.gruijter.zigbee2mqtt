@@ -19,12 +19,12 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=device|group&capabilities=custom_number.angle_z"
+      "filter": "driver_id=device|group&capabilities=meter_angle_z"
     }
   ],
   "tokens": [
     {
-      "name": "custom_number.angle_z",
+      "name": "meter_angle_z",
       "type": "number",
       "title": {
         "en": "angle_z",

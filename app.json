@@ -937,198 +937,6 @@
       },
       {
         "title": {
-          "en": "The X-angle changed",
-          "nl": "De X-hoek is gewijzigd",
-          "da": "X-vinklen er ændret",
-          "de": "Der X-Winkel hat sich geändert",
-          "es": "El ángulo X cambió",
-          "fr": "L'angle X a changé",
-          "it": "L'angolo X è cambiato",
-          "no": "X-vinkelen har endret seg",
-          "sv": "X-vinkeln har ändrats",
-          "pl": "Kąt X został zmieniony",
-          "ru": "Угол X изменился",
-          "ko": "X-각도가 변경되었습니다",
-          "ar": "تغيرت زاوية X"
-        },
-        "highlight": true,
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=device|group&capabilities=custom_number.angle_x"
-          }
-        ],
-        "tokens": [
-          {
-            "name": "custom_number.angle_x",
-            "type": "number",
-            "title": {
-              "en": "angle_x",
-              "nl": "hoek_x",
-              "da": "vinkel_x",
-              "de": "winkel_x",
-              "es": "ángulo_x",
-              "fr": "angle_x",
-              "it": "angolo_x",
-              "no": "vinkel_x",
-              "sv": "vinkel_x",
-              "pl": "kąt_x",
-              "ru": "угол_x",
-              "ko": "각도_x",
-              "ar": "زاوية_x"
-            },
-            "example": 48
-          }
-        ],
-        "id": "custom_number.angle_x_changed"
-      },
-      {
-        "title": {
-          "en": "The Y-angle changed",
-          "nl": "De Y-hoek is gewijzigd",
-          "da": "Y-vinklen ændrede sig",
-          "de": "Der Y-Winkel hat sich geändert",
-          "es": "El ángulo Y cambió",
-          "fr": "L'angle Y a changé",
-          "it": "L'angolo Y è cambiato",
-          "no": "Y-vinkelen endret seg",
-          "sv": "Y-vinkeln ändrades",
-          "pl": "Kąt Y zmienił się",
-          "ru": "Угол Y изменился",
-          "ko": "Y-각이 변했습니다",
-          "ar": "تغيرت زاوية Y"
-        },
-        "highlight": true,
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=device|group&capabilities=custom_number.angle_y"
-          }
-        ],
-        "tokens": [
-          {
-            "name": "custom_number.angle_y",
-            "type": "number",
-            "title": {
-              "en": "angle_y",
-              "nl": "hoek_y",
-              "da": "vinkel_y",
-              "de": "winkel_y",
-              "es": "ángulo_y",
-              "fr": "angle_y",
-              "it": "angolo_y",
-              "no": "vinkel_y",
-              "sv": "vinkel_y",
-              "pl": "kąt_y",
-              "ru": "угол_y",
-              "ko": "각도_y",
-              "ar": "زاوية_y"
-            },
-            "example": 48
-          }
-        ],
-        "id": "custom_number.angle_y_changed"
-      },
-      {
-        "title": {
-          "en": "The Z-angle changed",
-          "nl": "De Z-hoek is gewijzigd",
-          "da": "Z-vinklen har ændret sig",
-          "de": "Der Z-Winkel hat sich geändert",
-          "es": "El ángulo Z ha cambiado",
-          "fr": "L'angle Z a changé",
-          "it": "L'angolo Z è cambiato",
-          "no": "Z-vinkelen har endret seg",
-          "sv": "Z-vinkeln har ändrats",
-          "pl": "Kąt Z się zmienił",
-          "ru": "Угол Z изменился",
-          "ko": "Z-각도가 변경되었습니다",
-          "ar": "تغيرت زاوية Z"
-        },
-        "highlight": true,
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=device|group&capabilities=custom_number.angle_z"
-          }
-        ],
-        "tokens": [
-          {
-            "name": "custom_number.angle_z",
-            "type": "number",
-            "title": {
-              "en": "angle_z",
-              "nl": "hoek_z",
-              "da": "vinkel_z",
-              "de": "winkel_z",
-              "es": "ángulo_z",
-              "fr": "angle_z",
-              "it": "angolo_z",
-              "no": "vinkel_z",
-              "sv": "vinkel_z",
-              "pl": "kąt_z",
-              "ru": "угол_z",
-              "ko": "각도_z",
-              "ar": "زاوية_z"
-            },
-            "example": 48
-          }
-        ],
-        "id": "custom_number.angle_z_changed"
-      },
-      {
-        "title": {
-          "en": "The strength changed",
-          "nl": "De sterkte is gewijzigd",
-          "da": "Styrken ændrede sig",
-          "de": "Die Stärke hat sich verändert",
-          "es": "La fuerza cambió",
-          "fr": "La force a changé",
-          "it": "La forza è cambiata",
-          "no": "Styrken endret seg",
-          "sv": "Styrkan ändrades",
-          "pl": "Siła się zmieniła",
-          "ru": "Сила изменилась",
-          "ko": "강도가 변경되었습니다",
-          "ar": "تغيرت القوة"
-        },
-        "highlight": true,
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=device|group&capabilities=custom_number.strength"
-          }
-        ],
-        "tokens": [
-          {
-            "name": "custom_number.strength",
-            "type": "number",
-            "title": {
-              "en": "Strength",
-              "nl": "Sterkte",
-              "da": "Styrke",
-              "de": "Stärke",
-              "es": "Fuerza",
-              "fr": "Force",
-              "it": "Forza",
-              "no": "Styrke",
-              "sv": "Styrka",
-              "pl": "Siła",
-              "ru": "Сила",
-              "ko": "강도",
-              "ar": "القوة"
-            },
-            "example": 48
-          }
-        ],
-        "id": "custom_number.strength_changed"
-      },
-      {
-        "title": {
           "en": "The dim level 11 changed",
           "nl": "Het dimniveau 11 is gewijzigd",
           "da": "Lysstyrkeniveau 11 er ændret",
@@ -1765,6 +1573,54 @@
       },
       {
         "title": {
+          "en": "The device temperature changed",
+          "nl": "De apparaattemperatuur is gewijzigd",
+          "da": "Enhedens temperatur er ændret",
+          "de": "Die Gerätetemperatur hat sich geändert",
+          "es": "La temperatura del dispositivo ha cambiado",
+          "fr": "La température de l'appareil a changé",
+          "it": "La temperatura del dispositivo è cambiata",
+          "no": "Enhetstemperaturen er endret",
+          "sv": "Enhetens temperatur ändrades",
+          "pl": "Temperatura urządzenia uległa zmianie",
+          "ru": "Температура устройства изменилась",
+          "ko": "장치 온도가 변경되었습니다",
+          "ar": "تغيرت درجة حرارة الجهاز"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.device"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.device",
+            "type": "number",
+            "title": {
+              "en": "Device temperature",
+              "nl": "Apparaattemperatuur",
+              "da": "Enhedstemperatur",
+              "de": "Gerätetemperatur",
+              "es": "Temperatura del dispositivo",
+              "fr": "Température de l'appareil",
+              "it": "Temperatura del dispositivo",
+              "no": "Enhetstemperatur",
+              "sv": "Enhetstemperatur",
+              "pl": "Temperatura urządzenia",
+              "ru": "Температура устройства",
+              "ko": "장치 온도",
+              "ar": "درجة حرارة الجهاز"
+            },
+            "example": 32.5
+          }
+        ],
+        "id": "measure_temperature.device_changed"
+      },
+      {
+        "title": {
           "en": "The external temperature changed",
           "nl": "De externe temperatuur is gewijzigd",
           "da": "Den eksterne temperatur er ændret",
@@ -1909,6 +1765,294 @@
       },
       {
         "title": {
+          "en": "The X-angle changed",
+          "nl": "De X-hoek is gewijzigd",
+          "da": "X-vinklen er ændret",
+          "de": "Der X-Winkel hat sich geändert",
+          "es": "El ángulo X cambió",
+          "fr": "L'angle X a changé",
+          "it": "L'angolo X è cambiato",
+          "no": "X-vinkelen har endret seg",
+          "sv": "X-vinkeln har ändrats",
+          "pl": "Kąt X został zmieniony",
+          "ru": "Угол X изменился",
+          "ko": "X-각도가 변경되었습니다",
+          "ar": "تغيرت زاوية X"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_angle_x"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_angle_x",
+            "type": "number",
+            "title": {
+              "en": "angle_x",
+              "nl": "hoek_x",
+              "da": "vinkel_x",
+              "de": "winkel_x",
+              "es": "ángulo_x",
+              "fr": "angle_x",
+              "it": "angolo_x",
+              "no": "vinkel_x",
+              "sv": "vinkel_x",
+              "pl": "kąt_x",
+              "ru": "угол_x",
+              "ko": "각도_x",
+              "ar": "زاوية_x"
+            },
+            "example": 48
+          }
+        ],
+        "id": "meter_angle_x_changed"
+      },
+      {
+        "title": {
+          "en": "The Y-angle changed",
+          "nl": "De Y-hoek is gewijzigd",
+          "da": "Y-vinklen ændrede sig",
+          "de": "Der Y-Winkel hat sich geändert",
+          "es": "El ángulo Y cambió",
+          "fr": "L'angle Y a changé",
+          "it": "L'angolo Y è cambiato",
+          "no": "Y-vinkelen endret seg",
+          "sv": "Y-vinkeln ändrades",
+          "pl": "Kąt Y zmienił się",
+          "ru": "Угол Y изменился",
+          "ko": "Y-각이 변했습니다",
+          "ar": "تغيرت زاوية Y"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_angle_y"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_angle_y",
+            "type": "number",
+            "title": {
+              "en": "angle_y",
+              "nl": "hoek_y",
+              "da": "vinkel_y",
+              "de": "winkel_y",
+              "es": "ángulo_y",
+              "fr": "angle_y",
+              "it": "angolo_y",
+              "no": "vinkel_y",
+              "sv": "vinkel_y",
+              "pl": "kąt_y",
+              "ru": "угол_y",
+              "ko": "각도_y",
+              "ar": "زاوية_y"
+            },
+            "example": 48
+          }
+        ],
+        "id": "meter_angle_y_changed"
+      },
+      {
+        "title": {
+          "en": "The Z-angle changed",
+          "nl": "De Z-hoek is gewijzigd",
+          "da": "Z-vinklen har ændret sig",
+          "de": "Der Z-Winkel hat sich geändert",
+          "es": "El ángulo Z ha cambiado",
+          "fr": "L'angle Z a changé",
+          "it": "L'angolo Z è cambiato",
+          "no": "Z-vinkelen har endret seg",
+          "sv": "Z-vinkeln har ändrats",
+          "pl": "Kąt Z się zmienił",
+          "ru": "Угол Z изменился",
+          "ko": "Z-각도가 변경되었습니다",
+          "ar": "تغيرت زاوية Z"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_angle_z"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_angle_z",
+            "type": "number",
+            "title": {
+              "en": "angle_z",
+              "nl": "hoek_z",
+              "da": "vinkel_z",
+              "de": "winkel_z",
+              "es": "ángulo_z",
+              "fr": "angle_z",
+              "it": "angolo_z",
+              "no": "vinkel_z",
+              "sv": "vinkel_z",
+              "pl": "kąt_z",
+              "ru": "угол_z",
+              "ko": "각도_z",
+              "ar": "زاوية_z"
+            },
+            "example": 48
+          }
+        ],
+        "id": "meter_angle_z_changed"
+      },
+      {
+        "title": {
+          "en": "The X-axis changed",
+          "nl": "De X-as is gewijzigd",
+          "da": "X-aksen er ændret",
+          "de": "Die X-Achse hat sich geändert",
+          "es": "El eje X ha cambiado",
+          "fr": "L'axe des X a changé",
+          "it": "L'asse X è cambiato",
+          "no": "X-aksen har endret seg",
+          "sv": "X-axeln har ändrats",
+          "pl": "Oś X została zmieniona",
+          "ru": "Ось X изменилась",
+          "ko": "X축이 변경되었습니다",
+          "ar": "تغير المحور X"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_axis_x"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_axis_x",
+            "type": "number",
+            "title": {
+              "en": "X axis",
+              "nl": "X-as",
+              "da": "X-akse",
+              "de": "X-Achse",
+              "es": "Eje X",
+              "fr": "Axe des X",
+              "it": "Asse X",
+              "no": "X-akse",
+              "sv": "X-axel",
+              "pl": "Oś X",
+              "ru": "Ось X",
+              "ko": "X축",
+              "ar": "المحور X"
+            },
+            "example": 48
+          }
+        ],
+        "id": "meter_axis_x_changed"
+      },
+      {
+        "title": {
+          "en": "The Y-axis changed",
+          "nl": "De Y-as is gewijzigd",
+          "da": "Y-aksen er ændret",
+          "de": "Die Y-Achse hat sich geändert",
+          "es": "El eje Y ha cambiado",
+          "fr": "L'axe des Y a changé",
+          "it": "L'asse Y è cambiato",
+          "no": "Y-aksen har endret seg",
+          "sv": "Y-axeln har ändrats",
+          "pl": "Oś Y została zmieniona",
+          "ru": "Ось Y изменилась",
+          "ko": "Y축이 변경되었습니다",
+          "ar": "تغير المحور Y"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_axis_y"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_axis_y",
+            "type": "number",
+            "title": {
+              "en": "Y axis",
+              "nl": "Y-as",
+              "da": "Y-akse",
+              "de": "Y-Achse",
+              "es": "Eje Y",
+              "fr": "Axe des Y",
+              "it": "Asse Y",
+              "no": "Y-akse",
+              "sv": "Y-axel",
+              "pl": "Oś Y",
+              "ru": "Ось Y",
+              "ko": "Y축",
+              "ar": "المحور Y"
+            },
+            "example": 48
+          }
+        ],
+        "id": "meter_axis_y_changed"
+      },
+      {
+        "title": {
+          "en": "The Z-axis changed",
+          "nl": "De Z-as is gewijzigd",
+          "da": "Z-aksen er ændret",
+          "de": "Die Z-Achse hat sich geändert",
+          "es": "El eje Z ha cambiado",
+          "fr": "L'axe des Z a changé",
+          "it": "L'asse Z è cambiato",
+          "no": "Z-aksen har endret seg",
+          "sv": "Z-axeln har ändrats",
+          "pl": "Oś Z została zmieniona",
+          "ru": "Ось Z изменилась",
+          "ko": "Z축이 변경되었습니다",
+          "ar": "تغير المحور Z"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_axis_z"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_axis_z",
+            "type": "number",
+            "title": {
+              "en": "Z axis",
+              "nl": "Z-as",
+              "da": "Z-akse",
+              "de": "Z-Achse",
+              "es": "Eje Z",
+              "fr": "Axe des Z",
+              "it": "Asse Z",
+              "no": "Z-akse",
+              "sv": "Z-axel",
+              "pl": "Oś Z",
+              "ru": "Ось Z",
+              "ko": "Z축",
+              "ar": "المحور Z"
+            },
+            "example": 48
+          }
+        ],
+        "id": "meter_axis_z_changed"
+      },
+      {
+        "title": {
           "en": "The number of joined devices changed",
           "nl": "Het aantal gekoppelde apparaten is gewijzigd",
           "da": "Antallet af tilsluttede enheder er ændret",
@@ -2050,6 +2194,54 @@
           }
         ],
         "id": "meter_offline_devices_changed"
+      },
+      {
+        "title": {
+          "en": "The strength changed",
+          "nl": "De sterkte is gewijzigd",
+          "da": "Styrken ændrede sig",
+          "de": "Die Stärke hat sich verändert",
+          "es": "La fuerza cambió",
+          "fr": "La force a changé",
+          "it": "La forza è cambiata",
+          "no": "Styrken endret seg",
+          "sv": "Styrkan ändrades",
+          "pl": "Siła się zmieniła",
+          "ru": "Сила изменилась",
+          "ko": "강도가 변경되었습니다",
+          "ar": "تغيرت القوة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_strength"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_strength",
+            "type": "number",
+            "title": {
+              "en": "Strength",
+              "nl": "Sterkte",
+              "da": "Styrke",
+              "de": "Stärke",
+              "es": "Fuerza",
+              "fr": "Force",
+              "it": "Forza",
+              "no": "Styrke",
+              "sv": "Styrka",
+              "pl": "Siła",
+              "ru": "Сила",
+              "ko": "강도",
+              "ar": "القوة"
+            },
+            "example": 48
+          }
+        ],
+        "id": "meter_strength_changed"
       },
       {
         "title": {
@@ -3085,6 +3277,54 @@
       },
       {
         "title": {
+          "en": "The Power On Behavior 11 changed",
+          "nl": "Het inschakelgedrag 11 is gewijzigd",
+          "da": "Tændingsadfærden 11 er ændret",
+          "de": "Das Einschaltverhalten 11 hat sich geändert",
+          "es": "El comportamiento al encender 11 ha cambiado",
+          "fr": "Le comportement à l'allumage 11 a changé",
+          "it": "Il comportamento all'accensione 11 è cambiato",
+          "no": "Strøm på oppførsel 11 har endret seg",
+          "sv": "Ström på beteende 11 har ändrats",
+          "pl": "Zmieniono zachowanie przy włączaniu 11",
+          "ru": "Изменено поведение при включении 11",
+          "ko": "전원 켜기 동작 11이 변경되었습니다",
+          "ar": "تغير سلوك التشغيل 11"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=power_on_behavior.11"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "power_on_behavior.11",
+            "type": "string",
+            "title": {
+              "en": "Power On Behavior",
+              "nl": "Inschakelgedrag",
+              "da": "Tændingsadfærd",
+              "de": "Einschaltverhalten",
+              "es": "Comportamiento al encender",
+              "fr": "Comportement à l'allumage",
+              "it": "Comportamento all'accensione",
+              "no": "Strøm på oppførsel",
+              "sv": "Ström på beteende",
+              "pl": "Zachowanie przy włączaniu",
+              "ru": "Поведение при включении",
+              "ko": "전원 켜기 동작",
+              "ar": "سلوك التشغيل"
+            },
+            "example": "off"
+          }
+        ],
+        "id": "power_on_behavior.11_changed"
+      },
+      {
+        "title": {
           "en": "The Power Outage Memory changed",
           "nl": "Het stroomuitvalgeheugen is gewijzigd",
           "da": "Strømafbrydelseshukommelsen ændret sig",
@@ -3282,6 +3522,54 @@
           }
         ],
         "id": "sensitivity_changed"
+      },
+      {
+        "title": {
+          "en": "The motion sensitivity changed",
+          "nl": "De bewegingsgevoeligheid is gewijzigd",
+          "da": "Bevægelsesfølsomheden er ændret",
+          "de": "Die Bewegungsempfindlichkeit hat sich geändert",
+          "es": "La sensibilidad de movimiento ha cambiado",
+          "fr": "La sensibilité de mouvement a changé",
+          "it": "La sensibilità al movimento è cambiata",
+          "no": "Bevegelsesfølsomheten har endret seg",
+          "sv": "Rörelsekänsligheten har ändrats",
+          "pl": "Czułość ruchu została zmieniona",
+          "ru": "Чувствительность к движению изменилась",
+          "ko": "모션 감도가 변경되었습니다",
+          "ar": "تغيرت حساسية الحركة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=sensitivity.motion"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "sensitivity.motion",
+            "type": "string",
+            "title": {
+              "en": "Motion sensitivity",
+              "nl": "Bewegingsgevoeligheid",
+              "da": "Bevægelsesfølsomhed",
+              "de": "Bewegungsempfindlichkeit",
+              "es": "Sensibilidad de movimiento",
+              "fr": "Sensibilité de mouvement",
+              "it": "Sensibilità al movimento",
+              "no": "Bevegelsesfølsomhet",
+              "sv": "Rörelsekänslighet",
+              "pl": "Czułość ruchu",
+              "ru": "Чувствительность к движению",
+              "ko": "모션 감도",
+              "ar": "حساسية الحركة"
+            },
+            "example": "low"
+          }
+        ],
+        "id": "sensitivity.motion_changed"
       },
       {
         "title": {
@@ -3834,6 +4122,54 @@
       },
       {
         "title": {
+          "en": "The target distance changed",
+          "nl": "De doelafstand is gewijzigd",
+          "da": "Målafstanden er ændret",
+          "de": "Die Zieldistanz hat sich geändert",
+          "es": "La distancia objetivo ha cambiado",
+          "fr": "La distance cible a changé",
+          "it": "La distanza target è cambiata",
+          "no": "Måldistansen er endret",
+          "sv": "Målavståndet har ändrats",
+          "pl": "Odległość docelowa uległa zmianie",
+          "ru": "Целевая дистанция изменилась",
+          "ko": "목표 거리가 변경되었습니다",
+          "ar": "تغيرت المسافة المستهدفة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=target_distance"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "target_distance",
+            "type": "number",
+            "title": {
+              "en": "Target distance",
+              "nl": "Doelafstand",
+              "da": "Målafstand",
+              "de": "Zieldistanz",
+              "es": "Distancia objetivo",
+              "fr": "Distance cible",
+              "it": "Distanza target",
+              "no": "Måldistanse",
+              "sv": "Målavstånd",
+              "pl": "Odległość docelowa",
+              "ru": "Целевая дистанция",
+              "ko": "목표 거리",
+              "ar": "المسافة المستهدفة"
+            },
+            "example": 1.5
+          }
+        ],
+        "id": "target_distance_changed"
+      },
+      {
+        "title": {
           "en": "The frost protection temperature changed",
           "nl": "De vorstbeveiliging temperatuur is gewijzigd",
           "da": "Frostsikringstemperaturen er ændret",
@@ -3975,6 +4311,54 @@
           }
         ],
         "id": "valve_state_changed"
+      },
+      {
+        "title": {
+          "en": "The weather condition changed",
+          "nl": "De weerconditie is gewijzigd",
+          "da": "Vejrforholdene er ændret",
+          "de": "Die Wetterbedingungen haben sich geändert",
+          "es": "La condición meteorológica ha cambiado",
+          "fr": "La condition météorologique a changé",
+          "it": "La condizione meteorologica è cambiata",
+          "no": "Værforholdene er endret",
+          "sv": "Väderförhållandena har ändrats",
+          "pl": "Warunki pogodowe uległy zmianie",
+          "ru": "Погодные условия изменились",
+          "ko": "날씨 상태가 변경되었습니다",
+          "ar": "تغيرت حالة الطقس"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=weather_condition"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "weather_condition",
+            "type": "string",
+            "title": {
+              "en": "Weather condition",
+              "nl": "Weerconditie",
+              "da": "Vejrforhold",
+              "de": "Wetterbedingungen",
+              "es": "Condición meteorológica",
+              "fr": "Condition météorologique",
+              "it": "Condizione meteorologica",
+              "no": "Værforhold",
+              "sv": "Väderförhållanden",
+              "pl": "Warunki pogodowe",
+              "ru": "Погодные условия",
+              "ko": "날씨 상태",
+              "ar": "حالة الطقس"
+            },
+            "example": "sunny"
+          }
+        ],
+        "id": "weather_condition_changed"
       }
     ],
     "conditions": [
@@ -6650,66 +7034,6 @@
           }
         ],
         "id": "onoff.self_test"
-      },
-      {
-        "title": {
-          "en": "Switch system mode Heat or Off",
-          "nl": "Schakel systeemmodus Verwarming of Uit",
-          "da": "Skift systemtilstand Varme eller Fra",
-          "de": "Wechseln Sie den Systemmodus Heizen oder Aus",
-          "es": "Cambiar el modo del sistema Calor o Apagar",
-          "fr": "Changer le mode système Chauffage ou Arrêt",
-          "it": "Cambia la modalità di sistema Riscaldare o Spento",
-          "no": "Bytt systemmodus Varme eller Av",
-          "sv": "Byt systemläge Värme eller Av",
-          "pl": "Przełącz tryb systemu Grzanie lub Wyłączony",
-          "ru": "Переключите режим системы Обогрев или Выкл",
-          "ko": "시스템 모드를 난방 또는 끄기로 전환",
-          "ar": "تبديل وضع النظام إلى تدفئة أو إيقاف"
-        },
-        "titleFormatted": {
-          "en": "Set system mode to heat [[val]]",
-          "nl": "Stel systeemmodus in op verwarming [[val]]",
-          "da": "Indstil systemtilstand til varme [[val]]",
-          "de": "Systemmodus auf Heizen einstellen [[val]]",
-          "es": "Poner el modo del sistema en calor [[val]]",
-          "fr": "Réglez le mode système sur chauffage [[val]]",
-          "it": "Imposta la modalità di sistema su riscaldamento [[val]]",
-          "no": "Sett systemmodus til varme [[val]]",
-          "sv": "Ställ in systemläge till värme [[val]]",
-          "pl": "Ustaw tryb systemu na ogrzewanie [[val]]",
-          "ru": "Установите режим системы на обогрев [[val]]",
-          "ko": "시스템 모드를 난방으로 설정 [[val]]",
-          "ar": "تعيين وضع النظام إلى تدفئة [[val]]"
-        },
-        "highlight": true,
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=device|group&capabilities=onoff.system_mode"
-          },
-          {
-            "type": "checkbox",
-            "name": "val",
-            "title": {
-              "en": "Heat",
-              "nl": "Verwarming",
-              "da": "Varme",
-              "de": "Heizen",
-              "es": "Calor",
-              "fr": "Chauffage",
-              "it": "Riscaldamento",
-              "no": "Varme",
-              "sv": "Värme",
-              "pl": "Ogrzewanie",
-              "ru": "Обогрев",
-              "ko": "난방",
-              "ar": "تدفئة"
-            }
-          }
-        ],
-        "id": "onoff.system_mode"
       },
       {
         "title": {
@@ -10181,25 +10505,6 @@
           },
           "uiComponent": "button",
           "uiQuickAction": false
-        },
-        "onoff.system_mode": {
-          "title": {
-            "en": "System mode",
-            "nl": "Systeemmodus",
-            "da": "Systemtilstand",
-            "de": "Systemmodus",
-            "es": "Modo del sistema",
-            "fr": "Mode du système",
-            "it": "Modalità sistema",
-            "no": "Systemmodus",
-            "sv": "Systemläge",
-            "pl": "Tryb systemu",
-            "ru": "Режим системы",
-            "ko": "시스템 모드",
-            "ar": "وضع النظام"
-          },
-          "uiComponent": "button",
-          "uiQuickAction": false
         }
       },
       "platforms": [
@@ -11203,25 +11508,6 @@
             "ru": "Самопроверка",
             "ko": "자체 테스트",
             "ar": "اختبار ذاتي"
-          },
-          "uiComponent": "button",
-          "uiQuickAction": false
-        },
-        "onoff.system_mode": {
-          "title": {
-            "en": "System mode",
-            "nl": "Systeemmodus",
-            "da": "Systemtilstand",
-            "de": "Systemmodus",
-            "es": "Modo del sistema",
-            "fr": "Mode du système",
-            "it": "Modalità sistema",
-            "no": "Systemmodus",
-            "sv": "Systemläge",
-            "pl": "Tryb systemu",
-            "ru": "Режим системы",
-            "ko": "시스템 모드",
-            "ar": "وضع النظام"
           },
           "uiComponent": "button",
           "uiQuickAction": false
@@ -12364,138 +12650,6 @@
       "uiComponent": "picker",
       "getable": true,
       "setable": true,
-      "insights": false
-    },
-    "custom_enum": {
-      "type": "enum",
-      "title": {
-        "en": "SELECTION",
-        "nl": "SELECTIE",
-        "da": "UDVALGELSE",
-        "de": "AUSWAHL",
-        "es": "SELECCIÓN",
-        "fr": "SÉLECTION",
-        "it": "SELEZIONE",
-        "no": "VALG",
-        "sv": "URVAL",
-        "pl": "WYBÓR",
-        "ru": "ВЫБОР",
-        "ko": "선택",
-        "ar": "اختيار"
-      },
-      "values": [
-        {
-          "id": "enum1",
-          "title": {
-            "en": "First option",
-            "nl": "Eerste optie",
-            "da": "Første mulighed",
-            "de": "Erste Option",
-            "es": "Primera opción",
-            "fr": "Première option",
-            "it": "Prima opzione",
-            "no": "Første alternativ",
-            "sv": "Första alternativet",
-            "pl": "Pierwsza opcja",
-            "ru": "Первый вариант",
-            "ko": "첫 번째 옵션",
-            "ar": "الخيار الأول"
-          }
-        },
-        {
-          "id": "enum2",
-          "title": {
-            "en": "Second option",
-            "nl": "Tweede optie",
-            "da": "Anden mulighed",
-            "de": "Zweite Option",
-            "es": "Segunda opción",
-            "fr": "Deuxième option",
-            "it": "Seconda opzione",
-            "no": "Andre alternativ",
-            "sv": "Andra alternativet",
-            "pl": "Druga opcja",
-            "ru": "Второй вариант",
-            "ko": "두 번째 옵션",
-            "ar": "الخيار الثاني"
-          }
-        },
-        {
-          "id": "enum3",
-          "title": {
-            "en": "Third option",
-            "nl": "Derde optie",
-            "da": "Tredje mulighed",
-            "de": "Dritte Option",
-            "es": "Tercera opción",
-            "fr": "Troisième option",
-            "it": "Terza opzione",
-            "no": "Tredje alternativ",
-            "sv": "Tredje alternativet",
-            "pl": "Trzecia opcja",
-            "ru": "Третий вариант",
-            "ko": "세 번째 옵션",
-            "ar": "الخيار الثالث"
-          }
-        },
-        {
-          "id": "enum4",
-          "title": {
-            "en": "Fourth option",
-            "nl": "Vierde optie",
-            "da": "Fjerde mulighed",
-            "de": "Vierte Option",
-            "es": "Cuarta opción",
-            "fr": "Quatrième option",
-            "it": "Quarta opzione",
-            "no": "Fjerde alternativ",
-            "sv": "Fjärde alternativet",
-            "pl": "Czwarta opcja",
-            "ru": "Четвертый вариант",
-            "ko": "네 번째 옵션",
-            "ar": "الخيار الرابع"
-          }
-        }
-      ],
-      "uiComponent": "picker",
-      "getable": true,
-      "setable": false,
-      "insights": false
-    },
-    "custom_number": {
-      "type": "number",
-      "title": {
-        "en": ""
-      },
-      "units": {
-        "en": ""
-      },
-      "getable": true,
-      "setable": false,
-      "insights": true
-    },
-    "custom_string": {
-      "type": "string",
-      "title": {
-        "en": "Text",
-        "nl": "Tekst",
-        "da": "Tekst",
-        "de": "Text",
-        "es": "Texto",
-        "fr": "Texte",
-        "it": "Testo",
-        "no": "Tekst",
-        "sv": "Text",
-        "pl": "Tekst",
-        "ru": "Текст",
-        "ko": "텍스트",
-        "ar": "نص"
-      },
-      "units": {
-        "en": ""
-      },
-      "getable": true,
-      "setable": false,
       "insights": false
     },
     "effect": {

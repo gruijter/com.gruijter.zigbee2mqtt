@@ -37,6 +37,17 @@ interface ManifestFlowCondition {
   args?: Array<{ filter?: string }>;
 }
 
+// Action cards that are registered with their own listener instead of the generic capability one
+const CUSTOM_ACTIONS = ['custom_payload_set'];
+
+const IS_ON_SUFFIX = '_is_on';
+
+// Returns the first capability from a card device filter, e.g. 'driver_id=device&capabilities=onoff.l1'
+function capabilityFromFilter(args?: Array<{ filter?: string }>): string | null {
+  const match = args?.[0]?.filter?.match(/capabilities=([A-Za-z0-9_.]+)/);
+  return match ? match[1] : null;
+}
+
 module.exports = class MyApp extends Homey.App {
 
   async onInit() {
@@ -63,8 +74,11 @@ module.exports = class MyApp extends Homey.App {
     const actionList = this.manifest.flow.actions as ManifestFlowAction[];
 
     actionList.forEach((action) => {
+      // actions that get their own listener further down
+      if (CUSTOM_ACTIONS.includes(action.id)) return;
+
       // actions for bridge
-      if (action.args && action.args[0].filter && action.args[0].filter.includes('bridge')) {
+      if (action.args?.[0]?.filter?.includes('driver_id=bridge')) {
         this.log('setting up Bridge action listener', action.id);
         actionListeners[action.id] = this.homey.flow.getActionCard(action.id);
         actionListeners[action.id].registerRunListener(async (args) => {
@@ -117,15 +131,23 @@ module.exports = class MyApp extends Homey.App {
     if (!conditionList) return;
 
     conditionList.forEach((condition) => {
-      this.log('setting up condition listener', condition.id);
+      // All condition cards are '<capability>_is_on' and check for a true value. A card in another
+      // format needs its own listener: skip it here, so it fails loudly instead of silently
+      // evaluating the wrong capability.
+      if (!condition.id.endsWith(IS_ON_SUFFIX)) {
+        this.log('skipping condition listener with unsupported format', condition.id);
+        return;
+      }
+      // Prefer the capability from the card filter, and fall back to the card id
+      const capabilityName = capabilityFromFilter(condition.args)
+        || condition.id.slice(0, -IS_ON_SUFFIX.length);
+
+      this.log('setting up condition listener', condition.id, `(capability ${capabilityName})`);
       conditionListeners[condition.id] = this.homey.flow.getConditionCard(condition.id);
       conditionListeners[condition.id].registerRunListener(async (args) => {
         try {
           const device = args.device as Zigbee2MQTTDevice;
-          // Extract capability name from condition id (e.g., "onoff.l1_is_on" -> "onoff.l1")
-          const capabilityName = condition.id.replace('_is_on', '');
-          const capabilityValue = await device.getCapabilityValue(capabilityName);
-          return capabilityValue === true;
+          return device.getCapabilityValue(capabilityName) === true;
         } catch (error) {
           this.error(error);
           return false;
