@@ -27,6 +27,7 @@ import Zigbee2MQTTDevice from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeGroup extends Zigbee2MQTTDevice {
   listUpdateEvent = 'grouplistupdate';
+  zigbee2MqttType = 'Group';
 
   getDeviceInfo() {
     if (!this.bridge || !this.bridge.devices || !this.bridge.groups) {
@@ -46,11 +47,6 @@ module.exports = class ZigbeeGroup extends Zigbee2MQTTDevice {
     const devices = allDevices.filter((dev: Z2MDevice) => dev.definition && dev.definition.exposes && members.includes(dev.ieee_address));
 
     return { type: 'group' as const, device: group, devices };
-  }
-
-  async onInit() {
-    this.zigbee2MqttType = 'Group';
-    await super.onInit();
   }
 
 };

@@ -23,10 +23,8 @@ import Homey from 'homey';
 import PairSession from 'homey/lib/PairSession';
 import * as MQTT from 'mqtt';
 import type { MqttClient, IClientOptions } from 'mqtt';
-import util from 'util';
 import { BridgeSettings, MQTTSettings } from '../../types';
-
-const setTimeoutPromise = util.promisify(setTimeout);
+import { setTimeoutPromise } from '../../utilities';
 
 const capabilities = [
   'allow_joining',

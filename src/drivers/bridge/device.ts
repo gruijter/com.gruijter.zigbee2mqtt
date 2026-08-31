@@ -22,17 +22,14 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 
 import Homey from 'homey';
 import crypto from 'crypto';
-import util from 'util';
 import type { MqttClient } from 'mqtt';
 import {
   DeviceAvailability, Z2MDevice, Z2MGroup, BridgeSettings,
 } from '../../types';
 import {
-  remainingSeconds, setDeviceCapability, setDeviceSetting, syncCapabilities,
+  remainingSeconds, restartDevice, setDeviceCapability, setDeviceSetting, setTimeoutPromise, syncCapabilities,
 } from '../../utilities';
 import Zigbee2MQTTBridgeDriver from './driver';
-
-const setTimeoutPromise = util.promisify(setTimeout);
 
 export default class Zigbee2MQTTBridge extends Homey.Device {
   settings: BridgeSettings;
@@ -115,17 +112,9 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
     }
   }
 
-  async restartDevice(delay: number) {
-    // this.destroyListeners();
-    if (this.restarting) return;
-    this.restarting = true;
-    await this.destroyListeners();
-    if (this.client) await this.client.endAsync();
-    const dly = delay || 1000 * 5;
-    this.log(`Device will restart in ${dly / 1000} seconds`);
-    // this.setUnavailable('Device is restarting');
-    await setTimeoutPromise(dly);
-    this.onInit().catch((error) => this.error(error));
+  async restartDevice(delay?: number) {
+    // destroyListeners() ends the MQTT client, so the restart does not leave one behind
+    return restartDevice(this, delay);
   }
 
   async setCapability(capability: string, value: any) {

@@ -2,7 +2,7 @@
 
 import util from 'util';
 
-const setTimeoutPromise = util.promisify(setTimeout);
+export const setTimeoutPromise = util.promisify(setTimeout);
 
 interface CapabilityHost {
   hasCapability(capability: string): boolean;
@@ -125,6 +125,27 @@ export async function syncCapabilities(
   }
 
   return 'changed';
+}
+
+interface RestartableDevice {
+  restarting: boolean;
+  destroyListeners(): void | Promise<void>;
+  onInit(): Promise<void>;
+  log: (...args: any[]) => void;
+  error: (...args: any[]) => void;
+}
+
+/**
+ * Tears the device down and runs onInit again after a delay. A restart that is already pending
+ * wins: onInit clears the flag when it is done.
+ */
+export async function restartDevice(device: RestartableDevice, delay = 5000) {
+  if (device.restarting) return;
+  device.restarting = true;
+  await device.destroyListeners();
+  device.log(`Device will restart in ${delay / 1000} seconds`);
+  await setTimeoutPromise(delay);
+  await device.onInit().catch((error) => device.error(error));
 }
 
 /**

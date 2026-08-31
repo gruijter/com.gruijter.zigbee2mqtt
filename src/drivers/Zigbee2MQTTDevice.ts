@@ -24,17 +24,16 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 
 import Homey from 'homey';
 import crypto from 'crypto';
-import util from 'util';
 import {
   mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature,
 } from '../capabilitymap';
 import {
   CapabilityMapping, CapabilityMappings, DeviceAvailability, Z2MDevice, Z2MGroup, DeviceSettings, CapabilityOptions, Z2MState,
 } from '../types';
-import { setDeviceCapability, setDeviceSetting, syncCapabilities } from '../utilities';
+import {
+  restartDevice, setDeviceCapability, setDeviceSetting, setTimeoutPromise, syncCapabilities,
+} from '../utilities';
 import Zigbee2MQTTBridge from './bridge/device';
-
-const setTimeoutPromise = util.promisify(setTimeout);
 
 // Store version - increment when CapabilityMappings format changes.
 // Exported so the drivers write it when they store the mappings during pairing: without it the
@@ -60,7 +59,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   deviceTopic: string;
   restarting: boolean;
   availability: DeviceAvailability['availability'];
-  zigbee2MqttType: string;
+  // 'Device' or 'Group', used in the log and in the messages shown on the device
+  abstract zigbee2MqttType: string;
   eventListenerBridgeOffline: ((offline: boolean) => void) | null;
   eventListenerListUpdate: (() => void) | null;
   // Homey event that signals the Zigbee2MQTT device or group list was updated
@@ -324,18 +324,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     return Math.round(durationMs / 100) / 10; // round to 0.1s precision
   }
 
-  async restartDevice(delay: number = 1000 * 5) {
-    if (this.restarting) return;
-    this.restarting = true;
-
-    if (this.isConnected) {
-      this.destroyListeners();
-    }
-
-    this.log(`Device will restart in ${delay / 1000} seconds`);
-
-    await setTimeoutPromise(delay);
-    await this.onInit().catch((error) => this.error(error));
+  async restartDevice(delay?: number) {
+    return restartDevice(this, delay);
   }
 
   setSetting(setting: string, value: any) {

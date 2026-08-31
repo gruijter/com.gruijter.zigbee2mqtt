@@ -27,6 +27,7 @@ import Zigbee2MQTTDevice from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
   listUpdateEvent = 'devicelistupdate';
+  zigbee2MqttType = 'Device';
 
   getDeviceInfo() {
     if (!this.bridge || !this.bridge.devices) {
@@ -46,11 +47,6 @@ module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
       type: 'device' as const,
       device,
     };
-  }
-
-  async onInit() {
-    this.zigbee2MqttType = 'Device';
-    await super.onInit();
   }
 
 };
