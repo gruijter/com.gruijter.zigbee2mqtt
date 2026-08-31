@@ -52,6 +52,13 @@ module.exports = class ZigbeeGroupDriver extends Zigbee2MQTTDriver {
               const models = [...new Set(devices.map((dev) => dev.definition.model).filter((n) => n))].join(', ');
               const description = [...new Set(devices.map((dev) => dev.definition.description).filter((n) => n))].join(', ');
 
+              // A group can have members that Zigbee2MQTT does not (yet) support, or that are still
+              // interviewing. Skip such a group instead of failing the pairing of all other groups.
+              if (devices.length === 0) {
+                this.log(`Skipping group ${group.friendly_name}: no supported member devices`);
+                return;
+              }
+
               // get all caps with isGroup option (skips linkquality automatically)
               const capabilityMappings = mapCapabilities(devices[0], { isGroup: true });
               const { homeyClass, icon } = mapClassAndIcon(devices[0]);

@@ -162,6 +162,12 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     if (deviceInfo) {
       const isGroup = deviceInfo.type === 'group';
       const device = isGroup ? deviceInfo.devices[0] : deviceInfo.device;
+      if (!device) {
+        // Group without supported members, or members not interviewed yet. Keep the existing
+        // store and retry on the next device/group list update.
+        this.log(`Cannot migrate store for ${this.getName()}: no supported member devices`);
+        return false;
+      }
       const discoveredProperties = this.store?.discoveredProperties || [];
       const capabilityMappings = mapCapabilities(device, { isGroup, discoveredProperties });
 
