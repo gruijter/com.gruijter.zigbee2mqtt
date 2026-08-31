@@ -579,7 +579,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         return;
       }
 
-      // Device deleted deleted
+      // Device or group was deleted in Zigbee2MQTT
       this.error(this.zigbee2MqttType, 'was deleted in Zigbee2MQTT', this.settings.friendly_name);
       this.setUnavailable(`${this.zigbee2MqttType} went missing in Zigbee2MQTT`).catch(this.error);
       this.availability = 'offline';

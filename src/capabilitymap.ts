@@ -62,6 +62,7 @@ import { hsToXy, xyYToHueSat } from './utilities';
  *                         writes it and the trigger would echo our own flow action
  *     button.identify     the converter only ever yields false, so it cannot change
  *     last_seen           updates on every message from the device, a trigger would spam flows
+ *     sensor              configuration only: which temperature sensor a thermostat uses
  * - The only file to modify to add device support is this capabilitymap
  */
 

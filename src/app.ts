@@ -70,7 +70,6 @@ module.exports = class MyApp extends Homey.App {
     // const setDimL1 = this.homey.flow.getActionCard('set_dim.l1');
     // setDimL1.registerRunListener((args) => args.device.setCommand({ brightness_l1: Number(args.dim) * 254 }, 'flow'));
 
-    const actionListeners: Record<string, Homey.FlowCardAction> = {};
     const actionList = this.manifest.flow.actions as ManifestFlowAction[];
 
     actionList.forEach((action) => {
@@ -80,8 +79,7 @@ module.exports = class MyApp extends Homey.App {
       // actions for bridge
       if (action.args?.[0]?.filter?.includes('driver_id=bridge')) {
         this.log('setting up Bridge action listener', action.id);
-        actionListeners[action.id] = this.homey.flow.getActionCard(action.id);
-        actionListeners[action.id].registerRunListener(async (args) => {
+        this.homey.flow.getActionCard(action.id).registerRunListener(async (args) => {
           try {
             const method = (args.device as any)[action.id];
             if (typeof method === 'function') {
@@ -98,8 +96,7 @@ module.exports = class MyApp extends Homey.App {
 
       // actions for device or group
       this.log('setting up action listener', action.id);
-      actionListeners[action.id] = this.homey.flow.getActionCard(action.id);
-      actionListeners[action.id].registerRunListener(async (args) => {
+      this.homey.flow.getActionCard(action.id).registerRunListener(async (args) => {
         try {
           const device = args.device as Zigbee2MQTTDevice;
           await device.setCapabilityCommand(action.id, args.val, 'flow');
@@ -111,8 +108,7 @@ module.exports = class MyApp extends Homey.App {
 
     // add custom payload action
     this.log('setting up action listener custom_payload_set');
-    actionListeners.custom_payload_set = this.homey.flow.getActionCard('custom_payload_set');
-    actionListeners.custom_payload_set.registerRunListener(async (args) => {
+    this.homey.flow.getActionCard('custom_payload_set').registerRunListener(async (args) => {
       try {
         await args.device.setCustomPayload(args.val, 'flow');
       } catch (error) {
@@ -125,7 +121,6 @@ module.exports = class MyApp extends Homey.App {
   }
 
   registerFlowConditions() {
-    const conditionListeners: Record<string, Homey.FlowCardCondition> = {};
     const conditionList = this.manifest.flow.conditions as ManifestFlowCondition[] | undefined;
 
     if (!conditionList) return;
@@ -143,8 +138,7 @@ module.exports = class MyApp extends Homey.App {
         || condition.id.slice(0, -IS_ON_SUFFIX.length);
 
       this.log('setting up condition listener', condition.id, `(capability ${capabilityName})`);
-      conditionListeners[condition.id] = this.homey.flow.getConditionCard(condition.id);
-      conditionListeners[condition.id].registerRunListener(async (args) => {
+      this.homey.flow.getConditionCard(condition.id).registerRunListener(async (args) => {
         try {
           const device = args.device as Zigbee2MQTTDevice;
           return device.getCapabilityValue(capabilityName) === true;
