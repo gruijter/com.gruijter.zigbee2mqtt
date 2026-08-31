@@ -1,6 +1,15 @@
 {
-  "extends": "@tsconfig/node18/tsconfig.json",
+  "extends": "@tsconfig/node22/tsconfig.json",
   "compilerOptions": {
+    // Homey runs apps in a Node 22 sandbox on every model from firmware v12.9.0 (see the version
+    // table at apps.developer.homey.app/the-basics/app). That is not the Node the core runs on,
+    // which is v12 on a Pro 2019 and v24 on a Pro 2023 - apps do not see it. This app requires
+    // >=12.11.0, so Node 22 is what it runs on everywhere.
+    //
+    // lib is pinned below the preset's es2024 because @typescript-eslint/parser 5.x rejects that
+    // value and fails to parse every source file. The lint stack (eslint 7 + eslint-config-athom 3)
+    // has to move as one before this can follow the preset; target stays es2022 either way.
+    "lib": ["es2023"],
     "outDir": ".homeybuild/",
     "rootDir": "./src",
     "sourceMap": true,
