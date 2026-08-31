@@ -1,0 +1,17 @@
+# Tests
+
+Run with `npm test`. That compiles `src/` to `.homeybuild/` first, because the tests import the
+compiled JavaScript: everything under test is a pure function over plain data, so no Homey runtime
+and no device are needed.
+
+| File | Covers |
+| --- | --- |
+| `capabilitymap.test.js` | `mapCapabilities`, `getCapabilityConverters`, `isPropertySupported`: which Homey capabilities an exposes list produces, and the value conversion both ways |
+| `classandicon.test.js` | `mapClassAndIcon`: the description keywords, their precedence, the exposed property fallback, and whether every icon it can return exists in both driver asset folders |
+| `manifest.test.js` | The capability map against the composed `app.json`: undefined capabilities, dead flow cards, unused capability definitions, and capabilities with no way to use them in a flow |
+| `synccapabilities.test.js` | `syncCapabilities`: the capability migration shared by the bridge, device and group, with a fake device |
+
+Adding a device mapping usually means `capabilitymap.test.js` (if the conversion is not a plain
+pass-through) and nothing else: `manifest.test.js` checks the flow cards for every capability on
+its own. When a capability is deliberately left without a trigger card, add it to
+`NO_TRIGGER_BY_DESIGN` in `manifest.test.js` and to the comment in `src/capabilitymap.ts`.

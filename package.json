@@ -7,6 +7,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test 'test/**/*.test.js'",
     "watch": "tsc -w",
     "start": "homey app run --remote",
     "install-homey": "homey app install",
