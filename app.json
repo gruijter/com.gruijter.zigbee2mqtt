@@ -277,6 +277,102 @@
       },
       {
         "title": {
+          "en": "The action level changed",
+          "nl": "Het actieniveau is gewijzigd",
+          "da": "Handlingsniveauet blev ændret",
+          "de": "Das Aktionsniveau hat sich geändert",
+          "es": "El nivel de acción ha cambiado",
+          "fr": "Le niveau d'action a changé",
+          "it": "Il livello di azione è cambiato",
+          "no": "Handlingsnivået er endret",
+          "sv": "Åtgärdsnivån har ändrats",
+          "pl": "Poziom akcji został zmieniony",
+          "ru": "Уровень действия изменился",
+          "ko": "작동 레벨이 변경되었습니다",
+          "ar": "تغير مستوى الإجراء"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=action_level"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "action_level",
+            "type": "number",
+            "title": {
+              "en": "Action level",
+              "nl": "Actieniveau",
+              "da": "Handlingsniveau",
+              "de": "Aktionsniveau",
+              "es": "Nivel de acción",
+              "fr": "Niveau d'action",
+              "it": "Livello di azione",
+              "no": "Handlingsnivå",
+              "sv": "Åtgärdsnivå",
+              "pl": "Poziom akcji",
+              "ru": "Уровень действия",
+              "ko": "작동 레벨",
+              "ar": "مستوى الإجراء"
+            },
+            "example": 128
+          }
+        ],
+        "id": "action_level_changed"
+      },
+      {
+        "title": {
+          "en": "The action transition time changed",
+          "nl": "De actie overgangstijd is gewijzigd",
+          "da": "Handlingens overgangstid blev ændret",
+          "de": "Die Aktions-Übergangszeit hat sich geändert",
+          "es": "El tiempo de transición de acción ha cambiado",
+          "fr": "Le temps de transition d'action a changé",
+          "it": "Il tempo di transizione dell'azione è cambiato",
+          "no": "Handlingens overgangstid er endret",
+          "sv": "Åtgärdsövergångstiden har ändrats",
+          "pl": "Czas przejścia akcji został zmieniony",
+          "ru": "Время перехода действия изменилось",
+          "ko": "작동 전환 시간이 변경되었습니다",
+          "ar": "تغير وقت انتقال الإجراء"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=action_transition_time"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "action_transition_time",
+            "type": "number",
+            "title": {
+              "en": "Action transition time",
+              "nl": "Actie overgangstijd",
+              "da": "Handling overgangstid",
+              "de": "Aktions-Übergangszeit",
+              "es": "Tiempo de transición de acción",
+              "fr": "Temps de transition d'action",
+              "it": "Tempo di transizione azione",
+              "no": "Handling overgangstid",
+              "sv": "Åtgärdsövergångstid",
+              "pl": "Czas przejścia akcji",
+              "ru": "Время перехода действия",
+              "ko": "작동 전환 시간",
+              "ar": "وقت انتقال الإجراء"
+            },
+            "example": 0.1
+          }
+        ],
+        "id": "action_transition_time_changed"
+      },
+      {
+        "title": {
           "en": "Window Closed",
           "nl": "Raam Gesloten",
           "da": "Vindue lukket",
@@ -11837,6 +11933,56 @@
       "setable": false,
       "insights": true,
       "icon": "./assets/action_group.svg"
+    },
+    "action_level": {
+      "type": "number",
+      "title": {
+        "en": "Action level",
+        "nl": "Actieniveau",
+        "da": "Handlingsniveau",
+        "de": "Aktionsniveau",
+        "es": "Nivel de acción",
+        "fr": "Niveau d'action",
+        "it": "Livello di azione",
+        "no": "Handlingsnivå",
+        "sv": "Åtgärdsnivå",
+        "pl": "Poziom akcji",
+        "ru": "Уровень действия",
+        "ko": "작동 레벨",
+        "ar": "مستوى الإجراء"
+      },
+      "units": {
+        "en": ""
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "icon": "./assets/action_level.svg"
+    },
+    "action_transition_time": {
+      "type": "number",
+      "title": {
+        "en": "Action transition time",
+        "nl": "Actie overgangstijd",
+        "da": "Handling overgangstid",
+        "de": "Aktions-Übergangszeit",
+        "es": "Tiempo de transición de acción",
+        "fr": "Temps de transition d'action",
+        "it": "Tempo di transizione azione",
+        "no": "Handling overgangstid",
+        "sv": "Åtgärdsövergångstid",
+        "pl": "Czas przejścia akcji",
+        "ru": "Время перехода действия",
+        "ko": "작동 전환 시간",
+        "ar": "وقت انتقال الإجراء"
+      },
+      "units": {
+        "en": ""
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "icon": "./assets/action_transition_time.svg"
     },
     "alarm_offline": {
       "type": "boolean",

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The action level changed",
+    "nl": "Het actieniveau is gewijzigd",
+    "da": "Handlingsniveauet blev ændret",
+    "de": "Das Aktionsniveau hat sich geändert",
+    "es": "El nivel de acción ha cambiado",
+    "fr": "Le niveau d'action a changé",
+    "it": "Il livello di azione è cambiato",
+    "no": "Handlingsnivået er endret",
+    "sv": "Åtgärdsnivån har ändrats",
+    "pl": "Poziom akcji został zmieniony",
+    "ru": "Уровень действия изменился",
+    "ko": "작동 레벨이 변경되었습니다",
+    "ar": "تغير مستوى الإجراء"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=action_level"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "action_level",
+      "type": "number",
+      "title": {
+        "en": "Action level",
+        "nl": "Actieniveau",
+        "da": "Handlingsniveau",
+        "de": "Aktionsniveau",
+        "es": "Nivel de acción",
+        "fr": "Niveau d'action",
+        "it": "Livello di azione",
+        "no": "Handlingsnivå",
+        "sv": "Åtgärdsnivå",
+        "pl": "Poziom akcji",
+        "ru": "Уровень действия",
+        "ko": "작동 레벨",
+        "ar": "مستوى الإجراء"
+      },
+      "example": 128
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Action transition time",
+    "nl": "Actie overgangstijd",
+    "da": "Handling overgangstid",
+    "de": "Aktions-Übergangszeit",
+    "es": "Tiempo de transición de acción",
+    "fr": "Temps de transition d'action",
+    "it": "Tempo di transizione azione",
+    "no": "Handling overgangstid",
+    "sv": "Åtgärdsövergångstid",
+    "pl": "Czas przejścia akcji",
+    "ru": "Время перехода действия",
+    "ko": "작동 전환 시간",
+    "ar": "وقت انتقال الإجراء"
+  },
+  "units": {
+    "en": ""
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "icon": "./assets/action_transition_time.svg"
+}

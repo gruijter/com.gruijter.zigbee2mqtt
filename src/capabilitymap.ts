@@ -243,6 +243,9 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   y_axis: ['meter_axis_y', (v) => Number(v)],
   z_axis: ['meter_axis_z', (v) => Number(v)],
   action_group: ['action_group', (v) => Number(v)],
+  action_level: ['action_level', (v) => Number(v)],
+  // Raw Z2M value; scale differs per fromZigbee converter (transtime or transtime/100), so no fixed unit here
+  action_transition_time: ['action_transition_time', (v) => Number(v)],
 
   // Custom string capabilities
   action: ['action', (v) => (v || '').toString()],

@@ -1,0 +1,25 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Action level",
+    "nl": "Actieniveau",
+    "da": "Handlingsniveau",
+    "de": "Aktionsniveau",
+    "es": "Nivel de acción",
+    "fr": "Niveau d'action",
+    "it": "Livello di azione",
+    "no": "Handlingsnivå",
+    "sv": "Åtgärdsnivå",
+    "pl": "Poziom akcji",
+    "ru": "Уровень действия",
+    "ko": "작동 레벨",
+    "ar": "مستوى الإجراء"
+  },
+  "units": {
+    "en": ""
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "icon": "./assets/action_level.svg"
+}
