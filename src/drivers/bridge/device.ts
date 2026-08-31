@@ -21,12 +21,13 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 'use strict';
 
 import Homey from 'homey';
+import crypto from 'crypto';
 import util from 'util';
 import type { MqttClient } from 'mqtt';
 import {
   DeviceAvailability, Z2MDevice, Z2MGroup, BridgeSettings,
 } from '../../types';
-import { setDeviceCapability, setDeviceSetting } from '../../utilities';
+import { setDeviceCapability, setDeviceSetting, syncCapabilities } from '../../utilities';
 import Zigbee2MQTTBridgeDriver from './driver';
 
 const setTimeoutPromise = util.promisify(setTimeout);
@@ -42,9 +43,12 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
   endTime: number | null;
   listenersSet: boolean;
   groups: Z2MGroup[];
+  // Identifies this onInit run, so slow work can detect that a restart superseded it
+  sessionId: string | null;
 
   async onInit() {
     try {
+      this.sessionId = crypto.randomBytes(4).toString('hex');
       this.settings = this.getSettings();
       this.baseTopic = `${this.settings.topic}`; // default zigbee2mqtt
       this.devices = await this.getStoreValue('devices') || [];
@@ -66,6 +70,7 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
   }
 
   async onUninit() {
+    this.sessionId = null;
     this.log('Device unInit', this.getName());
     await this.destroyListeners();
     await setTimeoutPromise(5000); // wait 5 secs
@@ -81,6 +86,7 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
   }
 
   async onDeleted() {
+    this.sessionId = null;
     await this.destroyListeners();
     this.log('Device deleted', this.getName());
   }
@@ -88,36 +94,20 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
   async migrate() {
     try {
       this.log(`checking device migration for ${this.getName()}`);
-      // store the capability states before migration
-      const sym = Object.getOwnPropertySymbols(this).find((s) => String(s) === 'Symbol(state)');
-      const state = sym ? (this as any)[sym] : {};
-      // check and repair incorrect capability(order)
-      let capsChanged = false;
+      const { sessionId } = this;
       const correctCaps = (this.driver as Zigbee2MQTTBridgeDriver).ds.deviceCapabilities;
-      for (let index = 0; index < correctCaps.length; index += 1) {
-        const caps = this.getCapabilities();
-        const newCap = correctCaps[index];
-        if (caps[index] !== newCap) {
+
+      const result = await syncCapabilities(this, correctCaps, {
+        // The bridge capability list is fixed, so its order is repaired as well
+        enforceOrder: true,
+        onFirstChange: () => {
           this.setUnavailable('Bridge device is migrating. Please wait!').catch(this.error);
-          capsChanged = true;
-          // remove all caps from here
-          for (let i = index; i < caps.length; i += 1) {
-            this.log(`removing capability ${caps[i]} for ${this.getName()}`);
-            await this.removeCapability(caps[i])
-              .catch((error) => this.log(error));
-            await setTimeoutPromise(2 * 1000); // wait a bit for Homey to settle
-          }
-          // add the new cap
-          this.log(`adding capability ${newCap} for ${this.getName()}`);
-          await this.addCapability(newCap);
-          // restore capability state
-          if (state[newCap]) this.log(`${this.getName()} restoring value ${newCap} to ${state[newCap]}`);
-          // else this.log(`${this.getName()} has gotten a new capability ${newCap}!`);
-          if (state[newCap] !== undefined) await this.setCapability(newCap, state[newCap]);
-          await setTimeoutPromise(2 * 1000); // wait a bit for Homey to settle
-        }
-      }
-      if (capsChanged) this.restartDevice(1 * 1000).catch((error) => this.error(error));
+        },
+        isSuperseded: () => this.sessionId !== sessionId,
+      });
+
+      if (result === 'aborted') this.log(`migration for ${this.getName()} was superseded by a restart`);
+      if (result === 'changed') this.restartDevice(1 * 1000).catch((error) => this.error(error));
     } catch (error) {
       this.error(error);
     }

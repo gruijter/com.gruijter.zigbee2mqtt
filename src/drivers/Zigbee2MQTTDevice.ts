@@ -23,12 +23,13 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 'use strict';
 
 import Homey from 'homey';
+import crypto from 'crypto';
 import util from 'util';
 import { mapCapabilities, getCapabilityConverters, isPropertySupported } from '../capabilitymap';
 import {
   CapabilityMapping, CapabilityMappings, DeviceAvailability, Z2MDevice, Z2MGroup, DeviceSettings, CapabilityOptions, Z2MState,
 } from '../types';
-import { setDeviceCapability, setDeviceSetting } from '../utilities';
+import { setDeviceCapability, setDeviceSetting, syncCapabilities } from '../utilities';
 import Zigbee2MQTTBridge from './bridge/device';
 
 const setTimeoutPromise = util.promisify(setTimeout);
@@ -63,6 +64,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   bridgeOffline: boolean;
   capabilityListeners: Record<string, boolean>;
   unmappedLogged: Set<string> = new Set();
+  // Identifies this onInit run, so slow work can detect that a restart superseded it
+  sessionId: string | null;
 
   // Returns null (never throws) when the bridge is not ready yet, or when the device/group is
   // not present in the bridge data. Callers must handle null.
@@ -80,6 +83,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
   async onInit() {
     try {
+      this.sessionId = crypto.randomBytes(4).toString('hex');
       this.store = this.getStore();
       this.settings = this.getSettings();
       await this.connectBridge();
@@ -112,6 +116,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   }
 
   async onUninit() {
+    this.sessionId = null;
     this.log(this.zigbee2MqttType, 'unInit', this.getName());
     this.destroyListeners();
     await setTimeoutPromise(2000); // wait 2 secs
@@ -137,6 +142,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   }
 
   async onDeleted() {
+    this.sessionId = null;
     this.destroyListeners();
     this.log(this.zigbee2MqttType, 'deleted', this.getName());
   }
@@ -210,57 +216,33 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       return false;
     }
     const { capabilityMappings } = this.store;
+    const mappedCaps = [...new Set(Object.values(capabilityMappings).flatMap((m) => m.homeyCapabilities))];
+    const { sessionId } = this;
 
-    // Get capability sets for comparison
-    const currentCaps = new Set(this.getCapabilities());
-    const mappedCaps = new Set(Object.values(capabilityMappings).flatMap((m) => m.homeyCapabilities));
+    const result = await syncCapabilities(this, mappedCaps, {
+      // The capability order follows from the Z2M exposes, reordering existing devices would mean
+      // removing and re-adding capabilities that are perfectly fine
+      enforceOrder: false,
+      onFirstChange: () => {
+        this.setUnavailable(`${this.zigbee2MqttType} is migrating. Please wait!`).catch(this.error);
+        this.log(`${this.getName()} is migrating. Please wait!`);
+      },
+      isSuperseded: () => this.sessionId !== sessionId,
+    });
 
-    // Capabilities to ADD: in mappings but not on device
-    const capsToAdd = [...mappedCaps].filter((cap) => !currentCaps.has(cap));
-
-    // Capabilities to REMOVE: on device but not in mappings
-    const capsToRemove = [...currentCaps].filter((cap) => !mappedCaps.has(cap));
-
-    if (capsToAdd.length === 0 && capsToRemove.length === 0) {
-      this.log(`No migration needed for ${this.getName()}`);
-      await this.setCapabilityUnits();
+    if (result === 'aborted') {
+      this.log(`migration for ${this.getName()} was superseded by a restart`);
       return false;
     }
-
-    // Store capability states before migration
-    const sym = Object.getOwnPropertySymbols(this).find((s) => String(s) === 'Symbol(state)');
-    const state = sym ? (this as any)[sym] : {};
-
-    this.setUnavailable(`${this.zigbee2MqttType} is migrating. Please wait!`).catch(this.error);
-    this.log(`${this.getName()} is migrating. Please wait!`);
-
-    // Remove capabilities no longer in mappings
-    for (const cap of capsToRemove) {
-      this.log(`removing capability ${cap} for ${this.getName()}`);
-      await this.removeCapability(cap).catch((error) => this.log(error));
-      await setTimeoutPromise(2 * 1000);
-    }
-
-    // Add missing capabilities
-    for (const cap of capsToAdd) {
-      this.log(`adding capability ${cap} for ${this.getName()}`);
-      await this.addCapability(cap).catch((error) => this.log(error));
-
-      // Restore capability state if available
-      if (state[cap] !== undefined) {
-        this.log(`${this.getName()} restoring value ${cap} to ${state[cap]}`);
-        this.setCapability(cap, state[cap]).catch((error) => this.error(error));
-      }
-      await setTimeoutPromise(2 * 1000);
-    }
+    if (result === 'unchanged') this.log(`No migration needed for ${this.getName()}`);
 
     await this.setCapabilityUnits();
 
-    if (this.availability !== 'offline' && !this.bridgeOffline && !this.restarting) {
+    if (result === 'changed' && this.availability !== 'offline' && !this.bridgeOffline && !this.restarting) {
       this.setAvailable().catch(this.error);
     }
 
-    return true;
+    return result === 'changed';
   }
 
   async setCapabilityUnits() {

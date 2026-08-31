@@ -1,3 +1,9 @@
+/* eslint-disable no-await-in-loop */
+
+import util from 'util';
+
+const setTimeoutPromise = util.promisify(setTimeout);
+
 interface CapabilityHost {
   hasCapability(capability: string): boolean;
   setCapabilityValue(capability: string, value: any): Promise<void>;
@@ -12,6 +18,113 @@ export async function setDeviceCapability(host: CapabilityHost, capability: stri
     await host.setCapabilityValue(capability, value)
       .catch((error) => host.log(error, capability, value));
   }
+}
+
+interface CapabilityStateHost {
+  getCapabilities(): string[];
+  getCapabilityValue(capability: string): any;
+}
+
+/**
+ * Snapshots the current value of every capability the device has, so values can be restored after
+ * a capability migration. Uses the public SDK API on purpose: the undocumented internal
+ * `Symbol(state)` does not exist on every SDK/firmware version.
+ */
+export function getCapabilityValues(host: CapabilityStateHost): Record<string, any> {
+  const state: Record<string, any> = {};
+  host.getCapabilities().forEach((capability) => {
+    state[capability] = host.getCapabilityValue(capability);
+  });
+  return state;
+}
+
+interface MigrationHost extends CapabilityHost, CapabilityStateHost {
+  addCapability(capability: string): Promise<void>;
+  removeCapability(capability: string): Promise<void>;
+  getName(): string;
+}
+
+export interface SyncCapabilitiesOptions {
+  /** Also repair the order of the capabilities, instead of only adding and removing them */
+  enforceOrder?: boolean;
+  /** Called once, just before the first capability is changed */
+  onFirstChange?: () => void;
+  /** Return true when a newer onInit superseded this migration, so it stops halfway */
+  isSuperseded?: () => boolean;
+  /** Time to let Homey settle after each capability change */
+  settleMs?: number;
+}
+
+export type SyncCapabilitiesResult = 'unchanged' | 'changed' | 'aborted';
+
+/**
+ * Brings the capabilities of a device in line with the given list, restoring the values of the
+ * capabilities that survive. Used for the bridge, device and group migrations alike.
+ *
+ * With enforceOrder the capabilities are rebuilt from the first position that differs, so their
+ * order matches the given list as well. Without it only missing capabilities are added and
+ * obsolete ones removed, leaving the order of the existing capabilities untouched.
+ */
+export async function syncCapabilities(
+  host: MigrationHost,
+  correctCaps: string[],
+  options: SyncCapabilitiesOptions = {},
+): Promise<SyncCapabilitiesResult> {
+  const {
+    enforceOrder = false, onFirstChange, isSuperseded, settleMs = 2000,
+  } = options;
+  const currentCaps = host.getCapabilities();
+  let capsToRemove: string[];
+  let capsToAdd: string[];
+
+  if (enforceOrder) {
+    // Rebuild everything from the first position that differs. Comparing up to the length of both
+    // lists also catches trailing capabilities that are gone from correctCaps altogether.
+    const maxLen = Math.max(currentCaps.length, correctCaps.length);
+    let firstMismatch = -1;
+    for (let index = 0; index < maxLen; index += 1) {
+      if (currentCaps[index] !== correctCaps[index]) {
+        firstMismatch = index;
+        break;
+      }
+    }
+    if (firstMismatch === -1) return 'unchanged';
+    capsToRemove = currentCaps.slice(firstMismatch);
+    capsToAdd = correctCaps.slice(firstMismatch);
+  } else {
+    capsToRemove = currentCaps.filter((cap) => !correctCaps.includes(cap));
+    capsToAdd = correctCaps.filter((cap) => !currentCaps.includes(cap));
+  }
+
+  if (capsToRemove.length === 0 && capsToAdd.length === 0) return 'unchanged';
+
+  // Snapshot the values before anything is removed, to restore them on the capabilities that return
+  const state = getCapabilityValues(host);
+  if (onFirstChange) onFirstChange();
+
+  for (const capability of capsToRemove) {
+    if (isSuperseded && isSuperseded()) return 'aborted';
+    if (host.hasCapability(capability)) {
+      host.log(`removing capability ${capability} for ${host.getName()}`);
+      await host.removeCapability(capability).catch((error) => host.log(error));
+      await setTimeoutPromise(settleMs); // wait a bit for Homey to settle
+    }
+  }
+
+  for (const capability of capsToAdd) {
+    if (isSuperseded && isSuperseded()) return 'aborted';
+    if (!host.hasCapability(capability)) {
+      host.log(`adding capability ${capability} for ${host.getName()}`);
+      await host.addCapability(capability).catch((error) => host.log(error));
+    }
+    if (state[capability] !== undefined) {
+      host.log(`${host.getName()} restoring value ${capability} to ${state[capability]}`);
+      await setDeviceCapability(host, capability, state[capability]);
+    }
+    await setTimeoutPromise(settleMs); // wait a bit for Homey to settle
+  }
+
+  return 'changed';
 }
 
 interface SettingsHost {
