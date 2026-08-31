@@ -36,8 +36,17 @@ const setTimeoutPromise = util.promisify(setTimeout);
 // Store version - increment when CapabilityMappings format changes
 const STORE_VERSION = 2;
 
-// Capabilities that support transition duration (when the Z2M device has the transition option)
-const DURATION_CAPABILITIES = ['dim', 'dim.l1', 'dim.l2', 'light_temperature', 'light_hue', 'light_saturation', 'onoff'];
+// Capabilities that support transition duration (when the Z2M device has the transition option).
+// Sub-capabilities of a light family are included as well, so dim.11, dim.l1, light_temperature.11
+// etc. do not have to be listed one by one. 'onoff' is matched exactly, because its sub-capabilities
+// are not always light channels (onoff.backlight, onoff.indicator, ...).
+const DURATION_CAPABILITY_FAMILIES = ['dim', 'light_temperature', 'light_hue', 'light_saturation'];
+const DURATION_CAPABILITIES = ['onoff'];
+
+function supportsDurationOption(homeyCapability: string): boolean {
+  return DURATION_CAPABILITIES.includes(homeyCapability)
+    || DURATION_CAPABILITY_FAMILIES.includes(homeyCapability.split('.')[0]);
+}
 
 export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   store: { capabilityMappings: CapabilityMappings; storeVersion: number; discoveredProperties?: string[] };
@@ -275,7 +284,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         capOptions.title = { en: title };
       }
       // Add duration support for eligible capabilities on devices that support transition
-      if (supportsTransition && DURATION_CAPABILITIES.includes(homeyCapability)) {
+      if (supportsTransition && supportsDurationOption(homeyCapability)) {
         capOptions.duration = true;
       }
 
