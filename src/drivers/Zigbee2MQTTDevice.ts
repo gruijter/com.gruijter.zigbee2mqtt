@@ -52,6 +52,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   capabilityListeners: Record<string, boolean>;
   unmappedLogged: Set<string> = new Set();
 
+  // Returns null (never throws) when the bridge is not ready yet, or when the device/group is
+  // not present in the bridge data. Callers must handle null.
   abstract getDeviceInfo(): { type: 'group', device: Z2MGroup, devices: Z2MDevice[] } |
     { type: 'device', device: Z2MDevice } |
     null;
@@ -151,13 +153,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       }
     }
 
-    let deviceInfo;
-    try {
-      deviceInfo = this.getDeviceInfo();
-    } catch (e) {
-      this.log(`Cannot migrate store for ${this.getName()}: ${(e as Error).message}`);
-      return false;
-    }
+    const deviceInfo = this.getDeviceInfo();
 
     if (deviceInfo) {
       const isGroup = deviceInfo.type === 'group';
@@ -183,7 +179,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         storeChanged = true;
       }
     } else {
-      this.error(`Cannot migrate store for ${this.getName()}: device info not available`);
+      this.log(`Cannot migrate store for ${this.getName()}: device info not available yet`);
       return false;
     }
 
@@ -582,13 +578,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // ============================================================================
 
   async checkChangedOrDeleted() {
-    let deviceInfo;
-    try {
-      deviceInfo = this.getDeviceInfo();
-    } catch (e) {
-      this.log(`Could not get device info yet: ${(e as Error).message}`);
-      return;
-    }
+    const deviceInfo = this.getDeviceInfo();
 
     if (!deviceInfo) {
       const isGroup = this.zigbee2MqttType === 'Group';

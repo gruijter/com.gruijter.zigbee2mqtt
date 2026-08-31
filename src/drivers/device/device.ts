@@ -29,8 +29,10 @@ module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
   eventListenerDeviceListUpdate: any;
 
   getDeviceInfo() {
-    if (!this.bridge) throw Error('No bridge, or bridge not ready');
-    if (!this.bridge.devices) throw Error('No devices, or devices not ready');
+    if (!this.bridge || !this.bridge.devices) {
+      this.log('Bridge or device list not ready yet');
+      return null;
+    }
 
     const allDevices = this.bridge.devices as Z2MDevice[];
     const device = allDevices.filter((dev: any) => dev.ieee_address === this.settings.uid)[0];

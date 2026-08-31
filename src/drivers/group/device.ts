@@ -29,9 +29,10 @@ module.exports = class ZigbeeGroup extends Zigbee2MQTTDevice {
   eventListenerGroupListUpdate: any;
 
   getDeviceInfo() {
-    if (!this.bridge) throw Error('No bridge, or bridge not ready');
-    if (!this.bridge.devices) throw Error('No devices, or devices not ready');
-    if (!this.bridge.groups) throw Error('No groups, or groups not ready');
+    if (!this.bridge || !this.bridge.devices || !this.bridge.groups) {
+      this.log('Bridge, device list or group list not ready yet');
+      return null;
+    }
     const allGroups = this.bridge.groups as Z2MGroup[];
     const allDevices = this.bridge.devices as Z2MDevice[];
 
