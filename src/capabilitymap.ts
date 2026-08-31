@@ -612,6 +612,8 @@ const classIconMap: { [key: string]: [string, string] } = {
   'power switch': ['socket', 'socket.svg'],
   'pci e card': ['socket', 'socket.svg'],
   'gas lock': ['other', 'icon.svg'],
+  // YOKIS MFP-UP is a wired pilot wire heating module: 'Remote module for pilot wire heating system'
+  'pilot wire': ['heater', 'thermostat.svg'],
   'temperature probe': ['sensor', 'icon.svg'],
   'toggle switch': ['sensor', 'wireless_switch.svg'],
   keypad: ['button', 'wireless_switch.svg'],
@@ -632,6 +634,10 @@ const propertyClassIconMap: { [key: string]: [string, string] } = {
 export function mapClassAndIcon(device: Z2MDevice) {
   let icon = 'icon.svg';
   let homeyClass = 'other';
+  // Whether a description keyword matched at all. This cannot be derived from homeyClass, because
+  // a guard entry may deliberately map to 'other' ('gas lock') and must then still suppress the
+  // property fallback below, instead of being overwritten by it.
+  let descriptionMatched = false;
   if (device.definition?.description) {
     const d = device.definition.description.toLowerCase();
     // Iterate in reverse order so that more specific matches (earlier in the map) take precedence
@@ -639,6 +645,7 @@ export function mapClassAndIcon(device: Z2MDevice) {
       if (d.includes(key.toLowerCase())) {
         icon = value[1];
         homeyClass = value[0];
+        descriptionMatched = true;
       }
     });
   }
@@ -646,7 +653,7 @@ export function mapClassAndIcon(device: Z2MDevice) {
   // SNZB-04 is described as 'Contact sensor' and the ZY-M100-S_2 as 'Mini human breathe
   // sensor', so keyword-only matching leaves such devices as a class-less 'other' device.
   // Fall back to the exposed properties in that case.
-  if (homeyClass === 'other' && device.definition?.exposes) {
+  if (!descriptionMatched && device.definition?.exposes) {
     const properties = new Set<string>();
     device.definition.exposes.forEach((expose) => {
       if (expose.property) properties.add(expose.property);

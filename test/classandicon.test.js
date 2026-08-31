@@ -21,6 +21,7 @@ const expectations = [
   ['IOT remote control smart buried-type outlet', 'socket', 'socket.svg', 'Dawon outlet, not a remote'],
   ['Remote power switch with timer 1300W', 'socket', 'socket.svg', 'YOKIS relay, not a remote'],
   ['Remote Control PCI E Card for PC', 'socket', 'socket.svg', 'WETEN PC switch, not a remote'],
+  ['Remote module for pilot wire heating system', 'heater', 'thermostat.svg', 'YOKIS MFP-UP, not a remote'],
   ['Heating thermostat remote control', 'thermostat', 'thermostat.svg', 'Hive SLT, thermostat wins'],
   ['Thermostat outlet socket', 'thermostat', 'thermostat.svg', 'thermostat beats the outlet guard'],
   ['Alarm security keypad', 'button', 'wireless_switch.svg', 'keypad guard'],
@@ -42,6 +43,14 @@ test('exposed properties classify a device the description does not describe', (
 
   const lock = device('Zigbee device', [{ type: 'enum', name: 'lock_state', property: 'lock_state' }]);
   assert.deepEqual(mapClassAndIcon(lock), { homeyClass: 'lock', icon: 'lock.svg' });
+});
+
+test('a guard that maps to other still suppresses the property fallback', () => {
+  // 'gas lock' exists to keep the Dawon DNS SG-V100-ZB off the generic 'remote' key. It resolves to
+  // 'other', which must not be mistaken for 'nothing matched' and be overruled by the lock_state
+  // fallback below it.
+  const gasLock = device('IOT remote control smart gas lock', [{ type: 'enum', name: 'lock_state', property: 'lock_state' }]);
+  assert.deepEqual(mapClassAndIcon(gasLock), { homeyClass: 'other', icon: 'icon.svg' });
 });
 
 test('the description keyword wins over the exposed property fallback', () => {

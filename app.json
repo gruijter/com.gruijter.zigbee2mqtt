@@ -12333,9 +12333,6 @@
         "ko": "작동 레벨",
         "ar": "مستوى الإجراء"
       },
-      "units": {
-        "en": ""
-      },
       "getable": true,
       "setable": false,
       "insights": true,
@@ -12357,9 +12354,6 @@
         "ru": "Время перехода действия",
         "ko": "작동 전환 시간",
         "ar": "وقت انتقال الإجراء"
-      },
-      "units": {
-        "en": ""
       },
       "getable": true,
       "setable": false,

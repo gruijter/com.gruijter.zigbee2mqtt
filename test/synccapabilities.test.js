@@ -69,9 +69,14 @@ test('with enforceOrder an obsolete trailing capability is removed', async () =>
 });
 
 test('values of capabilities that come back are restored', async () => {
-  const device = fakeDevice(['a', 'b'], { a: 1, b: 2 });
+  // 'x' has to go, which forces the tail from index 1 to be rebuilt: 'b' is removed and re-added,
+  // so this actually exercises the restore path. Appending alone would rebuild nothing.
+  const device = fakeDevice(['a', 'x', 'b'], { a: 1, x: 9, b: 2 });
   await syncCapabilities(device, ['a', 'b', 'c'], { ...fast, enforceOrder: true });
+  assert.deepEqual(device.caps, ['a', 'b', 'c']);
+  assert.ok(device.calls.includes('remove b'), 'b must really have been removed for this to test anything');
   assert.equal(device.values.b, 2, 'b was removed and re-added, so its value must return');
+  assert.equal(device.values.x, undefined, 'x is gone for good, its value must not come back');
   assert.equal(device.values.c, undefined, 'a brand new capability has no value to restore');
 });
 
