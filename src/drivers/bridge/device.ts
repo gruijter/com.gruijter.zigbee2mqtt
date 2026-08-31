@@ -27,7 +27,9 @@ import type { MqttClient } from 'mqtt';
 import {
   DeviceAvailability, Z2MDevice, Z2MGroup, BridgeSettings,
 } from '../../types';
-import { setDeviceCapability, setDeviceSetting, syncCapabilities } from '../../utilities';
+import {
+  remainingSeconds, setDeviceCapability, setDeviceSetting, syncCapabilities,
+} from '../../utilities';
 import Zigbee2MQTTBridgeDriver from './driver';
 
 const setTimeoutPromise = util.promisify(setTimeout);
@@ -40,7 +42,7 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
   lastMPMUpdate: number;
   restarting: boolean;
   client: MqttClient;
-  endTime: number | null;
+  joiningTimeout: NodeJS.Timeout | null;
   listenersSet: boolean;
   groups: Z2MGroup[];
   // Identifies this onInit run, so slow work can detect that a restart superseded it
@@ -165,7 +167,7 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
               this.log('Allow joining:', info.permit_join);
             }
             // start / reset joining timer
-            this.joiningTimer(info.permit_join_end).catch((error) => this.error(error));
+            this.joiningTimer(info.permit_join_end);
 
             // check number of joined devices
             if (info.config && info.config.devices) await this.setCapability('meter_joined_devices', Object.keys(info.config.devices).length);
@@ -341,16 +343,23 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
     }
   }
 
-  async joiningTimer(endTime: number | null): Promise<boolean> {
-    this.endTime = endTime;
-    const timeout = endTime ? Math.round((new Date(endTime).getTime() - Date.now()) / 1000) % (60 * 60) : 0;
-    if (endTime && timeout > 0) {
-      await this.setCapability('allow_joining_timeout', timeout);
-      await setTimeoutPromise(1000);
-      if (this.endTime) return this.joiningTimer(endTime);
+  // Counts the permit join window down to zero. Called again on every bridge/info message, so it
+  // replaces a running countdown instead of leaving a second one running next to it.
+  joiningTimer(endTime: number | null) {
+    this.stopJoiningTimer();
+
+    const remaining = remainingSeconds(endTime);
+    this.setCapability('allow_joining_timeout', remaining).catch(this.error);
+    if (remaining <= 0) return;
+
+    this.joiningTimeout = this.homey.setTimeout(() => this.joiningTimer(endTime), 1000);
+  }
+
+  stopJoiningTimer() {
+    if (this.joiningTimeout) {
+      this.homey.clearTimeout(this.joiningTimeout);
+      this.joiningTimeout = null;
     }
-    await this.setCapability('allow_joining_timeout', 0);
-    return Promise.resolve(true);
   }
 
   async joinOnOff(onoff: boolean, source: string) {
@@ -380,6 +389,7 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
   async destroyListeners() {
     try {
       this.log('removing listeners', this.getName());
+      this.stopJoiningTimer();
       // this.homey.removeAllListeners('devicelistupdate');
       // this.homey.removeAllListeners('grouplistupdate');
       // this.homey.removeAllListeners('bridgeoffline');

@@ -127,6 +127,17 @@ export async function syncCapabilities(
   return 'changed';
 }
 
+/**
+ * Seconds left until a timestamp, never negative. Zigbee2MQTT reports the end of the permit join
+ * window as an absolute time, and the countdown is derived from it.
+ */
+export function remainingSeconds(endTime: number | string | null | undefined, now = Date.now()): number {
+  if (!endTime) return 0;
+  const end = new Date(endTime).getTime();
+  if (Number.isNaN(end)) return 0;
+  return Math.max(0, Math.round((end - now) / 1000));
+}
+
 interface SettingsHost {
   settings: any;
   setSettings(settings: Record<string, any>): Promise<void>;
