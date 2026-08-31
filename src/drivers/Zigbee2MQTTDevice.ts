@@ -564,7 +564,12 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
               .trigger(this, tokens, state)
               .catch(this.error);
           }
-          await this.setCapability(capName, '---').catch(this.error);
+          // Homey only fires the 'action changed' card on an actual value change, so a repeat of the
+          // same action needs a reset in between. Reset only then, to keep '---' out of the flow
+          // token for every other action.
+          if (this.hasCapability(capName) && this.getCapabilityValue(capName) === capVal) {
+            await this.setCapability(capName, '---').catch(this.error);
+          }
         }
 
         await this.setCapability(capName, capVal).catch(this.error);
