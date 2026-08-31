@@ -685,6 +685,54 @@
       },
       {
         "title": {
+          "en": "The alarm sound changed",
+          "nl": "Het alarmgeluid is gewijzigd",
+          "da": "Alarmlyden er ændret",
+          "de": "Der Alarmton hat sich geändert",
+          "es": "El sonido de alarma ha cambiado",
+          "fr": "Le son d'alarme a changé",
+          "it": "Il suono di allarme è cambiato",
+          "no": "Alarmlyden er endret",
+          "sv": "Larmljudet har ändrats",
+          "pl": "Dźwięk alarmu został zmieniony",
+          "ru": "Звук сигнализации изменился",
+          "ko": "알람 소리가 변경되었습니다",
+          "ar": "تغير صوت الإنذار"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_sound"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "alarm_sound",
+            "type": "string",
+            "title": {
+              "en": "Alarm sound",
+              "nl": "Alarmgeluid",
+              "da": "Alarmlyd",
+              "de": "Alarmton",
+              "es": "Sonido de alarma",
+              "fr": "Son d'alarme",
+              "it": "Suono di allarme",
+              "no": "Alarmlyd",
+              "sv": "Larmljud",
+              "pl": "Dźwięk alarmu",
+              "ru": "Звук сигнализации",
+              "ko": "알람 소리",
+              "ar": "صوت الإنذار"
+            },
+            "example": "burglar"
+          }
+        ],
+        "id": "alarm_sound_changed"
+      },
+      {
+        "title": {
           "en": "Rain Stopped",
           "nl": "Regen Gestopt",
           "da": "Regnen er stoppet",
@@ -3226,6 +3274,54 @@
           }
         ],
         "id": "onoff.top_true"
+      },
+      {
+        "title": {
+          "en": "The pilot wire mode changed",
+          "nl": "De pilotdraadmodus is gewijzigd",
+          "da": "Pilottrådtilstanden er ændret",
+          "de": "Der Pilotdraht-Modus hat sich geändert",
+          "es": "El modo de cable piloto ha cambiado",
+          "fr": "Le mode fil pilote a changé",
+          "it": "La modalità filo pilota è cambiata",
+          "no": "Pilottrådmodusen er endret",
+          "sv": "Pilottrådsläget har ändrats",
+          "pl": "Tryb przewodu pilotażowego został zmieniony",
+          "ru": "Режим пилотного провода изменился",
+          "ko": "파일럿 와이어 모드가 변경되었습니다",
+          "ar": "تغير وضع السلك الدليلي"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=pilot_wire_mode"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "pilot_wire_mode",
+            "type": "string",
+            "title": {
+              "en": "Pilot Wire Mode",
+              "nl": "Pilotdraadmodus",
+              "da": "Pilottrådtilstand",
+              "de": "Pilotdraht-Modus",
+              "es": "Modo de Cable Piloto",
+              "fr": "Mode Fil Pilote",
+              "it": "Modalità Filo Pilota",
+              "no": "Pilottrådmodus",
+              "sv": "Pilottrådsläge",
+              "pl": "Tryb przewodu pilotażowego",
+              "ru": "Режим пилотного провода",
+              "ko": "파일럿 와이어 모드",
+              "ar": "وضع السلك الدليلي"
+            },
+            "example": "comfort"
+          }
+        ],
+        "id": "pilot_wire_mode_changed"
       },
       {
         "title": {

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The alarm sound changed",
+    "nl": "Het alarmgeluid is gewijzigd",
+    "da": "Alarmlyden er ændret",
+    "de": "Der Alarmton hat sich geändert",
+    "es": "El sonido de alarma ha cambiado",
+    "fr": "Le son d'alarme a changé",
+    "it": "Il suono di allarme è cambiato",
+    "no": "Alarmlyden er endret",
+    "sv": "Larmljudet har ändrats",
+    "pl": "Dźwięk alarmu został zmieniony",
+    "ru": "Звук сигнализации изменился",
+    "ko": "알람 소리가 변경되었습니다",
+    "ar": "تغير صوت الإنذار"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_sound"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "alarm_sound",
+      "type": "string",
+      "title": {
+        "en": "Alarm sound",
+        "nl": "Alarmgeluid",
+        "da": "Alarmlyd",
+        "de": "Alarmton",
+        "es": "Sonido de alarma",
+        "fr": "Son d'alarme",
+        "it": "Suono di allarme",
+        "no": "Alarmlyd",
+        "sv": "Larmljud",
+        "pl": "Dźwięk alarmu",
+        "ru": "Звук сигнализации",
+        "ko": "알람 소리",
+        "ar": "صوت الإنذار"
+      },
+      "example": "burglar"
+    }
+  ]
+}
