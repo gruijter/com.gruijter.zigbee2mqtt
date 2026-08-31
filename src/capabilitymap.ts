@@ -541,6 +541,11 @@ const classIconMap: { [key: string]: [string, string] } = {
   'human breathe': ['sensor', 'motion.svg'],
   'wall switch module': ['button', 'wireless_switch.svg'],
   'smart button': ['button', 'wireless_switch.svg'],
+  // Model specific keys must stay above the generic keys below, or they get shadowed
+  // (e.g. RODRET is described as a 'wireless dimmer/power switch' and would match 'dimmer')
+  'tradfri shortcut': ['button', 'wireless_switch.svg'],
+  rodret: ['button', 'wireless_switch.svg'],
+  somrig: ['button', 'wireless_switch.svg'],
   '2 gang switch module': ['socket', '2gangswitch.svg'],
   '2 channel dimmer': ['light', '2gangdimmer.svg'],
   plug: ['socket', 'socket.svg'],
@@ -561,13 +566,18 @@ const classIconMap: { [key: string]: [string, string] } = {
   'cover mode': ['windowcoverings', 'window_coverings.svg'],
   curtain: ['windowcoverings', 'curtains.svg'],
   parasol: ['sensor', 'contact.svg'],
-  'tradfri shortcut': ['button', 'wireless_switch.svg'],
-  rodret: ['button', 'wireless_switch.svg'],
-  somrig: ['button', 'wireless_switch.svg'],
   twinguard: ['smokealarm', 'smoke_detector.svg'],
   smoke: ['smokealarm', 'smoke_detector.svg'],
   'air quality': ['sensor', 'smoke_detector.svg'],
-  'remote control': ['remote', 'remote_control.svg'],
+  // Guards: these devices are named '... remote ...' but are not remotes. Keep above the 'remote' key
+  outlet: ['socket', 'socket.svg'],
+  'power switch': ['socket', 'socket.svg'],
+  'pci e card': ['socket', 'socket.svg'],
+  'gas lock': ['other', 'icon.svg'],
+  'temperature probe': ['sensor', 'icon.svg'],
+  'toggle switch': ['sensor', 'wireless_switch.svg'],
+  keypad: ['button', 'wireless_switch.svg'],
+  remote: ['remote', 'remote_control.svg'],
   'weather station': ['sensor', 'weather_station.svg'],
 };
 
