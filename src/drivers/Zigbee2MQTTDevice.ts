@@ -31,7 +31,7 @@ import {
   CapabilityMapping, CapabilityMappings, DeviceAvailability, Z2MDevice, Z2MGroup, DeviceSettings, CapabilityOptions, Z2MState,
 } from '../types';
 import {
-  restartDevice, setDeviceCapability, setDeviceSetting, setTimeoutPromise, syncCapabilities,
+  restartDevice, setDeviceCapability, setDeviceSetting, setTimeoutPromise, StaleReportFilter, syncCapabilities,
 } from '../utilities';
 import Zigbee2MQTTBridge from './bridge/device';
 
@@ -79,6 +79,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // just the fact that something was registered once.
   capabilityListeners: Record<string, string>;
   unmappedLogged: Set<string> = new Set();
+  staleReportFilter = new StaleReportFilter();
   // Identifies this onInit run, so slow work can detect that a restart superseded it
   sessionId: string | null;
   // Migrations are triggered both by the device list update and by a property discovered in a
@@ -414,6 +415,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     }
 
     await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, JSON.stringify(payload));
+    this.staleReportFilter.commandSent(Object.keys(payload));
     this.log(`${JSON.stringify(payload)} sent by ${source}`);
   }
 
@@ -447,6 +449,12 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     if (!payload) throw Error('setCommand started without payload');
 
     await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, payload);
+    try {
+      const parsed = JSON.parse(payload);
+      if (parsed && typeof parsed === 'object') this.staleReportFilter.commandSent(Object.keys(parsed));
+    } catch {
+      // not JSON: nothing to track
+    }
     this.log(`${payload} sent by ${source}`);
   }
 
@@ -562,6 +570,10 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
     // Second pass: process the capability values
     for (const [z2mProperty, z2mValue] of Object.entries(z2mState)) {
+      if (this.staleReportFilter.isStale(z2mProperty, z2mValue)) {
+        this.log(`Skipping stale ${z2mProperty} report`);
+        continue;
+      }
       const mapping = this.store.capabilityMappings?.[z2mProperty];
       if (!mapping) {
         if (!this.unmappedLogged.has(z2mProperty) && !isPropertySupported(z2mProperty)) {

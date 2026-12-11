@@ -179,6 +179,35 @@ export function remainingSeconds(endTime: number | string | null | undefined, no
   return Math.max(0, Math.round((end - now) / 1000));
 }
 
+/**
+ * Zigbee2MQTT sends the full cached state with every report. A report that arrives just after a
+ * command, before the device confirmed it, still carries the old value and would undo the command
+ * in Homey (and fire its flows). Such a value is skipped when it is unchanged since the previous
+ * report and a command for it was sent recently. A changed value always passes, without delay.
+ */
+export class StaleReportFilter {
+  private lastReported = new Map<string, string>();
+  private lastCommand = new Map<string, number>();
+
+  private window: number;
+
+  constructor(window = 5000) {
+    this.window = window;
+  }
+
+  commandSent(properties: string[], now = Date.now()) {
+    properties.forEach((property) => this.lastCommand.set(property, now));
+  }
+
+  isStale(property: string, value: unknown, now = Date.now()): boolean {
+    const serialized = JSON.stringify(value);
+    const unchanged = this.lastReported.get(property) === serialized;
+    this.lastReported.set(property, serialized);
+    const commandAt = this.lastCommand.get(property);
+    return unchanged && commandAt !== undefined && now - commandAt < this.window;
+  }
+}
+
 interface SettingsHost {
   settings: any;
   setSettings(settings: Record<string, any>): Promise<void>;

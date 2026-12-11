@@ -9,6 +9,7 @@ and no device are needed.
 | `capabilitymap.test.js` | `mapCapabilities`, `getCapabilityConverters`, `isPropertySupported`: which Homey capabilities an exposes list produces, and the value conversion both ways |
 | `classandicon.test.js` | `mapClassAndIcon`: the description keywords, their precedence, the exposed property fallback, and whether every icon it can return exists in both driver asset folders |
 | `manifest.test.js` | The capability map against the composed `app.json`: undefined capabilities, dead flow cards, unused capability definitions, and capabilities with no way to use them in a flow |
+| `stalereport.test.js` | `StaleReportFilter`: skipping old values Zigbee2MQTT repeats just after a command |
 | `synccapabilities.test.js` | `syncCapabilities`: the capability migration shared by the bridge, device and group, with a fake device |
 
 Adding a device mapping usually means `capabilitymap.test.js` (if the conversion is not a plain
