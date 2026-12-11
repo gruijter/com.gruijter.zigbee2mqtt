@@ -237,6 +237,8 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
     if (expose.type === 'binary' && expose.value_on === 'LOCK' && expose.value_off === 'UNLOCK') {
       return ['locked', (v) => v === 'LOCK', (v) => ({ state: v ? 'LOCK' : 'UNLOCK' })];
     }
+    // An enum state without ON, e.g. working/idle on the Aqara W500 (#94), gets the generic enum mapping
+    if (expose.type === 'enum' && !expose.values?.includes('ON')) return null;
     return ['onoff', (v) => v === 'ON', (v) => ({ state: v ? 'ON' : 'OFF' })];
   },
   state_white: ['onoff', (v) => v === 'ON', (v) => ({ state_white: v ? 'ON' : 'OFF' })],
