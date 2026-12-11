@@ -689,24 +689,24 @@ const alarmWords = /alarm|overload|warning|sos/;
 // A value the generic mapping and flow cards can use: no setting or diagnostic (Z2M category), not
 // the action of a button (it has its own cards) and not inside a composite, so its value is a top
 // level property of the state
-function isFlowValue(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): boolean {
-  const exp = expose as any;
-  return ['numeric', 'binary', 'text'].includes(exp.type) && !!exp.property && !exp.category
-    && exp.property !== 'action' && parentType !== 'composite' && parentType !== 'list';
-}
-
-const capabilitySuffix = (property: string) => property.toLowerCase().replace(/[^a-z0-9_]/g, '_');
-
-// Read only values that are no use as a capability, so the generic mapping skips them
+// Values that are no use in a capability or a flow card, so the generic mapping skips them
 const genericSkipList: RegExp[] = [
   /^schedule_/, // the weekly schedule of a thermostat, one text per day, e.g. the TV02
   /^pmtsd_from_w100_data$/, // raw data of the Aqara W100
 ];
 
+function isFlowValue(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): boolean {
+  const exp = expose as any;
+  return ['numeric', 'binary', 'text'].includes(exp.type) && !!exp.property && !exp.category
+    && exp.property !== 'action' && parentType !== 'composite' && parentType !== 'list'
+    && !genericSkipList.some((pattern) => pattern.test(exp.property.toLowerCase()));
+}
+
+const capabilitySuffix = (property: string) => property.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+
 // Read only values without a manual mapping. A setting is settable, so it only gets the flow cards.
 function genericValueEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): CapabilityMapEntry | null {
   if (!isFlowValue(expose, parentType) || !(expose.access & 1) || (expose.access & 2)) return null;
-  if (genericSkipList.some((pattern) => pattern.test(expose.property.toLowerCase()))) return null;
   const exp = expose as any;
   const suffix = capabilitySuffix(exp.property);
   const name = exp.property.toLowerCase();

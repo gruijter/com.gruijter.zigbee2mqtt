@@ -386,6 +386,8 @@ test('settable values, settings and diagnostics get no generic capability, but s
     numeric('countdown', { access: 7, value_min: 0, value_max: 43200 }),
     numeric('power_outage_count', { category: 'diagnostic' }),
     binary('led_enable', { category: 'config' }),
+    { type: 'text', name: 'schedule_monday', property: 'schedule_monday', access: 7 },
+    { type: 'text', name: 'PMTSD_from_W100_Data', property: 'PMTSD_from_W100_Data', access: 1 },
   ]);
   const mappings = mapCapabilities(device);
   ['countdown', 'power_outage_count', 'led_enable'].forEach((property) => assert.equal(mappings[property], undefined, property));
