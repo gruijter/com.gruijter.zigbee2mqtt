@@ -1,4 +1,7 @@
 {
+  "4.0.0": {
+    "en": "Device class and icon now follow what the device can do. All useful device values are mapped, with generic flow cards. Energy values in Homey's standard units. Pickers show the device's own modes and presets. Number ranges from the device. Devices keep updating after a bridge reconnect. Code refactoring and stability improvements."
+  },
   "3.4.0": {
     "en": "Add/improve lock capabilities. Add action_level and action_transition_time. Improve remote class/icon mapping. Immediate migration on Z2M upgrade. Fix empty group crash. Fix/add multiple flows. Remove dead flows. Improve and fix migration. Fix JoiningTimer. Added code testing. Code refactoring and stability improvements."
   },

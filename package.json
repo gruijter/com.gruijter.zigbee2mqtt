@@ -1,6 +1,6 @@
 {
   "name": "com.gruijter.zigbee2mqtt",
-  "version": "3.4.0",
+  "version": "4.0.0",
   "main": "app.ts",
   "engines": {
     "node": ">=22"
