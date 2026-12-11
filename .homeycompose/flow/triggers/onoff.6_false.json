@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Channel 6",
+    "nl": "Uitgeschakeld Kanaal 6",
+    "da": "Slukket Kanal 6",
+    "de": "Ausgeschaltet Kanal 6",
+    "es": "Apagado Canal 6",
+    "fr": "Éteint Canal 6",
+    "it": "Spento Canale 6",
+    "no": "Slått av Kanal 6",
+    "sv": "Avstängd Kanal 6",
+    "pl": "Wyłączono Kanał 6",
+    "ru": "Выключено Канал 6",
+    "ko": "꺼짐 채널 6",
+    "ar": "تم إيقاف القناة 6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.6"
+    }
+  ]
+}

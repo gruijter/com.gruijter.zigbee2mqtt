@@ -66,6 +66,17 @@ import { hsToXy, xyYToHueSat } from './utilities';
  * - The only file to modify to add device support is this capabilitymap
  */
 
+// A binary expose as a Homey boolean, with the on and off values the expose itself declares: these
+// differ per device ('ON', 'On', true, 'YES', 'open'). Not a binary expose: not mapped.
+function binaryEntry(capability: string, settable = true): CapabilityMapEntry {
+  return (expose) => {
+    if (expose.type !== 'binary' || !expose.property) return null;
+    const { property, value_on: on, value_off: off } = expose as zigbeeHerdsmanConverter.Binary & { property: string };
+    const toHomey = (v: unknown) => v === on;
+    return settable ? [capability, toHomey, (v) => ({ [property]: v ? on : off })] : [capability, toHomey];
+  };
+}
+
 const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   // Standard Homey Number capabilities
   current_heating_setpoint: ['target_temperature', (v) => Number(v), (v) => ({ current_heating_setpoint: Number(v) })],
@@ -104,6 +115,39 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   uv_index: ['measure_ultraviolet', (v) => Number(v)],
   precipitation: ['measure_rain', (v) => Number(v)],
   rain_rate: ['measure_rain_intensity', (v) => Number(v)],
+  ac_frequency: ['measure_frequency', (v) => Number(v)],
+  produced_energy: ['meter_power.exported', (v) => Number(v)],
+  current_temperature: ['measure_temperature', (v) => Number(v)], // air conditioner adapters
+  outdoor_temperature: ['measure_temperature.outdoor', (v) => Number(v)],
+  pi_heating_demand: ['measure_heating_demand', (v) => Number(v)],
+  unoccupied_heating_setpoint: ['target_temperature.unoccupied', (v) => Number(v), (v) => ({ unoccupied_heating_setpoint: Number(v) })],
+  occupied_cooling_setpoint: ['target_temperature.cooling', (v) => Number(v), (v) => ({ occupied_cooling_setpoint: Number(v) })],
+  temperature_1: ['measure_temperature.1', (v) => Number(v)],
+  temperature_2: ['measure_temperature.2', (v) => Number(v)],
+  temperature_3: ['measure_temperature.3', (v) => Number(v)],
+  temperature_4: ['measure_temperature.4', (v) => Number(v)],
+  temperature_5: ['measure_temperature.5', (v) => Number(v)],
+  temperature_6: ['measure_temperature.6', (v) => Number(v)],
+  temperature_7: ['measure_temperature.7', (v) => Number(v)],
+  temperature_8: ['measure_temperature.8', (v) => Number(v)],
+  power_a: ['measure_power.a', (v) => Number(v)],
+  power_phase_a: ['measure_power.a', (v) => Number(v)],
+  current_a: ['measure_current.a', (v) => Number(v)],
+  current_phase_a: ['measure_current.a', (v) => Number(v)],
+  voltage_a: ['measure_voltage.a', (v) => Number(v)],
+  voltage_phase_a: ['measure_voltage.a', (v) => Number(v)],
+  power_b: ['measure_power.b', (v) => Number(v)],
+  power_phase_b: ['measure_power.b', (v) => Number(v)],
+  current_b: ['measure_current.b', (v) => Number(v)],
+  current_phase_b: ['measure_current.b', (v) => Number(v)],
+  voltage_b: ['measure_voltage.b', (v) => Number(v)],
+  voltage_phase_b: ['measure_voltage.b', (v) => Number(v)],
+  power_c: ['measure_power.c', (v) => Number(v)],
+  power_phase_c: ['measure_power.c', (v) => Number(v)],
+  current_c: ['measure_current.c', (v) => Number(v)],
+  current_phase_c: ['measure_current.c', (v) => Number(v)],
+  voltage_c: ['measure_voltage.c', (v) => Number(v)],
+  voltage_phase_c: ['measure_voltage.c', (v) => Number(v)],
 
   // Color light related number capabilities
   brightness: ['dim', (v) => Number(v) / 254, (v) => ({ brightness: Number(v) * 254 })],
@@ -207,6 +251,21 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   state_top: ['onoff.top', (v) => v === 'ON', (v) => ({ state_top: v ? 'ON' : 'OFF' })],
   state_bottom: ['onoff.bottom', (v) => v === 'ON', (v) => ({ state_bottom: v ? 'ON' : 'OFF' })],
   state_center_left: ['onoff.center_left', (v) => v === 'ON', (v) => ({ state_center_left: v ? 'ON' : 'OFF' })],
+  state_l5: binaryEntry('onoff.l5'),
+  state_l6: binaryEntry('onoff.l6'),
+  state_l7: binaryEntry('onoff.l7'),
+  state_l8: binaryEntry('onoff.l8'),
+  state_l9: binaryEntry('onoff.l9'),
+  state_1: binaryEntry('onoff.1'),
+  state_2: binaryEntry('onoff.2'),
+  state_3: binaryEntry('onoff.3'),
+  state_4: binaryEntry('onoff.4'),
+  state_5: binaryEntry('onoff.5'),
+  state_6: binaryEntry('onoff.6'),
+  state_7: binaryEntry('onoff.7'),
+  state_8: binaryEntry('onoff.8'),
+  eco_mode: binaryEntry('onoff.eco'),
+  window_open: binaryEntry('alarm_generic.open_window', false),
   state_center_right: ['onoff.center_right', (v) => v === 'ON', (v) => ({ state_center_right: v ? 'ON' : 'OFF' })],
   backlight_mode: ['onoff.backlight', (v) => v === 'ON', (v) => ({ backlight_mode: v ? 'ON' : 'OFF' })],
   indicator: ['onoff.indicator', (v) => v === 'ON', (v) => ({ indicator: v ? 'ON' : 'OFF' })], // TuYa ZG-204ZM presence sensor
@@ -413,20 +472,28 @@ function genericEnumEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: s
   return null;
 }
 
+// Whether the capability map has an entry that maps this expose
+function manualEntryApplies(z2mProperty: string, expose: zigbeeHerdsmanConverter.Expose): boolean {
+  const entry = capabilityMap[z2mProperty];
+  return !!entry && (typeof entry !== 'function' || !!entry(expose));
+}
+
 // A manual mapping always wins over the generic one
 function findCapabilityEntry(
   z2mProperty: string,
   expose: zigbeeHerdsmanConverter.Expose,
   parentType?: string,
 ): CapabilityMapEntry | null {
-  return capabilityMap[z2mProperty] ?? genericEnumEntry(expose, parentType);
+  return manualEntryApplies(z2mProperty, expose)
+    ? capabilityMap[z2mProperty]
+    : genericEnumEntry(expose, parentType);
 }
 
 /**
  * Whether the property is mapped by the generic enum mapping instead of the capability map.
  */
-export function isGenericMapping(z2mProperty: string): boolean {
-  return !(z2mProperty in capabilityMap);
+export function isGenericMapping(z2mProperty: string, expose: zigbeeHerdsmanConverter.Expose): boolean {
+  return !manualEntryApplies(z2mProperty, expose);
 }
 
 /*------------------------------------------------------------------------*/

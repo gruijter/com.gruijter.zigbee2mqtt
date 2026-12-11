@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 2 changed",
+    "nl": "Temperatuur 2 is gewijzigd",
+    "da": "Temperatur 2 er ændret",
+    "de": "Temperatur 2 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 2",
+    "fr": "A changé : Température 2",
+    "it": "Variazione: Temperatura 2",
+    "no": "Temperatur 2 er endret",
+    "sv": "Temperatur 2 har ändrats",
+    "pl": "Zmiana: Temperatura 2",
+    "ru": "Изменение: Температура 2",
+    "ko": "온도 2 변경됨",
+    "ar": "تغيير: درجة الحرارة 2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.2"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.2",
+      "type": "number",
+      "title": {
+        "en": "Temperature 2",
+        "nl": "Temperatuur 2",
+        "da": "Temperatur 2",
+        "de": "Temperatur 2",
+        "es": "Temperatura 2",
+        "fr": "Température 2",
+        "it": "Temperatura 2",
+        "no": "Temperatur 2",
+        "sv": "Temperatur 2",
+        "pl": "Temperatura 2",
+        "ru": "Температура 2",
+        "ko": "온도 2",
+        "ar": "درجة الحرارة 2"
+      },
+      "example": 21.5
+    }
+  ]
+}

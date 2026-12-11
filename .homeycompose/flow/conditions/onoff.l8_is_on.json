@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "L8 is !{{on|off}}",
+    "nl": "L8 is !{{aan|uit}}",
+    "da": "L8 er !{{tændt|slukket}}",
+    "de": "L8 ist !{{ein|aus}}",
+    "es": "L8 está !{{encendido|apagado}}",
+    "fr": "L8 est !{{allumé|éteint}}",
+    "it": "L8 è !{{acceso|spento}}",
+    "no": "L8 er !{{på|av}}",
+    "sv": "L8 är !{{på|av}}",
+    "pl": "L8 jest !{{włączony|wyłączony}}",
+    "ru": "L8 !{{включен|выключен}}",
+    "ko": "L8가 !{{켜짐|꺼짐}}",
+    "ar": "L8 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l8"
+    }
+  ]
+}

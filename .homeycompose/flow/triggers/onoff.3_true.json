@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On Channel 3",
+    "nl": "Ingeschakeld Kanaal 3",
+    "da": "Tændt Kanal 3",
+    "de": "Eingeschaltet Kanal 3",
+    "es": "Encendido Canal 3",
+    "fr": "Allumé Canal 3",
+    "it": "Acceso Canale 3",
+    "no": "Slått på Kanal 3",
+    "sv": "Påslagen Kanal 3",
+    "pl": "Włączono Kanał 3",
+    "ru": "Включено Канал 3",
+    "ko": "켜짐 채널 3",
+    "ar": "تم تشغيل القناة 3"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.3"
+    }
+  ]
+}

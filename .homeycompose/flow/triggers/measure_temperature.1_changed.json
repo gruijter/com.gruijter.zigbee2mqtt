@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 1 changed",
+    "nl": "Temperatuur 1 is gewijzigd",
+    "da": "Temperatur 1 er ændret",
+    "de": "Temperatur 1 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 1",
+    "fr": "A changé : Température 1",
+    "it": "Variazione: Temperatura 1",
+    "no": "Temperatur 1 er endret",
+    "sv": "Temperatur 1 har ändrats",
+    "pl": "Zmiana: Temperatura 1",
+    "ru": "Изменение: Температура 1",
+    "ko": "온도 1 변경됨",
+    "ar": "تغيير: درجة الحرارة 1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.1",
+      "type": "number",
+      "title": {
+        "en": "Temperature 1",
+        "nl": "Temperatuur 1",
+        "da": "Temperatur 1",
+        "de": "Temperatur 1",
+        "es": "Temperatura 1",
+        "fr": "Température 1",
+        "it": "Temperatura 1",
+        "no": "Temperatur 1",
+        "sv": "Temperatur 1",
+        "pl": "Temperatura 1",
+        "ru": "Температура 1",
+        "ko": "온도 1",
+        "ar": "درجة الحرارة 1"
+      },
+      "example": 21.5
+    }
+  ]
+}

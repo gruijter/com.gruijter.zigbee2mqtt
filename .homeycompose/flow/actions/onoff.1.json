@@ -1,0 +1,59 @@
+{
+  "title": {
+    "en": "Switch Channel 1 On or Off",
+    "nl": "Zet Kanaal 1 Aan of Uit",
+    "da": "Tænd eller sluk Kanal 1",
+    "de": "Schalte Kanal 1 Ein oder Aus",
+    "es": "Encender o apagar Canal 1",
+    "fr": "Allumer ou éteindre Canal 1",
+    "it": "Accendi o spegni Canale 1",
+    "no": "Slå Kanal 1 på eller av",
+    "sv": "Slå på eller av Kanal 1",
+    "pl": "Włącz lub wyłącz Kanał 1",
+    "ru": "Включить или выключить Канал 1",
+    "ko": "채널 1 켜기 또는 끄기",
+    "ar": "تشغيل أو إيقاف القناة 1"
+  },
+  "titleFormatted": {
+    "en": "Switch Channel 1 [[val]]",
+    "nl": "Schakel Kanaal 1 [[val]]",
+    "da": "Skift Kanal 1 [[val]]",
+    "de": "Schalte Kanal 1 [[val]]",
+    "es": "Cambiar Canal 1 [[val]]",
+    "fr": "Basculer Canal 1 [[val]]",
+    "it": "Cambia Canale 1 [[val]]",
+    "no": "Bytt Kanal 1 [[val]]",
+    "sv": "Växla Kanal 1 [[val]]",
+    "pl": "Przełącz Kanał 1 [[val]]",
+    "ru": "Переключить Канал 1 [[val]]",
+    "ko": "채널 1 [[val]] 전환",
+    "ar": "تبديل القناة 1 [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.1"
+    },
+    {
+      "type": "checkbox",
+      "name": "val",
+      "title": {
+        "en": "On",
+        "nl": "Aan",
+        "da": "Til",
+        "de": "Ein",
+        "es": "Encendido",
+        "fr": "Allumé",
+        "it": "Acceso",
+        "no": "På",
+        "sv": "På",
+        "pl": "Włączony",
+        "ru": "Включено",
+        "ko": "켜짐",
+        "ar": "تشغيل"
+      }
+    }
+  ]
+}

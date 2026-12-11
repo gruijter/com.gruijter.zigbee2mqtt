@@ -1,0 +1,62 @@
+{
+  "title": {
+    "en": "Set unoccupied target temperature",
+    "nl": "Stel doeltemperatuur afwezig in",
+    "da": "Indstil måltemperatur ved fravær",
+    "de": "Zieltemperatur abwesend einstellen",
+    "es": "Establecer temperatura objetivo ausente",
+    "fr": "Régler température cible inoccupé",
+    "it": "Imposta temperatura target non occupato",
+    "no": "Angi måltemperatur borte",
+    "sv": "Ställ in måltemperatur borta",
+    "pl": "Ustaw temperatura docelowa – nieobecność",
+    "ru": "Установить: целевая температура при отсутствии",
+    "ko": "부재 시 목표 온도 설정",
+    "ar": "تعيين درجة الحرارة المستهدفة عند الغياب"
+  },
+  "titleFormatted": {
+    "en": "Set unoccupied target temperature to [[val]]",
+    "nl": "Stel doeltemperatuur afwezig in op [[val]]",
+    "da": "Indstil måltemperatur ved fravær til [[val]]",
+    "de": "Zieltemperatur abwesend auf [[val]] einstellen",
+    "es": "Establecer temperatura objetivo ausente en [[val]]",
+    "fr": "Régler température cible inoccupé sur [[val]]",
+    "it": "Imposta temperatura target non occupato a [[val]]",
+    "no": "Angi måltemperatur borte til [[val]]",
+    "sv": "Ställ in måltemperatur borta på [[val]]",
+    "pl": "Ustaw temperatura docelowa – nieobecność na [[val]]",
+    "ru": "Установить целевая температура при отсутствии: [[val]]",
+    "ko": "부재 시 목표 온도을(를) [[val]](으)로 설정",
+    "ar": "تعيين درجة الحرارة المستهدفة عند الغياب إلى [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=target_temperature.unoccupied"
+    },
+    {
+      "name": "val",
+      "type": "number",
+      "min": -10,
+      "max": 70,
+      "step": 0.1,
+      "placeholder": {
+        "en": "°C",
+        "nl": "°C",
+        "da": "°C",
+        "de": "°C",
+        "es": "°C",
+        "fr": "°C",
+        "it": "°C",
+        "no": "°C",
+        "sv": "°C",
+        "pl": "°C",
+        "ru": "°C",
+        "ko": "°C",
+        "ar": "°C"
+      }
+    }
+  ]
+}

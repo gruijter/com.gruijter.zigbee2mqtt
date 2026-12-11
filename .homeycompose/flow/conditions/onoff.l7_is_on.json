@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "L7 is !{{on|off}}",
+    "nl": "L7 is !{{aan|uit}}",
+    "da": "L7 er !{{tændt|slukket}}",
+    "de": "L7 ist !{{ein|aus}}",
+    "es": "L7 está !{{encendido|apagado}}",
+    "fr": "L7 est !{{allumé|éteint}}",
+    "it": "L7 è !{{acceso|spento}}",
+    "no": "L7 er !{{på|av}}",
+    "sv": "L7 är !{{på|av}}",
+    "pl": "L7 jest !{{włączony|wyłączony}}",
+    "ru": "L7 !{{включен|выключен}}",
+    "ko": "L7가 !{{켜짐|꺼짐}}",
+    "ar": "L7 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l7"
+    }
+  ]
+}

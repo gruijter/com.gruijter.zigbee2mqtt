@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Power phase B changed",
+    "nl": "Vermogen fase B is gewijzigd",
+    "da": "Effekt fase B er ændret",
+    "de": "Leistung Phase B hat sich geändert",
+    "es": "Ha cambiado: Potencia fase B",
+    "fr": "A changé : Puissance phase B",
+    "it": "Variazione: Potenza fase B",
+    "no": "Effekt fase B er endret",
+    "sv": "Effekt fas B har ändrats",
+    "pl": "Zmiana: Moc faza B",
+    "ru": "Изменение: Мощность фаза B",
+    "ko": "전력 위상 B 변경됨",
+    "ar": "تغيير: القدرة الطور B"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_power.b"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_power.b",
+      "type": "number",
+      "title": {
+        "en": "Power phase B",
+        "nl": "Vermogen fase B",
+        "da": "Effekt fase B",
+        "de": "Leistung Phase B",
+        "es": "Potencia fase B",
+        "fr": "Puissance phase B",
+        "it": "Potenza fase B",
+        "no": "Effekt fase B",
+        "sv": "Effekt fas B",
+        "pl": "Moc faza B",
+        "ru": "Мощность фаза B",
+        "ko": "전력 위상 B",
+        "ar": "القدرة الطور B"
+      },
+      "example": 230
+    }
+  ]
+}

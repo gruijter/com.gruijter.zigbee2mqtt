@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 3 changed",
+    "nl": "Temperatuur 3 is gewijzigd",
+    "da": "Temperatur 3 er ændret",
+    "de": "Temperatur 3 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 3",
+    "fr": "A changé : Température 3",
+    "it": "Variazione: Temperatura 3",
+    "no": "Temperatur 3 er endret",
+    "sv": "Temperatur 3 har ändrats",
+    "pl": "Zmiana: Temperatura 3",
+    "ru": "Изменение: Температура 3",
+    "ko": "온도 3 변경됨",
+    "ar": "تغيير: درجة الحرارة 3"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.3"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.3",
+      "type": "number",
+      "title": {
+        "en": "Temperature 3",
+        "nl": "Temperatuur 3",
+        "da": "Temperatur 3",
+        "de": "Temperatur 3",
+        "es": "Temperatura 3",
+        "fr": "Température 3",
+        "it": "Temperatura 3",
+        "no": "Temperatur 3",
+        "sv": "Temperatur 3",
+        "pl": "Temperatura 3",
+        "ru": "Температура 3",
+        "ko": "온도 3",
+        "ar": "درجة الحرارة 3"
+      },
+      "example": 21.5
+    }
+  ]
+}

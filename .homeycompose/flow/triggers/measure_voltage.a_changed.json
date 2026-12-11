@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Voltage phase A changed",
+    "nl": "Spanning fase A is gewijzigd",
+    "da": "Spænding fase A er ændret",
+    "de": "Spannung Phase A hat sich geändert",
+    "es": "Ha cambiado: Tensión fase A",
+    "fr": "A changé : Tension phase A",
+    "it": "Variazione: Tensione fase A",
+    "no": "Spenning fase A er endret",
+    "sv": "Spänning fas A har ändrats",
+    "pl": "Zmiana: Napięcie faza A",
+    "ru": "Изменение: Напряжение фаза A",
+    "ko": "전압 위상 A 변경됨",
+    "ar": "تغيير: الجهد الطور A"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_voltage.a"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_voltage.a",
+      "type": "number",
+      "title": {
+        "en": "Voltage phase A",
+        "nl": "Spanning fase A",
+        "da": "Spænding fase A",
+        "de": "Spannung Phase A",
+        "es": "Tensión fase A",
+        "fr": "Tension phase A",
+        "it": "Tensione fase A",
+        "no": "Spenning fase A",
+        "sv": "Spänning fas A",
+        "pl": "Napięcie faza A",
+        "ru": "Напряжение фаза A",
+        "ko": "전압 위상 A",
+        "ar": "الجهد الطور A"
+      },
+      "example": 230
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Outdoor temperature changed",
+    "nl": "Buitentemperatuur is gewijzigd",
+    "da": "Udendørstemperatur er ændret",
+    "de": "Außentemperatur hat sich geändert",
+    "es": "Ha cambiado: Temperatura exterior",
+    "fr": "A changé : Température extérieure",
+    "it": "Variazione: Temperatura esterna",
+    "no": "Utetemperatur er endret",
+    "sv": "Utomhustemperatur har ändrats",
+    "pl": "Zmiana: Temperatura zewnętrzna",
+    "ru": "Изменение: Наружная температура",
+    "ko": "실외 온도 변경됨",
+    "ar": "تغيير: درجة الحرارة الخارجية"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.outdoor"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.outdoor",
+      "type": "number",
+      "title": {
+        "en": "Outdoor temperature",
+        "nl": "Buitentemperatuur",
+        "da": "Udendørstemperatur",
+        "de": "Außentemperatur",
+        "es": "Temperatura exterior",
+        "fr": "Température extérieure",
+        "it": "Temperatura esterna",
+        "no": "Utetemperatur",
+        "sv": "Utomhustemperatur",
+        "pl": "Temperatura zewnętrzna",
+        "ru": "Наружная температура",
+        "ko": "실외 온도",
+        "ar": "درجة الحرارة الخارجية"
+      },
+      "example": 8.5
+    }
+  ]
+}

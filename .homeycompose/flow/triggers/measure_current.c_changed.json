@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Current phase C changed",
+    "nl": "Stroom fase C is gewijzigd",
+    "da": "Strøm fase C er ændret",
+    "de": "Strom Phase C hat sich geändert",
+    "es": "Ha cambiado: Corriente fase C",
+    "fr": "A changé : Courant phase C",
+    "it": "Variazione: Corrente fase C",
+    "no": "Strøm fase C er endret",
+    "sv": "Ström fas C har ändrats",
+    "pl": "Zmiana: Prąd faza C",
+    "ru": "Изменение: Ток фаза C",
+    "ko": "전류 위상 C 변경됨",
+    "ar": "تغيير: التيار الطور C"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_current.c"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_current.c",
+      "type": "number",
+      "title": {
+        "en": "Current phase C",
+        "nl": "Stroom fase C",
+        "da": "Strøm fase C",
+        "de": "Strom Phase C",
+        "es": "Corriente fase C",
+        "fr": "Courant phase C",
+        "it": "Corrente fase C",
+        "no": "Strøm fase C",
+        "sv": "Ström fas C",
+        "pl": "Prąd faza C",
+        "ru": "Ток фаза C",
+        "ko": "전류 위상 C",
+        "ar": "التيار الطور C"
+      },
+      "example": 1.2
+    }
+  ]
+}

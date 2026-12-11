@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 4 changed",
+    "nl": "Temperatuur 4 is gewijzigd",
+    "da": "Temperatur 4 er ændret",
+    "de": "Temperatur 4 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 4",
+    "fr": "A changé : Température 4",
+    "it": "Variazione: Temperatura 4",
+    "no": "Temperatur 4 er endret",
+    "sv": "Temperatur 4 har ändrats",
+    "pl": "Zmiana: Temperatura 4",
+    "ru": "Изменение: Температура 4",
+    "ko": "온도 4 변경됨",
+    "ar": "تغيير: درجة الحرارة 4"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.4"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.4",
+      "type": "number",
+      "title": {
+        "en": "Temperature 4",
+        "nl": "Temperatuur 4",
+        "da": "Temperatur 4",
+        "de": "Temperatur 4",
+        "es": "Temperatura 4",
+        "fr": "Température 4",
+        "it": "Temperatura 4",
+        "no": "Temperatur 4",
+        "sv": "Temperatur 4",
+        "pl": "Temperatura 4",
+        "ru": "Температура 4",
+        "ko": "온도 4",
+        "ar": "درجة الحرارة 4"
+      },
+      "example": 21.5
+    }
+  ]
+}

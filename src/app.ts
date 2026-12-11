@@ -28,7 +28,7 @@ sourceMapSupport.install();
 // Minimal type for manifest flow action entries
 interface ManifestFlowAction {
   id: string;
-  args?: Array<{ filter?: string }>;
+  args?: Array<{ filter?: string, type?: string }>;
 }
 
 // Minimal type for manifest flow condition entries
@@ -93,10 +93,13 @@ module.exports = class MyApp extends Homey.App {
         return; // Skip device/group registration for bridge actions
       }
 
-      // actions for device or group
+      // actions for device or group. A number argument is the Z2M value itself, so it can be
+      // checked against the range of the device.
+      const checkRange = action.args?.some((arg) => arg.type === 'number');
       this.log('setting up action listener', action.id);
       this.homey.flow.getActionCard(action.id).registerRunListener(async (args) => {
         const device = args.device as Zigbee2MQTTDevice;
+        if (checkRange) device.checkRange(action.id, args.val);
         await device.setCapabilityCommand(action.id, args.val, 'flow');
       });
     });

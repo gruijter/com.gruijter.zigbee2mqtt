@@ -1,1 +1,5 @@
-{}
+{
+  "errors": {
+    "outOfRange": "Tillåtet: __min__ till __max__ __unit__"
+  }
+}

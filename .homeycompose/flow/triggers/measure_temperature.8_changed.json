@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 8 changed",
+    "nl": "Temperatuur 8 is gewijzigd",
+    "da": "Temperatur 8 er ændret",
+    "de": "Temperatur 8 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 8",
+    "fr": "A changé : Température 8",
+    "it": "Variazione: Temperatura 8",
+    "no": "Temperatur 8 er endret",
+    "sv": "Temperatur 8 har ändrats",
+    "pl": "Zmiana: Temperatura 8",
+    "ru": "Изменение: Температура 8",
+    "ko": "온도 8 변경됨",
+    "ar": "تغيير: درجة الحرارة 8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.8"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.8",
+      "type": "number",
+      "title": {
+        "en": "Temperature 8",
+        "nl": "Temperatuur 8",
+        "da": "Temperatur 8",
+        "de": "Temperatur 8",
+        "es": "Temperatura 8",
+        "fr": "Température 8",
+        "it": "Temperatura 8",
+        "no": "Temperatur 8",
+        "sv": "Temperatur 8",
+        "pl": "Temperatura 8",
+        "ru": "Температура 8",
+        "ko": "온도 8",
+        "ar": "درجة الحرارة 8"
+      },
+      "example": 21.5
+    }
+  ]
+}

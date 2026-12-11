@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Current phase B changed",
+    "nl": "Stroom fase B is gewijzigd",
+    "da": "Strøm fase B er ændret",
+    "de": "Strom Phase B hat sich geändert",
+    "es": "Ha cambiado: Corriente fase B",
+    "fr": "A changé : Courant phase B",
+    "it": "Variazione: Corrente fase B",
+    "no": "Strøm fase B er endret",
+    "sv": "Ström fas B har ändrats",
+    "pl": "Zmiana: Prąd faza B",
+    "ru": "Изменение: Ток фаза B",
+    "ko": "전류 위상 B 변경됨",
+    "ar": "تغيير: التيار الطور B"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_current.b"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_current.b",
+      "type": "number",
+      "title": {
+        "en": "Current phase B",
+        "nl": "Stroom fase B",
+        "da": "Strøm fase B",
+        "de": "Strom Phase B",
+        "es": "Corriente fase B",
+        "fr": "Courant phase B",
+        "it": "Corrente fase B",
+        "no": "Strøm fase B",
+        "sv": "Ström fas B",
+        "pl": "Prąd faza B",
+        "ru": "Ток фаза B",
+        "ko": "전류 위상 B",
+        "ar": "التيار الطور B"
+      },
+      "example": 1.2
+    }
+  ]
+}

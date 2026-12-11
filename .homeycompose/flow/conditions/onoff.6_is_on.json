@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Channel 6 is !{{on|off}}",
+    "nl": "Kanaal 6 is !{{aan|uit}}",
+    "da": "Kanal 6 er !{{tændt|slukket}}",
+    "de": "Kanal 6 ist !{{ein|aus}}",
+    "es": "Canal 6 está !{{encendido|apagado}}",
+    "fr": "Canal 6 est !{{allumé|éteint}}",
+    "it": "Canale 6 è !{{acceso|spento}}",
+    "no": "Kanal 6 er !{{på|av}}",
+    "sv": "Kanal 6 är !{{på|av}}",
+    "pl": "Kanał 6 jest !{{włączony|wyłączony}}",
+    "ru": "Канал 6 !{{включен|выключен}}",
+    "ko": "채널 6가 !{{켜짐|꺼짐}}",
+    "ar": "القناة 6 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.6"
+    }
+  ]
+}

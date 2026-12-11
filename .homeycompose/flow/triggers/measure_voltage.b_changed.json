@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Voltage phase B changed",
+    "nl": "Spanning fase B is gewijzigd",
+    "da": "Spænding fase B er ændret",
+    "de": "Spannung Phase B hat sich geändert",
+    "es": "Ha cambiado: Tensión fase B",
+    "fr": "A changé : Tension phase B",
+    "it": "Variazione: Tensione fase B",
+    "no": "Spenning fase B er endret",
+    "sv": "Spänning fas B har ändrats",
+    "pl": "Zmiana: Napięcie faza B",
+    "ru": "Изменение: Напряжение фаза B",
+    "ko": "전압 위상 B 변경됨",
+    "ar": "تغيير: الجهد الطور B"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_voltage.b"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_voltage.b",
+      "type": "number",
+      "title": {
+        "en": "Voltage phase B",
+        "nl": "Spanning fase B",
+        "da": "Spænding fase B",
+        "de": "Spannung Phase B",
+        "es": "Tensión fase B",
+        "fr": "Tension phase B",
+        "it": "Tensione fase B",
+        "no": "Spenning fase B",
+        "sv": "Spänning fas B",
+        "pl": "Napięcie faza B",
+        "ru": "Напряжение фаза B",
+        "ko": "전압 위상 B",
+        "ar": "الجهد الطور B"
+      },
+      "example": 230
+    }
+  ]
+}

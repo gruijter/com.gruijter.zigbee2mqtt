@@ -1,0 +1,59 @@
+{
+  "title": {
+    "en": "Switch L5 On or Off",
+    "nl": "Zet L5 Aan of Uit",
+    "da": "Tænd eller sluk L5",
+    "de": "Schalte L5 Ein oder Aus",
+    "es": "Encender o apagar L5",
+    "fr": "Allumer ou éteindre L5",
+    "it": "Accendi o spegni L5",
+    "no": "Slå L5 på eller av",
+    "sv": "Slå på eller av L5",
+    "pl": "Włącz lub wyłącz L5",
+    "ru": "Включить или выключить L5",
+    "ko": "L5 켜기 또는 끄기",
+    "ar": "تشغيل أو إيقاف L5"
+  },
+  "titleFormatted": {
+    "en": "Switch L5 [[val]]",
+    "nl": "Schakel L5 [[val]]",
+    "da": "Skift L5 [[val]]",
+    "de": "Schalte L5 [[val]]",
+    "es": "Cambiar L5 [[val]]",
+    "fr": "Basculer L5 [[val]]",
+    "it": "Cambia L5 [[val]]",
+    "no": "Bytt L5 [[val]]",
+    "sv": "Växla L5 [[val]]",
+    "pl": "Przełącz L5 [[val]]",
+    "ru": "Переключить L5 [[val]]",
+    "ko": "L5 [[val]] 전환",
+    "ar": "تبديل L5 [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l5"
+    },
+    {
+      "type": "checkbox",
+      "name": "val",
+      "title": {
+        "en": "On",
+        "nl": "Aan",
+        "da": "Til",
+        "de": "Ein",
+        "es": "Encendido",
+        "fr": "Allumé",
+        "it": "Acceso",
+        "no": "På",
+        "sv": "På",
+        "pl": "Włączony",
+        "ru": "Включено",
+        "ko": "켜짐",
+        "ar": "تشغيل"
+      }
+    }
+  ]
+}

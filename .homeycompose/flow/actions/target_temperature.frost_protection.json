@@ -13,7 +13,6 @@
     "ru": "Установить температуру защиты от замерзания",
     "ko": "서리 방지 온도 설정",
     "ar": "تعيين درجة حرارة الحماية من الصقيع"
-
   },
   "titleFormatted": {
     "en": "Set frost protection temperature to [[val]]",
@@ -38,7 +37,25 @@
     },
     {
       "name": "val",
-      "type": "range"
+      "type": "number",
+      "min": -10,
+      "max": 70,
+      "step": 0.1,
+      "placeholder": {
+        "en": "°C",
+        "nl": "°C",
+        "da": "°C",
+        "de": "°C",
+        "es": "°C",
+        "fr": "°C",
+        "it": "°C",
+        "no": "°C",
+        "sv": "°C",
+        "pl": "°C",
+        "ru": "°C",
+        "ko": "°C",
+        "ar": "°C"
+      }
     }
   ]
 }

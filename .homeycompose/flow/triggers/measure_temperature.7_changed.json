@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 7 changed",
+    "nl": "Temperatuur 7 is gewijzigd",
+    "da": "Temperatur 7 er ændret",
+    "de": "Temperatur 7 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 7",
+    "fr": "A changé : Température 7",
+    "it": "Variazione: Temperatura 7",
+    "no": "Temperatur 7 er endret",
+    "sv": "Temperatur 7 har ändrats",
+    "pl": "Zmiana: Temperatura 7",
+    "ru": "Изменение: Температура 7",
+    "ko": "온도 7 변경됨",
+    "ar": "تغيير: درجة الحرارة 7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.7"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.7",
+      "type": "number",
+      "title": {
+        "en": "Temperature 7",
+        "nl": "Temperatuur 7",
+        "da": "Temperatur 7",
+        "de": "Temperatur 7",
+        "es": "Temperatura 7",
+        "fr": "Température 7",
+        "it": "Temperatura 7",
+        "no": "Temperatur 7",
+        "sv": "Temperatur 7",
+        "pl": "Temperatura 7",
+        "ru": "Температура 7",
+        "ko": "온도 7",
+        "ar": "درجة الحرارة 7"
+      },
+      "example": 21.5
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Power phase C changed",
+    "nl": "Vermogen fase C is gewijzigd",
+    "da": "Effekt fase C er ændret",
+    "de": "Leistung Phase C hat sich geändert",
+    "es": "Ha cambiado: Potencia fase C",
+    "fr": "A changé : Puissance phase C",
+    "it": "Variazione: Potenza fase C",
+    "no": "Effekt fase C er endret",
+    "sv": "Effekt fas C har ändrats",
+    "pl": "Zmiana: Moc faza C",
+    "ru": "Изменение: Мощность фаза C",
+    "ko": "전력 위상 C 변경됨",
+    "ar": "تغيير: القدرة الطور C"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_power.c"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_power.c",
+      "type": "number",
+      "title": {
+        "en": "Power phase C",
+        "nl": "Vermogen fase C",
+        "da": "Effekt fase C",
+        "de": "Leistung Phase C",
+        "es": "Potencia fase C",
+        "fr": "Puissance phase C",
+        "it": "Potenza fase C",
+        "no": "Effekt fase C",
+        "sv": "Effekt fas C",
+        "pl": "Moc faza C",
+        "ru": "Мощность фаза C",
+        "ko": "전력 위상 C",
+        "ar": "القدرة الطور C"
+      },
+      "example": 230
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Cooling target temperature changed",
+    "nl": "Doeltemperatuur koelen is gewijzigd",
+    "da": "Måltemperatur køling er ændret",
+    "de": "Zieltemperatur Kühlen hat sich geändert",
+    "es": "Ha cambiado: Temperatura objetivo de refrigeración",
+    "fr": "A changé : Température cible de refroidissement",
+    "it": "Variazione: Temperatura target raffreddamento",
+    "no": "Måltemperatur kjøling er endret",
+    "sv": "Måltemperatur kylning har ändrats",
+    "pl": "Zmiana: Temperatura docelowa chłodzenia",
+    "ru": "Изменение: Целевая температура охлаждения",
+    "ko": "냉방 목표 온도 변경됨",
+    "ar": "تغيير: درجة الحرارة المستهدفة للتبريد"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=target_temperature.cooling"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "target_temperature.cooling",
+      "type": "number",
+      "title": {
+        "en": "Cooling target temperature",
+        "nl": "Doeltemperatuur koelen",
+        "da": "Måltemperatur køling",
+        "de": "Zieltemperatur Kühlen",
+        "es": "Temperatura objetivo de refrigeración",
+        "fr": "Température cible de refroidissement",
+        "it": "Temperatura target raffreddamento",
+        "no": "Måltemperatur kjøling",
+        "sv": "Måltemperatur kylning",
+        "pl": "Temperatura docelowa chłodzenia",
+        "ru": "Целевая температура охлаждения",
+        "ko": "냉방 목표 온도",
+        "ar": "درجة الحرارة المستهدفة للتبريد"
+      },
+      "example": 24
+    }
+  ]
+}

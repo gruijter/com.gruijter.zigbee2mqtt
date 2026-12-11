@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On Channel 2",
+    "nl": "Ingeschakeld Kanaal 2",
+    "da": "Tændt Kanal 2",
+    "de": "Eingeschaltet Kanal 2",
+    "es": "Encendido Canal 2",
+    "fr": "Allumé Canal 2",
+    "it": "Acceso Canale 2",
+    "no": "Slått på Kanal 2",
+    "sv": "Påslagen Kanal 2",
+    "pl": "Włączono Kanał 2",
+    "ru": "Включено Канал 2",
+    "ko": "켜짐 채널 2",
+    "ar": "تم تشغيل القناة 2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.2"
+    }
+  ]
+}

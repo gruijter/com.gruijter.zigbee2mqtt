@@ -1,1 +1,5 @@
-{}
+{
+  "errors": {
+    "outOfRange": "Допустимо: от __min__ до __max__ __unit__"
+  }
+}

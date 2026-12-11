@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Channel 1 is !{{on|off}}",
+    "nl": "Kanaal 1 is !{{aan|uit}}",
+    "da": "Kanal 1 er !{{tændt|slukket}}",
+    "de": "Kanal 1 ist !{{ein|aus}}",
+    "es": "Canal 1 está !{{encendido|apagado}}",
+    "fr": "Canal 1 est !{{allumé|éteint}}",
+    "it": "Canale 1 è !{{acceso|spento}}",
+    "no": "Kanal 1 er !{{på|av}}",
+    "sv": "Kanal 1 är !{{på|av}}",
+    "pl": "Kanał 1 jest !{{włączony|wyłączony}}",
+    "ru": "Канал 1 !{{включен|выключен}}",
+    "ko": "채널 1가 !{{켜짐|꺼짐}}",
+    "ar": "القناة 1 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.1"
+    }
+  ]
+}

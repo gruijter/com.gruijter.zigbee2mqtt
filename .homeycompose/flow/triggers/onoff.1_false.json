@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Channel 1",
+    "nl": "Uitgeschakeld Kanaal 1",
+    "da": "Slukket Kanal 1",
+    "de": "Ausgeschaltet Kanal 1",
+    "es": "Apagado Canal 1",
+    "fr": "Éteint Canal 1",
+    "it": "Spento Canale 1",
+    "no": "Slått av Kanal 1",
+    "sv": "Avstängd Kanal 1",
+    "pl": "Wyłączono Kanał 1",
+    "ru": "Выключено Канал 1",
+    "ko": "꺼짐 채널 1",
+    "ar": "تم إيقاف القناة 1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.1"
+    }
+  ]
+}

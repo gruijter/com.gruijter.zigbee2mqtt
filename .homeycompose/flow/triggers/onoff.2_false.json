@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Channel 2",
+    "nl": "Uitgeschakeld Kanaal 2",
+    "da": "Slukket Kanal 2",
+    "de": "Ausgeschaltet Kanal 2",
+    "es": "Apagado Canal 2",
+    "fr": "Éteint Canal 2",
+    "it": "Spento Canale 2",
+    "no": "Slått av Kanal 2",
+    "sv": "Avstängd Kanal 2",
+    "pl": "Wyłączono Kanał 2",
+    "ru": "Выключено Канал 2",
+    "ko": "꺼짐 채널 2",
+    "ar": "تم إيقاف القناة 2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.2"
+    }
+  ]
+}

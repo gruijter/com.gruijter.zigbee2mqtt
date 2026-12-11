@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "L6 is !{{on|off}}",
+    "nl": "L6 is !{{aan|uit}}",
+    "da": "L6 er !{{tændt|slukket}}",
+    "de": "L6 ist !{{ein|aus}}",
+    "es": "L6 está !{{encendido|apagado}}",
+    "fr": "L6 est !{{allumé|éteint}}",
+    "it": "L6 è !{{acceso|spento}}",
+    "no": "L6 er !{{på|av}}",
+    "sv": "L6 är !{{på|av}}",
+    "pl": "L6 jest !{{włączony|wyłączony}}",
+    "ru": "L6 !{{включен|выключен}}",
+    "ko": "L6가 !{{켜짐|꺼짐}}",
+    "ar": "L6 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l6"
+    }
+  ]
+}

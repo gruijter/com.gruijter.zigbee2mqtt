@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Eco mode",
+    "nl": "Uitgeschakeld Eco-modus",
+    "da": "Slukket Eco-tilstand",
+    "de": "Ausgeschaltet Eco-Modus",
+    "es": "Apagado Modo eco",
+    "fr": "Éteint Mode éco",
+    "it": "Spento Modalità eco",
+    "no": "Slått av Eco-modus",
+    "sv": "Avstängd Eco-läge",
+    "pl": "Wyłączono Tryb eko",
+    "ru": "Выключено Эко-режим",
+    "ko": "꺼짐 에코 모드",
+    "ar": "تم إيقاف الوضع الاقتصادي"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.eco"
+    }
+  ]
+}

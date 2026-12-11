@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "L9 is !{{on|off}}",
+    "nl": "L9 is !{{aan|uit}}",
+    "da": "L9 er !{{tændt|slukket}}",
+    "de": "L9 ist !{{ein|aus}}",
+    "es": "L9 está !{{encendido|apagado}}",
+    "fr": "L9 est !{{allumé|éteint}}",
+    "it": "L9 è !{{acceso|spento}}",
+    "no": "L9 er !{{på|av}}",
+    "sv": "L9 är !{{på|av}}",
+    "pl": "L9 jest !{{włączony|wyłączony}}",
+    "ru": "L9 !{{включен|выключен}}",
+    "ko": "L9가 !{{켜짐|꺼짐}}",
+    "ar": "L9 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l9"
+    }
+  ]
+}

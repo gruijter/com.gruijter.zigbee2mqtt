@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On L5",
+    "nl": "Ingeschakeld L5",
+    "da": "Tændt L5",
+    "de": "Eingeschaltet L5",
+    "es": "Encendido L5",
+    "fr": "Allumé L5",
+    "it": "Acceso L5",
+    "no": "Slått på L5",
+    "sv": "Påslagen L5",
+    "pl": "Włączono L5",
+    "ru": "Включено L5",
+    "ko": "켜짐 L5",
+    "ar": "تم تشغيل L5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l5"
+    }
+  ]
+}

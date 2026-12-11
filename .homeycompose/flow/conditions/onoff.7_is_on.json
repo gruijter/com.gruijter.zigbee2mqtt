@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Channel 7 is !{{on|off}}",
+    "nl": "Kanaal 7 is !{{aan|uit}}",
+    "da": "Kanal 7 er !{{tændt|slukket}}",
+    "de": "Kanal 7 ist !{{ein|aus}}",
+    "es": "Canal 7 está !{{encendido|apagado}}",
+    "fr": "Canal 7 est !{{allumé|éteint}}",
+    "it": "Canale 7 è !{{acceso|spento}}",
+    "no": "Kanal 7 er !{{på|av}}",
+    "sv": "Kanal 7 är !{{på|av}}",
+    "pl": "Kanał 7 jest !{{włączony|wyłączony}}",
+    "ru": "Канал 7 !{{включен|выключен}}",
+    "ko": "채널 7가 !{{켜짐|꺼짐}}",
+    "ar": "القناة 7 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.7"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 6 changed",
+    "nl": "Temperatuur 6 is gewijzigd",
+    "da": "Temperatur 6 er ændret",
+    "de": "Temperatur 6 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 6",
+    "fr": "A changé : Température 6",
+    "it": "Variazione: Temperatura 6",
+    "no": "Temperatur 6 er endret",
+    "sv": "Temperatur 6 har ändrats",
+    "pl": "Zmiana: Temperatura 6",
+    "ru": "Изменение: Температура 6",
+    "ko": "온도 6 변경됨",
+    "ar": "تغيير: درجة الحرارة 6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.6"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.6",
+      "type": "number",
+      "title": {
+        "en": "Temperature 6",
+        "nl": "Temperatuur 6",
+        "da": "Temperatur 6",
+        "de": "Temperatur 6",
+        "es": "Temperatura 6",
+        "fr": "Température 6",
+        "it": "Temperatura 6",
+        "no": "Temperatur 6",
+        "sv": "Temperatur 6",
+        "pl": "Temperatura 6",
+        "ru": "Температура 6",
+        "ko": "온도 6",
+        "ar": "درجة الحرارة 6"
+      },
+      "example": 21.5
+    }
+  ]
+}

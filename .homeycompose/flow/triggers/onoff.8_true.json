@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On Channel 8",
+    "nl": "Ingeschakeld Kanaal 8",
+    "da": "Tændt Kanal 8",
+    "de": "Eingeschaltet Kanal 8",
+    "es": "Encendido Canal 8",
+    "fr": "Allumé Canal 8",
+    "it": "Acceso Canale 8",
+    "no": "Slått på Kanal 8",
+    "sv": "Påslagen Kanal 8",
+    "pl": "Włączono Kanał 8",
+    "ru": "Включено Канал 8",
+    "ko": "켜짐 채널 8",
+    "ar": "تم تشغيل القناة 8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.8"
+    }
+  ]
+}

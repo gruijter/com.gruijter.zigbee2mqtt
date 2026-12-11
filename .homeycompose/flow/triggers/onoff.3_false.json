@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Channel 3",
+    "nl": "Uitgeschakeld Kanaal 3",
+    "da": "Slukket Kanal 3",
+    "de": "Ausgeschaltet Kanal 3",
+    "es": "Apagado Canal 3",
+    "fr": "Éteint Canal 3",
+    "it": "Spento Canale 3",
+    "no": "Slått av Kanal 3",
+    "sv": "Avstängd Kanal 3",
+    "pl": "Wyłączono Kanał 3",
+    "ru": "Выключено Канал 3",
+    "ko": "꺼짐 채널 3",
+    "ar": "تم إيقاف القناة 3"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.3"
+    }
+  ]
+}

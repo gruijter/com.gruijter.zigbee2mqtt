@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Channel 8",
+    "nl": "Uitgeschakeld Kanaal 8",
+    "da": "Slukket Kanal 8",
+    "de": "Ausgeschaltet Kanal 8",
+    "es": "Apagado Canal 8",
+    "fr": "Éteint Canal 8",
+    "it": "Spento Canale 8",
+    "no": "Slått av Kanal 8",
+    "sv": "Avstängd Kanal 8",
+    "pl": "Wyłączono Kanał 8",
+    "ru": "Выключено Канал 8",
+    "ko": "꺼짐 채널 8",
+    "ar": "تم إيقاف القناة 8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.8"
+    }
+  ]
+}

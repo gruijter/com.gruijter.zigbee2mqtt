@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Heating demand changed",
+    "nl": "Warmtevraag is gewijzigd",
+    "da": "Varmebehov er ændret",
+    "de": "Heizbedarf hat sich geändert",
+    "es": "Ha cambiado: Demanda de calefacción",
+    "fr": "A changé : Demande de chauffage",
+    "it": "Variazione: Richiesta di riscaldamento",
+    "no": "Varmebehov er endret",
+    "sv": "Värmebehov har ändrats",
+    "pl": "Zmiana: Zapotrzebowanie na ciepło",
+    "ru": "Изменение: Потребность в отоплении",
+    "ko": "난방 요구량 변경됨",
+    "ar": "تغيير: طلب التدفئة"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_heating_demand"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_heating_demand",
+      "type": "number",
+      "title": {
+        "en": "Heating demand",
+        "nl": "Warmtevraag",
+        "da": "Varmebehov",
+        "de": "Heizbedarf",
+        "es": "Demanda de calefacción",
+        "fr": "Demande de chauffage",
+        "it": "Richiesta di riscaldamento",
+        "no": "Varmebehov",
+        "sv": "Värmebehov",
+        "pl": "Zapotrzebowanie na ciepło",
+        "ru": "Потребность в отоплении",
+        "ko": "난방 요구량",
+        "ar": "طلب التدفئة"
+      },
+      "example": 40
+    }
+  ]
+}

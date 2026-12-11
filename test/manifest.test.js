@@ -26,6 +26,9 @@ mappedCaps.delete('x'); // from the color feature check, not a capability
 mappedCaps.add('measure_voltage'); // both come from the dynamic voltage entry
 mappedCaps.add('measure_voltage_mv');
 mappedCaps.add('enum_state'); // from the generic enum mapping
+// Capabilities of binaryEntry() calls; settable unless the call passes false
+const binaryCalls = [...mapBody.matchAll(/binaryEntry\('([A-Za-z0-9_.]+)'(, false)?\)/g)];
+binaryCalls.forEach((m) => mappedCaps.add(m[1]));
 
 // Capabilities the bridge declares in its driver, outside the map. They are not in the driver
 // manifest: the bridge passes them at pairing time.
@@ -98,6 +101,7 @@ test('every settable custom or sub capability has an action card', () => {
   const actionIds = new Set((manifest.flow.actions || []).map((c) => c.id));
   const settable = [...mapBody.matchAll(/\[\s*'([A-Za-z0-9_.]+)'\s*,\s*\(.*?\)\s*=>.*?,\s*\(.*?\)\s*=>/g)]
     .map((m) => m[1])
+    .concat(binaryCalls.filter((m) => !m[2]).map((m) => m[1]))
     .filter((cap) => cap.includes('.') || (manifest.capabilities || {})[cap.split('.')[0]]);
   const missing = settable.filter((cap) => !actionIds.has(cap));
   assert.deepEqual(missing, [], 'settable from Z2M but not settable from a flow');

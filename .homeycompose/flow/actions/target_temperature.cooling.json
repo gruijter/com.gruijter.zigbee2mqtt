@@ -1,0 +1,62 @@
+{
+  "title": {
+    "en": "Set cooling target temperature",
+    "nl": "Stel doeltemperatuur koelen in",
+    "da": "Indstil måltemperatur køling",
+    "de": "Zieltemperatur Kühlen einstellen",
+    "es": "Establecer temperatura objetivo de refrigeración",
+    "fr": "Régler température cible de refroidissement",
+    "it": "Imposta temperatura target raffreddamento",
+    "no": "Angi måltemperatur kjøling",
+    "sv": "Ställ in måltemperatur kylning",
+    "pl": "Ustaw temperatura docelowa chłodzenia",
+    "ru": "Установить: целевая температура охлаждения",
+    "ko": "냉방 목표 온도 설정",
+    "ar": "تعيين درجة الحرارة المستهدفة للتبريد"
+  },
+  "titleFormatted": {
+    "en": "Set cooling target temperature to [[val]]",
+    "nl": "Stel doeltemperatuur koelen in op [[val]]",
+    "da": "Indstil måltemperatur køling til [[val]]",
+    "de": "Zieltemperatur Kühlen auf [[val]] einstellen",
+    "es": "Establecer temperatura objetivo de refrigeración en [[val]]",
+    "fr": "Régler température cible de refroidissement sur [[val]]",
+    "it": "Imposta temperatura target raffreddamento a [[val]]",
+    "no": "Angi måltemperatur kjøling til [[val]]",
+    "sv": "Ställ in måltemperatur kylning på [[val]]",
+    "pl": "Ustaw temperatura docelowa chłodzenia na [[val]]",
+    "ru": "Установить целевая температура охлаждения: [[val]]",
+    "ko": "냉방 목표 온도을(를) [[val]](으)로 설정",
+    "ar": "تعيين درجة الحرارة المستهدفة للتبريد إلى [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=target_temperature.cooling"
+    },
+    {
+      "name": "val",
+      "type": "number",
+      "min": -10,
+      "max": 70,
+      "step": 0.1,
+      "placeholder": {
+        "en": "°C",
+        "nl": "°C",
+        "da": "°C",
+        "de": "°C",
+        "es": "°C",
+        "fr": "°C",
+        "it": "°C",
+        "no": "°C",
+        "sv": "°C",
+        "pl": "°C",
+        "ru": "°C",
+        "ko": "°C",
+        "ar": "°C"
+      }
+    }
+  ]
+}

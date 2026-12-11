@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Unoccupied target temperature changed",
+    "nl": "Doeltemperatuur afwezig is gewijzigd",
+    "da": "Måltemperatur ved fravær er ændret",
+    "de": "Zieltemperatur abwesend hat sich geändert",
+    "es": "Ha cambiado: Temperatura objetivo ausente",
+    "fr": "A changé : Température cible inoccupé",
+    "it": "Variazione: Temperatura target non occupato",
+    "no": "Måltemperatur borte er endret",
+    "sv": "Måltemperatur borta har ändrats",
+    "pl": "Zmiana: Temperatura docelowa – nieobecność",
+    "ru": "Изменение: Целевая температура при отсутствии",
+    "ko": "부재 시 목표 온도 변경됨",
+    "ar": "تغيير: درجة الحرارة المستهدفة عند الغياب"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=target_temperature.unoccupied"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "target_temperature.unoccupied",
+      "type": "number",
+      "title": {
+        "en": "Unoccupied target temperature",
+        "nl": "Doeltemperatuur afwezig",
+        "da": "Måltemperatur ved fravær",
+        "de": "Zieltemperatur abwesend",
+        "es": "Temperatura objetivo ausente",
+        "fr": "Température cible inoccupé",
+        "it": "Temperatura target non occupato",
+        "no": "Måltemperatur borte",
+        "sv": "Måltemperatur borta",
+        "pl": "Temperatura docelowa – nieobecność",
+        "ru": "Целевая температура при отсутствии",
+        "ko": "부재 시 목표 온도",
+        "ar": "درجة الحرارة المستهدفة عند الغياب"
+      },
+      "example": 16
+    }
+  ]
+}

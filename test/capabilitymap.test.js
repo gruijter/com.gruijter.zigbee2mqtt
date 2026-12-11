@@ -278,3 +278,29 @@ test('flowEnums offers every enum but settings, actions and composite features',
     ['battery_state', 'Battery state', true, false],
   ]);
 });
+
+test('a binary maps with the on and off values of its own expose', () => {
+  const eco = binary('eco_mode', { value_on: 'On', value_off: 'Off' });
+  const converters = getCapabilityConverters('eco_mode', eco);
+  assert.deepEqual(converters.z2mToHomey('On', {}), { 'onoff.eco': true });
+  assert.deepEqual(converters.homeyToZ2m({ 'onoff.eco': false }, () => undefined), { eco_mode: 'Off' });
+
+  const window = binary('window_open', { access: 1, value_on: 'open', value_off: 'closed' });
+  const windowConverters = getCapabilityConverters('window_open', window);
+  assert.deepEqual(windowConverters.z2mToHomey('open', {}), { 'alarm_generic.open_window': true });
+  assert.equal(windowConverters.homeyToZ2m, undefined);
+});
+
+test('a numbered state that is not a binary is not a switch', () => {
+  const mappings = mapCapabilities(withExposes([
+    { type: 'cover', features: [enumExpose('state_1', ['OPEN', 'CLOSE', 'STOP'], 3)] },
+    { type: 'switch', features: [binary('state_2')] },
+  ]));
+  assert.equal(mappings.state_1, undefined); // settable enum: only in the flow cards
+  assert.deepEqual(mappings.state_2.homeyCapabilities, ['onoff.2']);
+});
+
+test('a read only enum a manual entry does not map still gets the generic mapping', () => {
+  const mappings = mapCapabilities(withExposes([enumExpose('state_1', ['Manual', 'Auto'], 1)]));
+  assert.deepEqual(mappings.state_1.homeyCapabilities, ['enum_state.state_1']);
+});

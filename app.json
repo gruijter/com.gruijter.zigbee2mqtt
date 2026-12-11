@@ -1663,6 +1663,198 @@
       },
       {
         "title": {
+          "en": "Current phase A changed",
+          "nl": "Stroom fase A is gewijzigd",
+          "da": "Strøm fase A er ændret",
+          "de": "Strom Phase A hat sich geändert",
+          "es": "Ha cambiado: Corriente fase A",
+          "fr": "A changé : Courant phase A",
+          "it": "Variazione: Corrente fase A",
+          "no": "Strøm fase A er endret",
+          "sv": "Ström fas A har ändrats",
+          "pl": "Zmiana: Prąd faza A",
+          "ru": "Изменение: Ток фаза A",
+          "ko": "전류 위상 A 변경됨",
+          "ar": "تغيير: التيار الطور A"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_current.a"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_current.a",
+            "type": "number",
+            "title": {
+              "en": "Current phase A",
+              "nl": "Stroom fase A",
+              "da": "Strøm fase A",
+              "de": "Strom Phase A",
+              "es": "Corriente fase A",
+              "fr": "Courant phase A",
+              "it": "Corrente fase A",
+              "no": "Strøm fase A",
+              "sv": "Ström fas A",
+              "pl": "Prąd faza A",
+              "ru": "Ток фаза A",
+              "ko": "전류 위상 A",
+              "ar": "التيار الطور A"
+            },
+            "example": 1.2
+          }
+        ],
+        "id": "measure_current.a_changed"
+      },
+      {
+        "title": {
+          "en": "Current phase B changed",
+          "nl": "Stroom fase B is gewijzigd",
+          "da": "Strøm fase B er ændret",
+          "de": "Strom Phase B hat sich geändert",
+          "es": "Ha cambiado: Corriente fase B",
+          "fr": "A changé : Courant phase B",
+          "it": "Variazione: Corrente fase B",
+          "no": "Strøm fase B er endret",
+          "sv": "Ström fas B har ändrats",
+          "pl": "Zmiana: Prąd faza B",
+          "ru": "Изменение: Ток фаза B",
+          "ko": "전류 위상 B 변경됨",
+          "ar": "تغيير: التيار الطور B"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_current.b"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_current.b",
+            "type": "number",
+            "title": {
+              "en": "Current phase B",
+              "nl": "Stroom fase B",
+              "da": "Strøm fase B",
+              "de": "Strom Phase B",
+              "es": "Corriente fase B",
+              "fr": "Courant phase B",
+              "it": "Corrente fase B",
+              "no": "Strøm fase B",
+              "sv": "Ström fas B",
+              "pl": "Prąd faza B",
+              "ru": "Ток фаза B",
+              "ko": "전류 위상 B",
+              "ar": "التيار الطور B"
+            },
+            "example": 1.2
+          }
+        ],
+        "id": "measure_current.b_changed"
+      },
+      {
+        "title": {
+          "en": "Current phase C changed",
+          "nl": "Stroom fase C is gewijzigd",
+          "da": "Strøm fase C er ændret",
+          "de": "Strom Phase C hat sich geändert",
+          "es": "Ha cambiado: Corriente fase C",
+          "fr": "A changé : Courant phase C",
+          "it": "Variazione: Corrente fase C",
+          "no": "Strøm fase C er endret",
+          "sv": "Ström fas C har ändrats",
+          "pl": "Zmiana: Prąd faza C",
+          "ru": "Изменение: Ток фаза C",
+          "ko": "전류 위상 C 변경됨",
+          "ar": "تغيير: التيار الطور C"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_current.c"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_current.c",
+            "type": "number",
+            "title": {
+              "en": "Current phase C",
+              "nl": "Stroom fase C",
+              "da": "Strøm fase C",
+              "de": "Strom Phase C",
+              "es": "Corriente fase C",
+              "fr": "Courant phase C",
+              "it": "Corrente fase C",
+              "no": "Strøm fase C",
+              "sv": "Ström fas C",
+              "pl": "Prąd faza C",
+              "ru": "Ток фаза C",
+              "ko": "전류 위상 C",
+              "ar": "التيار الطور C"
+            },
+            "example": 1.2
+          }
+        ],
+        "id": "measure_current.c_changed"
+      },
+      {
+        "title": {
+          "en": "Heating demand changed",
+          "nl": "Warmtevraag is gewijzigd",
+          "da": "Varmebehov er ændret",
+          "de": "Heizbedarf hat sich geändert",
+          "es": "Ha cambiado: Demanda de calefacción",
+          "fr": "A changé : Demande de chauffage",
+          "it": "Variazione: Richiesta di riscaldamento",
+          "no": "Varmebehov er endret",
+          "sv": "Värmebehov har ändrats",
+          "pl": "Zmiana: Zapotrzebowanie na ciepło",
+          "ru": "Изменение: Потребность в отоплении",
+          "ko": "난방 요구량 변경됨",
+          "ar": "تغيير: طلب التدفئة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_heating_demand"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_heating_demand",
+            "type": "number",
+            "title": {
+              "en": "Heating demand",
+              "nl": "Warmtevraag",
+              "da": "Varmebehov",
+              "de": "Heizbedarf",
+              "es": "Demanda de calefacción",
+              "fr": "Demande de chauffage",
+              "it": "Richiesta di riscaldamento",
+              "no": "Varmebehov",
+              "sv": "Värmebehov",
+              "pl": "Zapotrzebowanie na ciepło",
+              "ru": "Потребность в отоплении",
+              "ko": "난방 요구량",
+              "ar": "طلب التدفئة"
+            },
+            "example": 40
+          }
+        ],
+        "id": "measure_heating_demand_changed"
+      },
+      {
+        "title": {
           "en": "The external humidity changed",
           "nl": "De externe luchtvochtigheid is gewijzigd",
           "da": "Den eksterne luftfugtighed er ændret",
@@ -1855,6 +2047,534 @@
       },
       {
         "title": {
+          "en": "Power phase A changed",
+          "nl": "Vermogen fase A is gewijzigd",
+          "da": "Effekt fase A er ændret",
+          "de": "Leistung Phase A hat sich geändert",
+          "es": "Ha cambiado: Potencia fase A",
+          "fr": "A changé : Puissance phase A",
+          "it": "Variazione: Potenza fase A",
+          "no": "Effekt fase A er endret",
+          "sv": "Effekt fas A har ändrats",
+          "pl": "Zmiana: Moc faza A",
+          "ru": "Изменение: Мощность фаза A",
+          "ko": "전력 위상 A 변경됨",
+          "ar": "تغيير: القدرة الطور A"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_power.a"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_power.a",
+            "type": "number",
+            "title": {
+              "en": "Power phase A",
+              "nl": "Vermogen fase A",
+              "da": "Effekt fase A",
+              "de": "Leistung Phase A",
+              "es": "Potencia fase A",
+              "fr": "Puissance phase A",
+              "it": "Potenza fase A",
+              "no": "Effekt fase A",
+              "sv": "Effekt fas A",
+              "pl": "Moc faza A",
+              "ru": "Мощность фаза A",
+              "ko": "전력 위상 A",
+              "ar": "القدرة الطور A"
+            },
+            "example": 230
+          }
+        ],
+        "id": "measure_power.a_changed"
+      },
+      {
+        "title": {
+          "en": "Power phase B changed",
+          "nl": "Vermogen fase B is gewijzigd",
+          "da": "Effekt fase B er ændret",
+          "de": "Leistung Phase B hat sich geändert",
+          "es": "Ha cambiado: Potencia fase B",
+          "fr": "A changé : Puissance phase B",
+          "it": "Variazione: Potenza fase B",
+          "no": "Effekt fase B er endret",
+          "sv": "Effekt fas B har ändrats",
+          "pl": "Zmiana: Moc faza B",
+          "ru": "Изменение: Мощность фаза B",
+          "ko": "전력 위상 B 변경됨",
+          "ar": "تغيير: القدرة الطور B"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_power.b"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_power.b",
+            "type": "number",
+            "title": {
+              "en": "Power phase B",
+              "nl": "Vermogen fase B",
+              "da": "Effekt fase B",
+              "de": "Leistung Phase B",
+              "es": "Potencia fase B",
+              "fr": "Puissance phase B",
+              "it": "Potenza fase B",
+              "no": "Effekt fase B",
+              "sv": "Effekt fas B",
+              "pl": "Moc faza B",
+              "ru": "Мощность фаза B",
+              "ko": "전력 위상 B",
+              "ar": "القدرة الطور B"
+            },
+            "example": 230
+          }
+        ],
+        "id": "measure_power.b_changed"
+      },
+      {
+        "title": {
+          "en": "Power phase C changed",
+          "nl": "Vermogen fase C is gewijzigd",
+          "da": "Effekt fase C er ændret",
+          "de": "Leistung Phase C hat sich geändert",
+          "es": "Ha cambiado: Potencia fase C",
+          "fr": "A changé : Puissance phase C",
+          "it": "Variazione: Potenza fase C",
+          "no": "Effekt fase C er endret",
+          "sv": "Effekt fas C har ändrats",
+          "pl": "Zmiana: Moc faza C",
+          "ru": "Изменение: Мощность фаза C",
+          "ko": "전력 위상 C 변경됨",
+          "ar": "تغيير: القدرة الطور C"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_power.c"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_power.c",
+            "type": "number",
+            "title": {
+              "en": "Power phase C",
+              "nl": "Vermogen fase C",
+              "da": "Effekt fase C",
+              "de": "Leistung Phase C",
+              "es": "Potencia fase C",
+              "fr": "Puissance phase C",
+              "it": "Potenza fase C",
+              "no": "Effekt fase C",
+              "sv": "Effekt fas C",
+              "pl": "Moc faza C",
+              "ru": "Мощность фаза C",
+              "ko": "전력 위상 C",
+              "ar": "القدرة الطور C"
+            },
+            "example": 230
+          }
+        ],
+        "id": "measure_power.c_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 1 changed",
+          "nl": "Temperatuur 1 is gewijzigd",
+          "da": "Temperatur 1 er ændret",
+          "de": "Temperatur 1 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 1",
+          "fr": "A changé : Température 1",
+          "it": "Variazione: Temperatura 1",
+          "no": "Temperatur 1 er endret",
+          "sv": "Temperatur 1 har ändrats",
+          "pl": "Zmiana: Temperatura 1",
+          "ru": "Изменение: Температура 1",
+          "ko": "온도 1 변경됨",
+          "ar": "تغيير: درجة الحرارة 1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.1",
+            "type": "number",
+            "title": {
+              "en": "Temperature 1",
+              "nl": "Temperatuur 1",
+              "da": "Temperatur 1",
+              "de": "Temperatur 1",
+              "es": "Temperatura 1",
+              "fr": "Température 1",
+              "it": "Temperatura 1",
+              "no": "Temperatur 1",
+              "sv": "Temperatur 1",
+              "pl": "Temperatura 1",
+              "ru": "Температура 1",
+              "ko": "온도 1",
+              "ar": "درجة الحرارة 1"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.1_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 2 changed",
+          "nl": "Temperatuur 2 is gewijzigd",
+          "da": "Temperatur 2 er ændret",
+          "de": "Temperatur 2 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 2",
+          "fr": "A changé : Température 2",
+          "it": "Variazione: Temperatura 2",
+          "no": "Temperatur 2 er endret",
+          "sv": "Temperatur 2 har ändrats",
+          "pl": "Zmiana: Temperatura 2",
+          "ru": "Изменение: Температура 2",
+          "ko": "온도 2 변경됨",
+          "ar": "تغيير: درجة الحرارة 2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.2",
+            "type": "number",
+            "title": {
+              "en": "Temperature 2",
+              "nl": "Temperatuur 2",
+              "da": "Temperatur 2",
+              "de": "Temperatur 2",
+              "es": "Temperatura 2",
+              "fr": "Température 2",
+              "it": "Temperatura 2",
+              "no": "Temperatur 2",
+              "sv": "Temperatur 2",
+              "pl": "Temperatura 2",
+              "ru": "Температура 2",
+              "ko": "온도 2",
+              "ar": "درجة الحرارة 2"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.2_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 3 changed",
+          "nl": "Temperatuur 3 is gewijzigd",
+          "da": "Temperatur 3 er ændret",
+          "de": "Temperatur 3 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 3",
+          "fr": "A changé : Température 3",
+          "it": "Variazione: Temperatura 3",
+          "no": "Temperatur 3 er endret",
+          "sv": "Temperatur 3 har ändrats",
+          "pl": "Zmiana: Temperatura 3",
+          "ru": "Изменение: Температура 3",
+          "ko": "온도 3 변경됨",
+          "ar": "تغيير: درجة الحرارة 3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.3",
+            "type": "number",
+            "title": {
+              "en": "Temperature 3",
+              "nl": "Temperatuur 3",
+              "da": "Temperatur 3",
+              "de": "Temperatur 3",
+              "es": "Temperatura 3",
+              "fr": "Température 3",
+              "it": "Temperatura 3",
+              "no": "Temperatur 3",
+              "sv": "Temperatur 3",
+              "pl": "Temperatura 3",
+              "ru": "Температура 3",
+              "ko": "온도 3",
+              "ar": "درجة الحرارة 3"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.3_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 4 changed",
+          "nl": "Temperatuur 4 is gewijzigd",
+          "da": "Temperatur 4 er ændret",
+          "de": "Temperatur 4 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 4",
+          "fr": "A changé : Température 4",
+          "it": "Variazione: Temperatura 4",
+          "no": "Temperatur 4 er endret",
+          "sv": "Temperatur 4 har ändrats",
+          "pl": "Zmiana: Temperatura 4",
+          "ru": "Изменение: Температура 4",
+          "ko": "온도 4 변경됨",
+          "ar": "تغيير: درجة الحرارة 4"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.4"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.4",
+            "type": "number",
+            "title": {
+              "en": "Temperature 4",
+              "nl": "Temperatuur 4",
+              "da": "Temperatur 4",
+              "de": "Temperatur 4",
+              "es": "Temperatura 4",
+              "fr": "Température 4",
+              "it": "Temperatura 4",
+              "no": "Temperatur 4",
+              "sv": "Temperatur 4",
+              "pl": "Temperatura 4",
+              "ru": "Температура 4",
+              "ko": "온도 4",
+              "ar": "درجة الحرارة 4"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.4_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 5 changed",
+          "nl": "Temperatuur 5 is gewijzigd",
+          "da": "Temperatur 5 er ændret",
+          "de": "Temperatur 5 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 5",
+          "fr": "A changé : Température 5",
+          "it": "Variazione: Temperatura 5",
+          "no": "Temperatur 5 er endret",
+          "sv": "Temperatur 5 har ändrats",
+          "pl": "Zmiana: Temperatura 5",
+          "ru": "Изменение: Температура 5",
+          "ko": "온도 5 변경됨",
+          "ar": "تغيير: درجة الحرارة 5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.5"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.5",
+            "type": "number",
+            "title": {
+              "en": "Temperature 5",
+              "nl": "Temperatuur 5",
+              "da": "Temperatur 5",
+              "de": "Temperatur 5",
+              "es": "Temperatura 5",
+              "fr": "Température 5",
+              "it": "Temperatura 5",
+              "no": "Temperatur 5",
+              "sv": "Temperatur 5",
+              "pl": "Temperatura 5",
+              "ru": "Температура 5",
+              "ko": "온도 5",
+              "ar": "درجة الحرارة 5"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.5_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 6 changed",
+          "nl": "Temperatuur 6 is gewijzigd",
+          "da": "Temperatur 6 er ændret",
+          "de": "Temperatur 6 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 6",
+          "fr": "A changé : Température 6",
+          "it": "Variazione: Temperatura 6",
+          "no": "Temperatur 6 er endret",
+          "sv": "Temperatur 6 har ändrats",
+          "pl": "Zmiana: Temperatura 6",
+          "ru": "Изменение: Температура 6",
+          "ko": "온도 6 변경됨",
+          "ar": "تغيير: درجة الحرارة 6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.6"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.6",
+            "type": "number",
+            "title": {
+              "en": "Temperature 6",
+              "nl": "Temperatuur 6",
+              "da": "Temperatur 6",
+              "de": "Temperatur 6",
+              "es": "Temperatura 6",
+              "fr": "Température 6",
+              "it": "Temperatura 6",
+              "no": "Temperatur 6",
+              "sv": "Temperatur 6",
+              "pl": "Temperatura 6",
+              "ru": "Температура 6",
+              "ko": "온도 6",
+              "ar": "درجة الحرارة 6"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.6_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 7 changed",
+          "nl": "Temperatuur 7 is gewijzigd",
+          "da": "Temperatur 7 er ændret",
+          "de": "Temperatur 7 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 7",
+          "fr": "A changé : Température 7",
+          "it": "Variazione: Temperatura 7",
+          "no": "Temperatur 7 er endret",
+          "sv": "Temperatur 7 har ändrats",
+          "pl": "Zmiana: Temperatura 7",
+          "ru": "Изменение: Температура 7",
+          "ko": "온도 7 변경됨",
+          "ar": "تغيير: درجة الحرارة 7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.7"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.7",
+            "type": "number",
+            "title": {
+              "en": "Temperature 7",
+              "nl": "Temperatuur 7",
+              "da": "Temperatur 7",
+              "de": "Temperatur 7",
+              "es": "Temperatura 7",
+              "fr": "Température 7",
+              "it": "Temperatura 7",
+              "no": "Temperatur 7",
+              "sv": "Temperatur 7",
+              "pl": "Temperatura 7",
+              "ru": "Температура 7",
+              "ko": "온도 7",
+              "ar": "درجة الحرارة 7"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.7_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature 8 changed",
+          "nl": "Temperatuur 8 is gewijzigd",
+          "da": "Temperatur 8 er ændret",
+          "de": "Temperatur 8 hat sich geändert",
+          "es": "Ha cambiado: Temperatura 8",
+          "fr": "A changé : Température 8",
+          "it": "Variazione: Temperatura 8",
+          "no": "Temperatur 8 er endret",
+          "sv": "Temperatur 8 har ändrats",
+          "pl": "Zmiana: Temperatura 8",
+          "ru": "Изменение: Температура 8",
+          "ko": "온도 8 변경됨",
+          "ar": "تغيير: درجة الحرارة 8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.8"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.8",
+            "type": "number",
+            "title": {
+              "en": "Temperature 8",
+              "nl": "Temperatuur 8",
+              "da": "Temperatur 8",
+              "de": "Temperatur 8",
+              "es": "Temperatura 8",
+              "fr": "Température 8",
+              "it": "Temperatura 8",
+              "no": "Temperatur 8",
+              "sv": "Temperatur 8",
+              "pl": "Temperatura 8",
+              "ru": "Температура 8",
+              "ko": "온도 8",
+              "ar": "درجة الحرارة 8"
+            },
+            "example": 21.5
+          }
+        ],
+        "id": "measure_temperature.8_changed"
+      },
+      {
+        "title": {
           "en": "The device temperature changed",
           "nl": "De apparaattemperatuur is gewijzigd",
           "da": "Enhedens temperatur er ændret",
@@ -2044,6 +2764,198 @@
           }
         ],
         "id": "measure_temperature.local_changed"
+      },
+      {
+        "title": {
+          "en": "Outdoor temperature changed",
+          "nl": "Buitentemperatuur is gewijzigd",
+          "da": "Udendørstemperatur er ændret",
+          "de": "Außentemperatur hat sich geändert",
+          "es": "Ha cambiado: Temperatura exterior",
+          "fr": "A changé : Température extérieure",
+          "it": "Variazione: Temperatura esterna",
+          "no": "Utetemperatur er endret",
+          "sv": "Utomhustemperatur har ändrats",
+          "pl": "Zmiana: Temperatura zewnętrzna",
+          "ru": "Изменение: Наружная температура",
+          "ko": "실외 온도 변경됨",
+          "ar": "تغيير: درجة الحرارة الخارجية"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.outdoor"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.outdoor",
+            "type": "number",
+            "title": {
+              "en": "Outdoor temperature",
+              "nl": "Buitentemperatuur",
+              "da": "Udendørstemperatur",
+              "de": "Außentemperatur",
+              "es": "Temperatura exterior",
+              "fr": "Température extérieure",
+              "it": "Temperatura esterna",
+              "no": "Utetemperatur",
+              "sv": "Utomhustemperatur",
+              "pl": "Temperatura zewnętrzna",
+              "ru": "Наружная температура",
+              "ko": "실외 온도",
+              "ar": "درجة الحرارة الخارجية"
+            },
+            "example": 8.5
+          }
+        ],
+        "id": "measure_temperature.outdoor_changed"
+      },
+      {
+        "title": {
+          "en": "Voltage phase A changed",
+          "nl": "Spanning fase A is gewijzigd",
+          "da": "Spænding fase A er ændret",
+          "de": "Spannung Phase A hat sich geändert",
+          "es": "Ha cambiado: Tensión fase A",
+          "fr": "A changé : Tension phase A",
+          "it": "Variazione: Tensione fase A",
+          "no": "Spenning fase A er endret",
+          "sv": "Spänning fas A har ändrats",
+          "pl": "Zmiana: Napięcie faza A",
+          "ru": "Изменение: Напряжение фаза A",
+          "ko": "전압 위상 A 변경됨",
+          "ar": "تغيير: الجهد الطور A"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_voltage.a"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_voltage.a",
+            "type": "number",
+            "title": {
+              "en": "Voltage phase A",
+              "nl": "Spanning fase A",
+              "da": "Spænding fase A",
+              "de": "Spannung Phase A",
+              "es": "Tensión fase A",
+              "fr": "Tension phase A",
+              "it": "Tensione fase A",
+              "no": "Spenning fase A",
+              "sv": "Spänning fas A",
+              "pl": "Napięcie faza A",
+              "ru": "Напряжение фаза A",
+              "ko": "전압 위상 A",
+              "ar": "الجهد الطور A"
+            },
+            "example": 230
+          }
+        ],
+        "id": "measure_voltage.a_changed"
+      },
+      {
+        "title": {
+          "en": "Voltage phase B changed",
+          "nl": "Spanning fase B is gewijzigd",
+          "da": "Spænding fase B er ændret",
+          "de": "Spannung Phase B hat sich geändert",
+          "es": "Ha cambiado: Tensión fase B",
+          "fr": "A changé : Tension phase B",
+          "it": "Variazione: Tensione fase B",
+          "no": "Spenning fase B er endret",
+          "sv": "Spänning fas B har ändrats",
+          "pl": "Zmiana: Napięcie faza B",
+          "ru": "Изменение: Напряжение фаза B",
+          "ko": "전압 위상 B 변경됨",
+          "ar": "تغيير: الجهد الطور B"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_voltage.b"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_voltage.b",
+            "type": "number",
+            "title": {
+              "en": "Voltage phase B",
+              "nl": "Spanning fase B",
+              "da": "Spænding fase B",
+              "de": "Spannung Phase B",
+              "es": "Tensión fase B",
+              "fr": "Tension phase B",
+              "it": "Tensione fase B",
+              "no": "Spenning fase B",
+              "sv": "Spänning fas B",
+              "pl": "Napięcie faza B",
+              "ru": "Напряжение фаза B",
+              "ko": "전압 위상 B",
+              "ar": "الجهد الطور B"
+            },
+            "example": 230
+          }
+        ],
+        "id": "measure_voltage.b_changed"
+      },
+      {
+        "title": {
+          "en": "Voltage phase C changed",
+          "nl": "Spanning fase C is gewijzigd",
+          "da": "Spænding fase C er ændret",
+          "de": "Spannung Phase C hat sich geändert",
+          "es": "Ha cambiado: Tensión fase C",
+          "fr": "A changé : Tension phase C",
+          "it": "Variazione: Tensione fase C",
+          "no": "Spenning fase C er endret",
+          "sv": "Spänning fas C har ändrats",
+          "pl": "Zmiana: Napięcie faza C",
+          "ru": "Изменение: Напряжение фаза C",
+          "ko": "전압 위상 C 변경됨",
+          "ar": "تغيير: الجهد الطور C"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_voltage.c"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_voltage.c",
+            "type": "number",
+            "title": {
+              "en": "Voltage phase C",
+              "nl": "Spanning fase C",
+              "da": "Spænding fase C",
+              "de": "Spannung Phase C",
+              "es": "Tensión fase C",
+              "fr": "Tension phase C",
+              "it": "Tensione fase C",
+              "no": "Spenning fase C",
+              "sv": "Spänning fas C",
+              "pl": "Napięcie faza C",
+              "ru": "Напряжение фаза C",
+              "ko": "전압 위상 C",
+              "ar": "الجهد الطور C"
+            },
+            "example": 230
+          }
+        ],
+        "id": "measure_voltage.c_changed"
       },
       {
         "title": {
@@ -2479,6 +3391,54 @@
       },
       {
         "title": {
+          "en": "Exported energy changed",
+          "nl": "Teruggeleverde energie is gewijzigd",
+          "da": "Eksporteret energi er ændret",
+          "de": "Eingespeiste Energie hat sich geändert",
+          "es": "Ha cambiado: Energía exportada",
+          "fr": "A changé : Énergie exportée",
+          "it": "Variazione: Energia esportata",
+          "no": "Eksportert energi er endret",
+          "sv": "Exporterad energi har ändrats",
+          "pl": "Zmiana: Energia oddana",
+          "ru": "Изменение: Отданная энергия",
+          "ko": "내보낸 에너지 변경됨",
+          "ar": "تغيير: الطاقة المصدّرة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.exported"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.exported",
+            "type": "number",
+            "title": {
+              "en": "Exported energy",
+              "nl": "Teruggeleverde energie",
+              "da": "Eksporteret energi",
+              "de": "Eingespeiste Energie",
+              "es": "Energía exportada",
+              "fr": "Énergie exportée",
+              "it": "Energia esportata",
+              "no": "Eksportert energi",
+              "sv": "Exporterad energi",
+              "pl": "Energia oddana",
+              "ru": "Отданная энергия",
+              "ko": "내보낸 에너지",
+              "ar": "الطاقة المصدّرة"
+            },
+            "example": 12.3
+          }
+        ],
+        "id": "meter_power.exported_changed"
+      },
+      {
+        "title": {
           "en": "The strength changed",
           "nl": "De sterkte is gewijzigd",
           "da": "Styrken ændrede sig",
@@ -2575,6 +3535,58 @@
       },
       {
         "title": {
+          "en": "Turned Off Channel 1",
+          "nl": "Uitgeschakeld Kanaal 1",
+          "da": "Slukket Kanal 1",
+          "de": "Ausgeschaltet Kanal 1",
+          "es": "Apagado Canal 1",
+          "fr": "Éteint Canal 1",
+          "it": "Spento Canale 1",
+          "no": "Slått av Kanal 1",
+          "sv": "Avstängd Kanal 1",
+          "pl": "Wyłączono Kanał 1",
+          "ru": "Выключено Канал 1",
+          "ko": "꺼짐 채널 1",
+          "ar": "تم إيقاف القناة 1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.1"
+          }
+        ],
+        "id": "onoff.1_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 1",
+          "nl": "Ingeschakeld Kanaal 1",
+          "da": "Tændt Kanal 1",
+          "de": "Eingeschaltet Kanal 1",
+          "es": "Encendido Canal 1",
+          "fr": "Allumé Canal 1",
+          "it": "Acceso Canale 1",
+          "no": "Slått på Kanal 1",
+          "sv": "Påslagen Kanal 1",
+          "pl": "Włączono Kanał 1",
+          "ru": "Включено Канал 1",
+          "ko": "켜짐 채널 1",
+          "ar": "تم تشغيل القناة 1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.1"
+          }
+        ],
+        "id": "onoff.1_true"
+      },
+      {
+        "title": {
           "en": "Turned Off 11",
           "nl": "Uitgeschakeld 11",
           "da": "Slukket 11",
@@ -2624,6 +3636,370 @@
           }
         ],
         "id": "onoff.11_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Channel 2",
+          "nl": "Uitgeschakeld Kanaal 2",
+          "da": "Slukket Kanal 2",
+          "de": "Ausgeschaltet Kanal 2",
+          "es": "Apagado Canal 2",
+          "fr": "Éteint Canal 2",
+          "it": "Spento Canale 2",
+          "no": "Slått av Kanal 2",
+          "sv": "Avstängd Kanal 2",
+          "pl": "Wyłączono Kanał 2",
+          "ru": "Выключено Канал 2",
+          "ko": "꺼짐 채널 2",
+          "ar": "تم إيقاف القناة 2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.2"
+          }
+        ],
+        "id": "onoff.2_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 2",
+          "nl": "Ingeschakeld Kanaal 2",
+          "da": "Tændt Kanal 2",
+          "de": "Eingeschaltet Kanal 2",
+          "es": "Encendido Canal 2",
+          "fr": "Allumé Canal 2",
+          "it": "Acceso Canale 2",
+          "no": "Slått på Kanal 2",
+          "sv": "Påslagen Kanal 2",
+          "pl": "Włączono Kanał 2",
+          "ru": "Включено Канал 2",
+          "ko": "켜짐 채널 2",
+          "ar": "تم تشغيل القناة 2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.2"
+          }
+        ],
+        "id": "onoff.2_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Channel 3",
+          "nl": "Uitgeschakeld Kanaal 3",
+          "da": "Slukket Kanal 3",
+          "de": "Ausgeschaltet Kanal 3",
+          "es": "Apagado Canal 3",
+          "fr": "Éteint Canal 3",
+          "it": "Spento Canale 3",
+          "no": "Slått av Kanal 3",
+          "sv": "Avstängd Kanal 3",
+          "pl": "Wyłączono Kanał 3",
+          "ru": "Выключено Канал 3",
+          "ko": "꺼짐 채널 3",
+          "ar": "تم إيقاف القناة 3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.3"
+          }
+        ],
+        "id": "onoff.3_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 3",
+          "nl": "Ingeschakeld Kanaal 3",
+          "da": "Tændt Kanal 3",
+          "de": "Eingeschaltet Kanal 3",
+          "es": "Encendido Canal 3",
+          "fr": "Allumé Canal 3",
+          "it": "Acceso Canale 3",
+          "no": "Slått på Kanal 3",
+          "sv": "Påslagen Kanal 3",
+          "pl": "Włączono Kanał 3",
+          "ru": "Включено Канал 3",
+          "ko": "켜짐 채널 3",
+          "ar": "تم تشغيل القناة 3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.3"
+          }
+        ],
+        "id": "onoff.3_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Channel 4",
+          "nl": "Uitgeschakeld Kanaal 4",
+          "da": "Slukket Kanal 4",
+          "de": "Ausgeschaltet Kanal 4",
+          "es": "Apagado Canal 4",
+          "fr": "Éteint Canal 4",
+          "it": "Spento Canale 4",
+          "no": "Slått av Kanal 4",
+          "sv": "Avstängd Kanal 4",
+          "pl": "Wyłączono Kanał 4",
+          "ru": "Выключено Канал 4",
+          "ko": "꺼짐 채널 4",
+          "ar": "تم إيقاف القناة 4"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.4"
+          }
+        ],
+        "id": "onoff.4_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 4",
+          "nl": "Ingeschakeld Kanaal 4",
+          "da": "Tændt Kanal 4",
+          "de": "Eingeschaltet Kanal 4",
+          "es": "Encendido Canal 4",
+          "fr": "Allumé Canal 4",
+          "it": "Acceso Canale 4",
+          "no": "Slått på Kanal 4",
+          "sv": "Påslagen Kanal 4",
+          "pl": "Włączono Kanał 4",
+          "ru": "Включено Канал 4",
+          "ko": "켜짐 채널 4",
+          "ar": "تم تشغيل القناة 4"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.4"
+          }
+        ],
+        "id": "onoff.4_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Channel 5",
+          "nl": "Uitgeschakeld Kanaal 5",
+          "da": "Slukket Kanal 5",
+          "de": "Ausgeschaltet Kanal 5",
+          "es": "Apagado Canal 5",
+          "fr": "Éteint Canal 5",
+          "it": "Spento Canale 5",
+          "no": "Slått av Kanal 5",
+          "sv": "Avstängd Kanal 5",
+          "pl": "Wyłączono Kanał 5",
+          "ru": "Выключено Канал 5",
+          "ko": "꺼짐 채널 5",
+          "ar": "تم إيقاف القناة 5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.5"
+          }
+        ],
+        "id": "onoff.5_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 5",
+          "nl": "Ingeschakeld Kanaal 5",
+          "da": "Tændt Kanal 5",
+          "de": "Eingeschaltet Kanal 5",
+          "es": "Encendido Canal 5",
+          "fr": "Allumé Canal 5",
+          "it": "Acceso Canale 5",
+          "no": "Slått på Kanal 5",
+          "sv": "Påslagen Kanal 5",
+          "pl": "Włączono Kanał 5",
+          "ru": "Включено Канал 5",
+          "ko": "켜짐 채널 5",
+          "ar": "تم تشغيل القناة 5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.5"
+          }
+        ],
+        "id": "onoff.5_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Channel 6",
+          "nl": "Uitgeschakeld Kanaal 6",
+          "da": "Slukket Kanal 6",
+          "de": "Ausgeschaltet Kanal 6",
+          "es": "Apagado Canal 6",
+          "fr": "Éteint Canal 6",
+          "it": "Spento Canale 6",
+          "no": "Slått av Kanal 6",
+          "sv": "Avstängd Kanal 6",
+          "pl": "Wyłączono Kanał 6",
+          "ru": "Выключено Канал 6",
+          "ko": "꺼짐 채널 6",
+          "ar": "تم إيقاف القناة 6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.6"
+          }
+        ],
+        "id": "onoff.6_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 6",
+          "nl": "Ingeschakeld Kanaal 6",
+          "da": "Tændt Kanal 6",
+          "de": "Eingeschaltet Kanal 6",
+          "es": "Encendido Canal 6",
+          "fr": "Allumé Canal 6",
+          "it": "Acceso Canale 6",
+          "no": "Slått på Kanal 6",
+          "sv": "Påslagen Kanal 6",
+          "pl": "Włączono Kanał 6",
+          "ru": "Включено Канал 6",
+          "ko": "켜짐 채널 6",
+          "ar": "تم تشغيل القناة 6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.6"
+          }
+        ],
+        "id": "onoff.6_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Channel 7",
+          "nl": "Uitgeschakeld Kanaal 7",
+          "da": "Slukket Kanal 7",
+          "de": "Ausgeschaltet Kanal 7",
+          "es": "Apagado Canal 7",
+          "fr": "Éteint Canal 7",
+          "it": "Spento Canale 7",
+          "no": "Slått av Kanal 7",
+          "sv": "Avstängd Kanal 7",
+          "pl": "Wyłączono Kanał 7",
+          "ru": "Выключено Канал 7",
+          "ko": "꺼짐 채널 7",
+          "ar": "تم إيقاف القناة 7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.7"
+          }
+        ],
+        "id": "onoff.7_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 7",
+          "nl": "Ingeschakeld Kanaal 7",
+          "da": "Tændt Kanal 7",
+          "de": "Eingeschaltet Kanal 7",
+          "es": "Encendido Canal 7",
+          "fr": "Allumé Canal 7",
+          "it": "Acceso Canale 7",
+          "no": "Slått på Kanal 7",
+          "sv": "Påslagen Kanal 7",
+          "pl": "Włączono Kanał 7",
+          "ru": "Включено Канал 7",
+          "ko": "켜짐 채널 7",
+          "ar": "تم تشغيل القناة 7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.7"
+          }
+        ],
+        "id": "onoff.7_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Channel 8",
+          "nl": "Uitgeschakeld Kanaal 8",
+          "da": "Slukket Kanal 8",
+          "de": "Ausgeschaltet Kanal 8",
+          "es": "Apagado Canal 8",
+          "fr": "Éteint Canal 8",
+          "it": "Spento Canale 8",
+          "no": "Slått av Kanal 8",
+          "sv": "Avstängd Kanal 8",
+          "pl": "Wyłączono Kanał 8",
+          "ru": "Выключено Канал 8",
+          "ko": "꺼짐 채널 8",
+          "ar": "تم إيقاف القناة 8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.8"
+          }
+        ],
+        "id": "onoff.8_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Channel 8",
+          "nl": "Ingeschakeld Kanaal 8",
+          "da": "Tændt Kanal 8",
+          "de": "Eingeschaltet Kanal 8",
+          "es": "Encendido Canal 8",
+          "fr": "Allumé Canal 8",
+          "it": "Acceso Canale 8",
+          "no": "Slått på Kanal 8",
+          "sv": "Påslagen Kanal 8",
+          "pl": "Włączono Kanał 8",
+          "ru": "Включено Канал 8",
+          "ko": "켜짐 채널 8",
+          "ar": "تم تشغيل القناة 8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.8"
+          }
+        ],
+        "id": "onoff.8_true"
       },
       {
         "title": {
@@ -2884,6 +4260,58 @@
           }
         ],
         "id": "onoff.center_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off Eco mode",
+          "nl": "Uitgeschakeld Eco-modus",
+          "da": "Slukket Eco-tilstand",
+          "de": "Ausgeschaltet Eco-Modus",
+          "es": "Apagado Modo eco",
+          "fr": "Éteint Mode éco",
+          "it": "Spento Modalità eco",
+          "no": "Slått av Eco-modus",
+          "sv": "Avstängd Eco-läge",
+          "pl": "Wyłączono Tryb eko",
+          "ru": "Выключено Эко-режим",
+          "ko": "꺼짐 에코 모드",
+          "ar": "تم إيقاف الوضع الاقتصادي"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.eco"
+          }
+        ],
+        "id": "onoff.eco_false"
+      },
+      {
+        "title": {
+          "en": "Turned On Eco mode",
+          "nl": "Ingeschakeld Eco-modus",
+          "da": "Tændt Eco-tilstand",
+          "de": "Eingeschaltet Eco-Modus",
+          "es": "Encendido Modo eco",
+          "fr": "Allumé Mode éco",
+          "it": "Acceso Modalità eco",
+          "no": "Slått på Eco-modus",
+          "sv": "Påslagen Eco-läge",
+          "pl": "Włączono Tryb eko",
+          "ru": "Включено Эко-режим",
+          "ko": "켜짐 에코 모드",
+          "ar": "تم تشغيل الوضع الاقتصادي"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.eco"
+          }
+        ],
+        "id": "onoff.eco_true"
       },
       {
         "title": {
@@ -3196,6 +4624,266 @@
           }
         ],
         "id": "onoff.l4_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off L5",
+          "nl": "Uitgeschakeld L5",
+          "da": "Slukket L5",
+          "de": "Ausgeschaltet L5",
+          "es": "Apagado L5",
+          "fr": "Éteint L5",
+          "it": "Spento L5",
+          "no": "Slått av L5",
+          "sv": "Avstängd L5",
+          "pl": "Wyłączono L5",
+          "ru": "Выключено L5",
+          "ko": "꺼짐 L5",
+          "ar": "تم إيقاف L5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l5"
+          }
+        ],
+        "id": "onoff.l5_false"
+      },
+      {
+        "title": {
+          "en": "Turned On L5",
+          "nl": "Ingeschakeld L5",
+          "da": "Tændt L5",
+          "de": "Eingeschaltet L5",
+          "es": "Encendido L5",
+          "fr": "Allumé L5",
+          "it": "Acceso L5",
+          "no": "Slått på L5",
+          "sv": "Påslagen L5",
+          "pl": "Włączono L5",
+          "ru": "Включено L5",
+          "ko": "켜짐 L5",
+          "ar": "تم تشغيل L5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l5"
+          }
+        ],
+        "id": "onoff.l5_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off L6",
+          "nl": "Uitgeschakeld L6",
+          "da": "Slukket L6",
+          "de": "Ausgeschaltet L6",
+          "es": "Apagado L6",
+          "fr": "Éteint L6",
+          "it": "Spento L6",
+          "no": "Slått av L6",
+          "sv": "Avstängd L6",
+          "pl": "Wyłączono L6",
+          "ru": "Выключено L6",
+          "ko": "꺼짐 L6",
+          "ar": "تم إيقاف L6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l6"
+          }
+        ],
+        "id": "onoff.l6_false"
+      },
+      {
+        "title": {
+          "en": "Turned On L6",
+          "nl": "Ingeschakeld L6",
+          "da": "Tændt L6",
+          "de": "Eingeschaltet L6",
+          "es": "Encendido L6",
+          "fr": "Allumé L6",
+          "it": "Acceso L6",
+          "no": "Slått på L6",
+          "sv": "Påslagen L6",
+          "pl": "Włączono L6",
+          "ru": "Включено L6",
+          "ko": "켜짐 L6",
+          "ar": "تم تشغيل L6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l6"
+          }
+        ],
+        "id": "onoff.l6_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off L7",
+          "nl": "Uitgeschakeld L7",
+          "da": "Slukket L7",
+          "de": "Ausgeschaltet L7",
+          "es": "Apagado L7",
+          "fr": "Éteint L7",
+          "it": "Spento L7",
+          "no": "Slått av L7",
+          "sv": "Avstängd L7",
+          "pl": "Wyłączono L7",
+          "ru": "Выключено L7",
+          "ko": "꺼짐 L7",
+          "ar": "تم إيقاف L7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l7"
+          }
+        ],
+        "id": "onoff.l7_false"
+      },
+      {
+        "title": {
+          "en": "Turned On L7",
+          "nl": "Ingeschakeld L7",
+          "da": "Tændt L7",
+          "de": "Eingeschaltet L7",
+          "es": "Encendido L7",
+          "fr": "Allumé L7",
+          "it": "Acceso L7",
+          "no": "Slått på L7",
+          "sv": "Påslagen L7",
+          "pl": "Włączono L7",
+          "ru": "Включено L7",
+          "ko": "켜짐 L7",
+          "ar": "تم تشغيل L7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l7"
+          }
+        ],
+        "id": "onoff.l7_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off L8",
+          "nl": "Uitgeschakeld L8",
+          "da": "Slukket L8",
+          "de": "Ausgeschaltet L8",
+          "es": "Apagado L8",
+          "fr": "Éteint L8",
+          "it": "Spento L8",
+          "no": "Slått av L8",
+          "sv": "Avstängd L8",
+          "pl": "Wyłączono L8",
+          "ru": "Выключено L8",
+          "ko": "꺼짐 L8",
+          "ar": "تم إيقاف L8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l8"
+          }
+        ],
+        "id": "onoff.l8_false"
+      },
+      {
+        "title": {
+          "en": "Turned On L8",
+          "nl": "Ingeschakeld L8",
+          "da": "Tændt L8",
+          "de": "Eingeschaltet L8",
+          "es": "Encendido L8",
+          "fr": "Allumé L8",
+          "it": "Acceso L8",
+          "no": "Slått på L8",
+          "sv": "Påslagen L8",
+          "pl": "Włączono L8",
+          "ru": "Включено L8",
+          "ko": "켜짐 L8",
+          "ar": "تم تشغيل L8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l8"
+          }
+        ],
+        "id": "onoff.l8_true"
+      },
+      {
+        "title": {
+          "en": "Turned Off L9",
+          "nl": "Uitgeschakeld L9",
+          "da": "Slukket L9",
+          "de": "Ausgeschaltet L9",
+          "es": "Apagado L9",
+          "fr": "Éteint L9",
+          "it": "Spento L9",
+          "no": "Slått av L9",
+          "sv": "Avstängd L9",
+          "pl": "Wyłączono L9",
+          "ru": "Выключено L9",
+          "ko": "꺼짐 L9",
+          "ar": "تم إيقاف L9"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l9"
+          }
+        ],
+        "id": "onoff.l9_false"
+      },
+      {
+        "title": {
+          "en": "Turned On L9",
+          "nl": "Ingeschakeld L9",
+          "da": "Tændt L9",
+          "de": "Eingeschaltet L9",
+          "es": "Encendido L9",
+          "fr": "Allumé L9",
+          "it": "Acceso L9",
+          "no": "Slått på L9",
+          "sv": "Påslagen L9",
+          "pl": "Włączono L9",
+          "ru": "Включено L9",
+          "ko": "켜짐 L9",
+          "ar": "تم تشغيل L9"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l9"
+          }
+        ],
+        "id": "onoff.l9_true"
       },
       {
         "title": {
@@ -4500,6 +6188,54 @@
       },
       {
         "title": {
+          "en": "Cooling target temperature changed",
+          "nl": "Doeltemperatuur koelen is gewijzigd",
+          "da": "Måltemperatur køling er ændret",
+          "de": "Zieltemperatur Kühlen hat sich geändert",
+          "es": "Ha cambiado: Temperatura objetivo de refrigeración",
+          "fr": "A changé : Température cible de refroidissement",
+          "it": "Variazione: Temperatura target raffreddamento",
+          "no": "Måltemperatur kjøling er endret",
+          "sv": "Måltemperatur kylning har ändrats",
+          "pl": "Zmiana: Temperatura docelowa chłodzenia",
+          "ru": "Изменение: Целевая температура охлаждения",
+          "ko": "냉방 목표 온도 변경됨",
+          "ar": "تغيير: درجة الحرارة المستهدفة للتبريد"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=target_temperature.cooling"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "target_temperature.cooling",
+            "type": "number",
+            "title": {
+              "en": "Cooling target temperature",
+              "nl": "Doeltemperatuur koelen",
+              "da": "Måltemperatur køling",
+              "de": "Zieltemperatur Kühlen",
+              "es": "Temperatura objetivo de refrigeración",
+              "fr": "Température cible de refroidissement",
+              "it": "Temperatura target raffreddamento",
+              "no": "Måltemperatur kjøling",
+              "sv": "Måltemperatur kylning",
+              "pl": "Temperatura docelowa chłodzenia",
+              "ru": "Целевая температура охлаждения",
+              "ko": "냉방 목표 온도",
+              "ar": "درجة الحرارة المستهدفة للتبريد"
+            },
+            "example": 24
+          }
+        ],
+        "id": "target_temperature.cooling_changed"
+      },
+      {
+        "title": {
           "en": "The frost protection temperature changed",
           "nl": "De vorstbeveiliging temperatuur is gewijzigd",
           "da": "Frostsikringstemperaturen er ændret",
@@ -4593,6 +6329,54 @@
           }
         ],
         "id": "target_temperature.local_changed"
+      },
+      {
+        "title": {
+          "en": "Unoccupied target temperature changed",
+          "nl": "Doeltemperatuur afwezig is gewijzigd",
+          "da": "Måltemperatur ved fravær er ændret",
+          "de": "Zieltemperatur abwesend hat sich geändert",
+          "es": "Ha cambiado: Temperatura objetivo ausente",
+          "fr": "A changé : Température cible inoccupé",
+          "it": "Variazione: Temperatura target non occupato",
+          "no": "Måltemperatur borte er endret",
+          "sv": "Måltemperatur borta har ändrats",
+          "pl": "Zmiana: Temperatura docelowa – nieobecność",
+          "ru": "Изменение: Целевая температура при отсутствии",
+          "ko": "부재 시 목표 온도 변경됨",
+          "ar": "تغيير: درجة الحرارة المستهدفة عند الغياب"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=target_temperature.unoccupied"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "target_temperature.unoccupied",
+            "type": "number",
+            "title": {
+              "en": "Unoccupied target temperature",
+              "nl": "Doeltemperatuur afwezig",
+              "da": "Måltemperatur ved fravær",
+              "de": "Zieltemperatur abwesend",
+              "es": "Temperatura objetivo ausente",
+              "fr": "Température cible inoccupé",
+              "it": "Temperatura target non occupato",
+              "no": "Måltemperatur borte",
+              "sv": "Måltemperatur borta",
+              "pl": "Temperatura docelowa – nieobecność",
+              "ru": "Целевая температура при отсутствии",
+              "ko": "부재 시 목표 온도",
+              "ar": "درجة الحرارة المستهدفة عند الغياب"
+            },
+            "example": 16
+          }
+        ],
+        "id": "target_temperature.unoccupied_changed"
       },
       {
         "title": {
@@ -4772,6 +6556,206 @@
       },
       {
         "title": {
+          "en": "Channel 1 is !{{on|off}}",
+          "nl": "Kanaal 1 is !{{aan|uit}}",
+          "da": "Kanal 1 er !{{tændt|slukket}}",
+          "de": "Kanal 1 ist !{{ein|aus}}",
+          "es": "Canal 1 está !{{encendido|apagado}}",
+          "fr": "Canal 1 est !{{allumé|éteint}}",
+          "it": "Canale 1 è !{{acceso|spento}}",
+          "no": "Kanal 1 er !{{på|av}}",
+          "sv": "Kanal 1 är !{{på|av}}",
+          "pl": "Kanał 1 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 1 !{{включен|выключен}}",
+          "ko": "채널 1가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 1 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.1"
+          }
+        ],
+        "id": "onoff.1_is_on"
+      },
+      {
+        "title": {
+          "en": "Channel 2 is !{{on|off}}",
+          "nl": "Kanaal 2 is !{{aan|uit}}",
+          "da": "Kanal 2 er !{{tændt|slukket}}",
+          "de": "Kanal 2 ist !{{ein|aus}}",
+          "es": "Canal 2 está !{{encendido|apagado}}",
+          "fr": "Canal 2 est !{{allumé|éteint}}",
+          "it": "Canale 2 è !{{acceso|spento}}",
+          "no": "Kanal 2 er !{{på|av}}",
+          "sv": "Kanal 2 är !{{på|av}}",
+          "pl": "Kanał 2 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 2 !{{включен|выключен}}",
+          "ko": "채널 2가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 2 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.2"
+          }
+        ],
+        "id": "onoff.2_is_on"
+      },
+      {
+        "title": {
+          "en": "Channel 3 is !{{on|off}}",
+          "nl": "Kanaal 3 is !{{aan|uit}}",
+          "da": "Kanal 3 er !{{tændt|slukket}}",
+          "de": "Kanal 3 ist !{{ein|aus}}",
+          "es": "Canal 3 está !{{encendido|apagado}}",
+          "fr": "Canal 3 est !{{allumé|éteint}}",
+          "it": "Canale 3 è !{{acceso|spento}}",
+          "no": "Kanal 3 er !{{på|av}}",
+          "sv": "Kanal 3 är !{{på|av}}",
+          "pl": "Kanał 3 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 3 !{{включен|выключен}}",
+          "ko": "채널 3가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 3 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.3"
+          }
+        ],
+        "id": "onoff.3_is_on"
+      },
+      {
+        "title": {
+          "en": "Channel 4 is !{{on|off}}",
+          "nl": "Kanaal 4 is !{{aan|uit}}",
+          "da": "Kanal 4 er !{{tændt|slukket}}",
+          "de": "Kanal 4 ist !{{ein|aus}}",
+          "es": "Canal 4 está !{{encendido|apagado}}",
+          "fr": "Canal 4 est !{{allumé|éteint}}",
+          "it": "Canale 4 è !{{acceso|spento}}",
+          "no": "Kanal 4 er !{{på|av}}",
+          "sv": "Kanal 4 är !{{på|av}}",
+          "pl": "Kanał 4 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 4 !{{включен|выключен}}",
+          "ko": "채널 4가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 4 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.4"
+          }
+        ],
+        "id": "onoff.4_is_on"
+      },
+      {
+        "title": {
+          "en": "Channel 5 is !{{on|off}}",
+          "nl": "Kanaal 5 is !{{aan|uit}}",
+          "da": "Kanal 5 er !{{tændt|slukket}}",
+          "de": "Kanal 5 ist !{{ein|aus}}",
+          "es": "Canal 5 está !{{encendido|apagado}}",
+          "fr": "Canal 5 est !{{allumé|éteint}}",
+          "it": "Canale 5 è !{{acceso|spento}}",
+          "no": "Kanal 5 er !{{på|av}}",
+          "sv": "Kanal 5 är !{{på|av}}",
+          "pl": "Kanał 5 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 5 !{{включен|выключен}}",
+          "ko": "채널 5가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 5 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.5"
+          }
+        ],
+        "id": "onoff.5_is_on"
+      },
+      {
+        "title": {
+          "en": "Channel 6 is !{{on|off}}",
+          "nl": "Kanaal 6 is !{{aan|uit}}",
+          "da": "Kanal 6 er !{{tændt|slukket}}",
+          "de": "Kanal 6 ist !{{ein|aus}}",
+          "es": "Canal 6 está !{{encendido|apagado}}",
+          "fr": "Canal 6 est !{{allumé|éteint}}",
+          "it": "Canale 6 è !{{acceso|spento}}",
+          "no": "Kanal 6 er !{{på|av}}",
+          "sv": "Kanal 6 är !{{på|av}}",
+          "pl": "Kanał 6 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 6 !{{включен|выключен}}",
+          "ko": "채널 6가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 6 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.6"
+          }
+        ],
+        "id": "onoff.6_is_on"
+      },
+      {
+        "title": {
+          "en": "Channel 7 is !{{on|off}}",
+          "nl": "Kanaal 7 is !{{aan|uit}}",
+          "da": "Kanal 7 er !{{tændt|slukket}}",
+          "de": "Kanal 7 ist !{{ein|aus}}",
+          "es": "Canal 7 está !{{encendido|apagado}}",
+          "fr": "Canal 7 est !{{allumé|éteint}}",
+          "it": "Canale 7 è !{{acceso|spento}}",
+          "no": "Kanal 7 er !{{på|av}}",
+          "sv": "Kanal 7 är !{{på|av}}",
+          "pl": "Kanał 7 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 7 !{{включен|выключен}}",
+          "ko": "채널 7가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 7 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.7"
+          }
+        ],
+        "id": "onoff.7_is_on"
+      },
+      {
+        "title": {
+          "en": "Channel 8 is !{{on|off}}",
+          "nl": "Kanaal 8 is !{{aan|uit}}",
+          "da": "Kanal 8 er !{{tændt|slukket}}",
+          "de": "Kanal 8 ist !{{ein|aus}}",
+          "es": "Canal 8 está !{{encendido|apagado}}",
+          "fr": "Canal 8 est !{{allumé|éteint}}",
+          "it": "Canale 8 è !{{acceso|spento}}",
+          "no": "Kanal 8 er !{{på|av}}",
+          "sv": "Kanal 8 är !{{på|av}}",
+          "pl": "Kanał 8 jest !{{włączony|wyłączony}}",
+          "ru": "Канал 8 !{{включен|выключен}}",
+          "ko": "채널 8가 !{{켜짐|꺼짐}}",
+          "ar": "القناة 8 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.8"
+          }
+        ],
+        "id": "onoff.8_is_on"
+      },
+      {
+        "title": {
           "en": "Bottom is !{{on|off}}",
           "nl": "Onder is !{{aan|uit}}",
           "da": "Bund er !{{tændt|slukket}}",
@@ -4872,6 +6856,31 @@
       },
       {
         "title": {
+          "en": "Eco mode is !{{on|off}}",
+          "nl": "Eco-modus is !{{aan|uit}}",
+          "da": "Eco-tilstand er !{{tændt|slukket}}",
+          "de": "Eco-Modus ist !{{ein|aus}}",
+          "es": "Modo eco está !{{encendido|apagado}}",
+          "fr": "Mode éco est !{{allumé|éteint}}",
+          "it": "Modalità eco è !{{acceso|spento}}",
+          "no": "Eco-modus er !{{på|av}}",
+          "sv": "Eco-läge är !{{på|av}}",
+          "pl": "Tryb eko jest !{{włączony|wyłączony}}",
+          "ru": "Эко-режим !{{включен|выключен}}",
+          "ko": "에코 모드가 !{{켜짐|꺼짐}}",
+          "ar": "الوضع الاقتصادي !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.eco"
+          }
+        ],
+        "id": "onoff.eco_is_on"
+      },
+      {
+        "title": {
           "en": "L1 is !{{on|off}}",
           "nl": "L1 is !{{aan|uit}}",
           "da": "L1 er !{{tændt|slukket}}",
@@ -4969,6 +6978,131 @@
           }
         ],
         "id": "onoff.l4_is_on"
+      },
+      {
+        "title": {
+          "en": "L5 is !{{on|off}}",
+          "nl": "L5 is !{{aan|uit}}",
+          "da": "L5 er !{{tændt|slukket}}",
+          "de": "L5 ist !{{ein|aus}}",
+          "es": "L5 está !{{encendido|apagado}}",
+          "fr": "L5 est !{{allumé|éteint}}",
+          "it": "L5 è !{{acceso|spento}}",
+          "no": "L5 er !{{på|av}}",
+          "sv": "L5 är !{{på|av}}",
+          "pl": "L5 jest !{{włączony|wyłączony}}",
+          "ru": "L5 !{{включен|выключен}}",
+          "ko": "L5가 !{{켜짐|꺼짐}}",
+          "ar": "L5 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l5"
+          }
+        ],
+        "id": "onoff.l5_is_on"
+      },
+      {
+        "title": {
+          "en": "L6 is !{{on|off}}",
+          "nl": "L6 is !{{aan|uit}}",
+          "da": "L6 er !{{tændt|slukket}}",
+          "de": "L6 ist !{{ein|aus}}",
+          "es": "L6 está !{{encendido|apagado}}",
+          "fr": "L6 est !{{allumé|éteint}}",
+          "it": "L6 è !{{acceso|spento}}",
+          "no": "L6 er !{{på|av}}",
+          "sv": "L6 är !{{på|av}}",
+          "pl": "L6 jest !{{włączony|wyłączony}}",
+          "ru": "L6 !{{включен|выключен}}",
+          "ko": "L6가 !{{켜짐|꺼짐}}",
+          "ar": "L6 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l6"
+          }
+        ],
+        "id": "onoff.l6_is_on"
+      },
+      {
+        "title": {
+          "en": "L7 is !{{on|off}}",
+          "nl": "L7 is !{{aan|uit}}",
+          "da": "L7 er !{{tændt|slukket}}",
+          "de": "L7 ist !{{ein|aus}}",
+          "es": "L7 está !{{encendido|apagado}}",
+          "fr": "L7 est !{{allumé|éteint}}",
+          "it": "L7 è !{{acceso|spento}}",
+          "no": "L7 er !{{på|av}}",
+          "sv": "L7 är !{{på|av}}",
+          "pl": "L7 jest !{{włączony|wyłączony}}",
+          "ru": "L7 !{{включен|выключен}}",
+          "ko": "L7가 !{{켜짐|꺼짐}}",
+          "ar": "L7 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l7"
+          }
+        ],
+        "id": "onoff.l7_is_on"
+      },
+      {
+        "title": {
+          "en": "L8 is !{{on|off}}",
+          "nl": "L8 is !{{aan|uit}}",
+          "da": "L8 er !{{tændt|slukket}}",
+          "de": "L8 ist !{{ein|aus}}",
+          "es": "L8 está !{{encendido|apagado}}",
+          "fr": "L8 est !{{allumé|éteint}}",
+          "it": "L8 è !{{acceso|spento}}",
+          "no": "L8 er !{{på|av}}",
+          "sv": "L8 är !{{på|av}}",
+          "pl": "L8 jest !{{włączony|wyłączony}}",
+          "ru": "L8 !{{включен|выключен}}",
+          "ko": "L8가 !{{켜짐|꺼짐}}",
+          "ar": "L8 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l8"
+          }
+        ],
+        "id": "onoff.l8_is_on"
+      },
+      {
+        "title": {
+          "en": "L9 is !{{on|off}}",
+          "nl": "L9 is !{{aan|uit}}",
+          "da": "L9 er !{{tændt|slukket}}",
+          "de": "L9 ist !{{ein|aus}}",
+          "es": "L9 está !{{encendido|apagado}}",
+          "fr": "L9 est !{{allumé|éteint}}",
+          "it": "L9 è !{{acceso|spento}}",
+          "no": "L9 er !{{på|av}}",
+          "sv": "L9 är !{{på|av}}",
+          "pl": "L9 jest !{{włączony|wyłączony}}",
+          "ru": "L9 !{{включен|выключен}}",
+          "ko": "L9가 !{{켜짐|꺼짐}}",
+          "ar": "L9 !{{مُفعّل|مُعطّل}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l9"
+          }
+        ],
+        "id": "onoff.l9_is_on"
       },
       {
         "title": {
@@ -6522,7 +8656,25 @@
           },
           {
             "name": "val",
-            "type": "range"
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "placeholder": {
+              "en": "%",
+              "nl": "%",
+              "da": "%",
+              "de": "%",
+              "es": "%",
+              "fr": "%",
+              "it": "%",
+              "no": "%",
+              "sv": "%",
+              "pl": "%",
+              "ru": "%",
+              "ko": "%",
+              "ar": "%"
+            }
           }
         ],
         "id": "measure_humidity.external"
@@ -6567,10 +8719,88 @@
           },
           {
             "name": "val",
-            "type": "range"
+            "type": "number",
+            "min": -50,
+            "max": 120,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C",
+              "nl": "°C",
+              "da": "°C",
+              "de": "°C",
+              "es": "°C",
+              "fr": "°C",
+              "it": "°C",
+              "no": "°C",
+              "sv": "°C",
+              "pl": "°C",
+              "ru": "°C",
+              "ko": "°C",
+              "ar": "°C"
+            }
           }
         ],
         "id": "measure_temperature.external"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 1 On or Off",
+          "nl": "Zet Kanaal 1 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 1",
+          "de": "Schalte Kanal 1 Ein oder Aus",
+          "es": "Encender o apagar Canal 1",
+          "fr": "Allumer ou éteindre Canal 1",
+          "it": "Accendi o spegni Canale 1",
+          "no": "Slå Kanal 1 på eller av",
+          "sv": "Slå på eller av Kanal 1",
+          "pl": "Włącz lub wyłącz Kanał 1",
+          "ru": "Включить или выключить Канал 1",
+          "ko": "채널 1 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 1"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 1 [[val]]",
+          "nl": "Schakel Kanaal 1 [[val]]",
+          "da": "Skift Kanal 1 [[val]]",
+          "de": "Schalte Kanal 1 [[val]]",
+          "es": "Cambiar Canal 1 [[val]]",
+          "fr": "Basculer Canal 1 [[val]]",
+          "it": "Cambia Canale 1 [[val]]",
+          "no": "Bytt Kanal 1 [[val]]",
+          "sv": "Växla Kanal 1 [[val]]",
+          "pl": "Przełącz Kanał 1 [[val]]",
+          "ru": "Переключить Канал 1 [[val]]",
+          "ko": "채널 1 [[val]] 전환",
+          "ar": "تبديل القناة 1 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.1"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.1"
       },
       {
         "title": {
@@ -6620,6 +8850,426 @@
           }
         ],
         "id": "onoff.11"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 2 On or Off",
+          "nl": "Zet Kanaal 2 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 2",
+          "de": "Schalte Kanal 2 Ein oder Aus",
+          "es": "Encender o apagar Canal 2",
+          "fr": "Allumer ou éteindre Canal 2",
+          "it": "Accendi o spegni Canale 2",
+          "no": "Slå Kanal 2 på eller av",
+          "sv": "Slå på eller av Kanal 2",
+          "pl": "Włącz lub wyłącz Kanał 2",
+          "ru": "Включить или выключить Канал 2",
+          "ko": "채널 2 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 2"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 2 [[val]]",
+          "nl": "Schakel Kanaal 2 [[val]]",
+          "da": "Skift Kanal 2 [[val]]",
+          "de": "Schalte Kanal 2 [[val]]",
+          "es": "Cambiar Canal 2 [[val]]",
+          "fr": "Basculer Canal 2 [[val]]",
+          "it": "Cambia Canale 2 [[val]]",
+          "no": "Bytt Kanal 2 [[val]]",
+          "sv": "Växla Kanal 2 [[val]]",
+          "pl": "Przełącz Kanał 2 [[val]]",
+          "ru": "Переключить Канал 2 [[val]]",
+          "ko": "채널 2 [[val]] 전환",
+          "ar": "تبديل القناة 2 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.2"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.2"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 3 On or Off",
+          "nl": "Zet Kanaal 3 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 3",
+          "de": "Schalte Kanal 3 Ein oder Aus",
+          "es": "Encender o apagar Canal 3",
+          "fr": "Allumer ou éteindre Canal 3",
+          "it": "Accendi o spegni Canale 3",
+          "no": "Slå Kanal 3 på eller av",
+          "sv": "Slå på eller av Kanal 3",
+          "pl": "Włącz lub wyłącz Kanał 3",
+          "ru": "Включить или выключить Канал 3",
+          "ko": "채널 3 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 3"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 3 [[val]]",
+          "nl": "Schakel Kanaal 3 [[val]]",
+          "da": "Skift Kanal 3 [[val]]",
+          "de": "Schalte Kanal 3 [[val]]",
+          "es": "Cambiar Canal 3 [[val]]",
+          "fr": "Basculer Canal 3 [[val]]",
+          "it": "Cambia Canale 3 [[val]]",
+          "no": "Bytt Kanal 3 [[val]]",
+          "sv": "Växla Kanal 3 [[val]]",
+          "pl": "Przełącz Kanał 3 [[val]]",
+          "ru": "Переключить Канал 3 [[val]]",
+          "ko": "채널 3 [[val]] 전환",
+          "ar": "تبديل القناة 3 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.3"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.3"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 4 On or Off",
+          "nl": "Zet Kanaal 4 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 4",
+          "de": "Schalte Kanal 4 Ein oder Aus",
+          "es": "Encender o apagar Canal 4",
+          "fr": "Allumer ou éteindre Canal 4",
+          "it": "Accendi o spegni Canale 4",
+          "no": "Slå Kanal 4 på eller av",
+          "sv": "Slå på eller av Kanal 4",
+          "pl": "Włącz lub wyłącz Kanał 4",
+          "ru": "Включить или выключить Канал 4",
+          "ko": "채널 4 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 4"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 4 [[val]]",
+          "nl": "Schakel Kanaal 4 [[val]]",
+          "da": "Skift Kanal 4 [[val]]",
+          "de": "Schalte Kanal 4 [[val]]",
+          "es": "Cambiar Canal 4 [[val]]",
+          "fr": "Basculer Canal 4 [[val]]",
+          "it": "Cambia Canale 4 [[val]]",
+          "no": "Bytt Kanal 4 [[val]]",
+          "sv": "Växla Kanal 4 [[val]]",
+          "pl": "Przełącz Kanał 4 [[val]]",
+          "ru": "Переключить Канал 4 [[val]]",
+          "ko": "채널 4 [[val]] 전환",
+          "ar": "تبديل القناة 4 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.4"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.4"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 5 On or Off",
+          "nl": "Zet Kanaal 5 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 5",
+          "de": "Schalte Kanal 5 Ein oder Aus",
+          "es": "Encender o apagar Canal 5",
+          "fr": "Allumer ou éteindre Canal 5",
+          "it": "Accendi o spegni Canale 5",
+          "no": "Slå Kanal 5 på eller av",
+          "sv": "Slå på eller av Kanal 5",
+          "pl": "Włącz lub wyłącz Kanał 5",
+          "ru": "Включить или выключить Канал 5",
+          "ko": "채널 5 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 5"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 5 [[val]]",
+          "nl": "Schakel Kanaal 5 [[val]]",
+          "da": "Skift Kanal 5 [[val]]",
+          "de": "Schalte Kanal 5 [[val]]",
+          "es": "Cambiar Canal 5 [[val]]",
+          "fr": "Basculer Canal 5 [[val]]",
+          "it": "Cambia Canale 5 [[val]]",
+          "no": "Bytt Kanal 5 [[val]]",
+          "sv": "Växla Kanal 5 [[val]]",
+          "pl": "Przełącz Kanał 5 [[val]]",
+          "ru": "Переключить Канал 5 [[val]]",
+          "ko": "채널 5 [[val]] 전환",
+          "ar": "تبديل القناة 5 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.5"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.5"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 6 On or Off",
+          "nl": "Zet Kanaal 6 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 6",
+          "de": "Schalte Kanal 6 Ein oder Aus",
+          "es": "Encender o apagar Canal 6",
+          "fr": "Allumer ou éteindre Canal 6",
+          "it": "Accendi o spegni Canale 6",
+          "no": "Slå Kanal 6 på eller av",
+          "sv": "Slå på eller av Kanal 6",
+          "pl": "Włącz lub wyłącz Kanał 6",
+          "ru": "Включить или выключить Канал 6",
+          "ko": "채널 6 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 6"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 6 [[val]]",
+          "nl": "Schakel Kanaal 6 [[val]]",
+          "da": "Skift Kanal 6 [[val]]",
+          "de": "Schalte Kanal 6 [[val]]",
+          "es": "Cambiar Canal 6 [[val]]",
+          "fr": "Basculer Canal 6 [[val]]",
+          "it": "Cambia Canale 6 [[val]]",
+          "no": "Bytt Kanal 6 [[val]]",
+          "sv": "Växla Kanal 6 [[val]]",
+          "pl": "Przełącz Kanał 6 [[val]]",
+          "ru": "Переключить Канал 6 [[val]]",
+          "ko": "채널 6 [[val]] 전환",
+          "ar": "تبديل القناة 6 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.6"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.6"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 7 On or Off",
+          "nl": "Zet Kanaal 7 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 7",
+          "de": "Schalte Kanal 7 Ein oder Aus",
+          "es": "Encender o apagar Canal 7",
+          "fr": "Allumer ou éteindre Canal 7",
+          "it": "Accendi o spegni Canale 7",
+          "no": "Slå Kanal 7 på eller av",
+          "sv": "Slå på eller av Kanal 7",
+          "pl": "Włącz lub wyłącz Kanał 7",
+          "ru": "Включить или выключить Канал 7",
+          "ko": "채널 7 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 7"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 7 [[val]]",
+          "nl": "Schakel Kanaal 7 [[val]]",
+          "da": "Skift Kanal 7 [[val]]",
+          "de": "Schalte Kanal 7 [[val]]",
+          "es": "Cambiar Canal 7 [[val]]",
+          "fr": "Basculer Canal 7 [[val]]",
+          "it": "Cambia Canale 7 [[val]]",
+          "no": "Bytt Kanal 7 [[val]]",
+          "sv": "Växla Kanal 7 [[val]]",
+          "pl": "Przełącz Kanał 7 [[val]]",
+          "ru": "Переключить Канал 7 [[val]]",
+          "ko": "채널 7 [[val]] 전환",
+          "ar": "تبديل القناة 7 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.7"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.7"
+      },
+      {
+        "title": {
+          "en": "Switch Channel 8 On or Off",
+          "nl": "Zet Kanaal 8 Aan of Uit",
+          "da": "Tænd eller sluk Kanal 8",
+          "de": "Schalte Kanal 8 Ein oder Aus",
+          "es": "Encender o apagar Canal 8",
+          "fr": "Allumer ou éteindre Canal 8",
+          "it": "Accendi o spegni Canale 8",
+          "no": "Slå Kanal 8 på eller av",
+          "sv": "Slå på eller av Kanal 8",
+          "pl": "Włącz lub wyłącz Kanał 8",
+          "ru": "Включить или выключить Канал 8",
+          "ko": "채널 8 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف القناة 8"
+        },
+        "titleFormatted": {
+          "en": "Switch Channel 8 [[val]]",
+          "nl": "Schakel Kanaal 8 [[val]]",
+          "da": "Skift Kanal 8 [[val]]",
+          "de": "Schalte Kanal 8 [[val]]",
+          "es": "Cambiar Canal 8 [[val]]",
+          "fr": "Basculer Canal 8 [[val]]",
+          "it": "Cambia Canale 8 [[val]]",
+          "no": "Bytt Kanal 8 [[val]]",
+          "sv": "Växla Kanal 8 [[val]]",
+          "pl": "Przełącz Kanał 8 [[val]]",
+          "ru": "Переключить Канал 8 [[val]]",
+          "ko": "채널 8 [[val]] 전환",
+          "ar": "تبديل القناة 8 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.8"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.8"
       },
       {
         "title": {
@@ -6920,6 +9570,66 @@
           }
         ],
         "id": "onoff.center_right"
+      },
+      {
+        "title": {
+          "en": "Switch Eco mode On or Off",
+          "nl": "Zet Eco-modus Aan of Uit",
+          "da": "Tænd eller sluk Eco-tilstand",
+          "de": "Schalte Eco-Modus Ein oder Aus",
+          "es": "Encender o apagar Modo eco",
+          "fr": "Allumer ou éteindre Mode éco",
+          "it": "Accendi o spegni Modalità eco",
+          "no": "Slå Eco-modus på eller av",
+          "sv": "Slå på eller av Eco-läge",
+          "pl": "Włącz lub wyłącz Tryb eko",
+          "ru": "Включить или выключить Эко-режим",
+          "ko": "에코 모드 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف الوضع الاقتصادي"
+        },
+        "titleFormatted": {
+          "en": "Switch Eco mode [[val]]",
+          "nl": "Schakel Eco-modus [[val]]",
+          "da": "Skift Eco-tilstand [[val]]",
+          "de": "Schalte Eco-Modus [[val]]",
+          "es": "Cambiar Modo eco [[val]]",
+          "fr": "Basculer Mode éco [[val]]",
+          "it": "Cambia Modalità eco [[val]]",
+          "no": "Bytt Eco-modus [[val]]",
+          "sv": "Växla Eco-läge [[val]]",
+          "pl": "Przełącz Tryb eko [[val]]",
+          "ru": "Переключить Эко-режим [[val]]",
+          "ko": "에코 모드 [[val]] 전환",
+          "ar": "تبديل الوضع الاقتصادي [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.eco"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.eco"
       },
       {
         "title": {
@@ -7280,6 +9990,306 @@
           }
         ],
         "id": "onoff.l4"
+      },
+      {
+        "title": {
+          "en": "Switch L5 On or Off",
+          "nl": "Zet L5 Aan of Uit",
+          "da": "Tænd eller sluk L5",
+          "de": "Schalte L5 Ein oder Aus",
+          "es": "Encender o apagar L5",
+          "fr": "Allumer ou éteindre L5",
+          "it": "Accendi o spegni L5",
+          "no": "Slå L5 på eller av",
+          "sv": "Slå på eller av L5",
+          "pl": "Włącz lub wyłącz L5",
+          "ru": "Включить или выключить L5",
+          "ko": "L5 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف L5"
+        },
+        "titleFormatted": {
+          "en": "Switch L5 [[val]]",
+          "nl": "Schakel L5 [[val]]",
+          "da": "Skift L5 [[val]]",
+          "de": "Schalte L5 [[val]]",
+          "es": "Cambiar L5 [[val]]",
+          "fr": "Basculer L5 [[val]]",
+          "it": "Cambia L5 [[val]]",
+          "no": "Bytt L5 [[val]]",
+          "sv": "Växla L5 [[val]]",
+          "pl": "Przełącz L5 [[val]]",
+          "ru": "Переключить L5 [[val]]",
+          "ko": "L5 [[val]] 전환",
+          "ar": "تبديل L5 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l5"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.l5"
+      },
+      {
+        "title": {
+          "en": "Switch L6 On or Off",
+          "nl": "Zet L6 Aan of Uit",
+          "da": "Tænd eller sluk L6",
+          "de": "Schalte L6 Ein oder Aus",
+          "es": "Encender o apagar L6",
+          "fr": "Allumer ou éteindre L6",
+          "it": "Accendi o spegni L6",
+          "no": "Slå L6 på eller av",
+          "sv": "Slå på eller av L6",
+          "pl": "Włącz lub wyłącz L6",
+          "ru": "Включить или выключить L6",
+          "ko": "L6 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف L6"
+        },
+        "titleFormatted": {
+          "en": "Switch L6 [[val]]",
+          "nl": "Schakel L6 [[val]]",
+          "da": "Skift L6 [[val]]",
+          "de": "Schalte L6 [[val]]",
+          "es": "Cambiar L6 [[val]]",
+          "fr": "Basculer L6 [[val]]",
+          "it": "Cambia L6 [[val]]",
+          "no": "Bytt L6 [[val]]",
+          "sv": "Växla L6 [[val]]",
+          "pl": "Przełącz L6 [[val]]",
+          "ru": "Переключить L6 [[val]]",
+          "ko": "L6 [[val]] 전환",
+          "ar": "تبديل L6 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l6"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.l6"
+      },
+      {
+        "title": {
+          "en": "Switch L7 On or Off",
+          "nl": "Zet L7 Aan of Uit",
+          "da": "Tænd eller sluk L7",
+          "de": "Schalte L7 Ein oder Aus",
+          "es": "Encender o apagar L7",
+          "fr": "Allumer ou éteindre L7",
+          "it": "Accendi o spegni L7",
+          "no": "Slå L7 på eller av",
+          "sv": "Slå på eller av L7",
+          "pl": "Włącz lub wyłącz L7",
+          "ru": "Включить или выключить L7",
+          "ko": "L7 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف L7"
+        },
+        "titleFormatted": {
+          "en": "Switch L7 [[val]]",
+          "nl": "Schakel L7 [[val]]",
+          "da": "Skift L7 [[val]]",
+          "de": "Schalte L7 [[val]]",
+          "es": "Cambiar L7 [[val]]",
+          "fr": "Basculer L7 [[val]]",
+          "it": "Cambia L7 [[val]]",
+          "no": "Bytt L7 [[val]]",
+          "sv": "Växla L7 [[val]]",
+          "pl": "Przełącz L7 [[val]]",
+          "ru": "Переключить L7 [[val]]",
+          "ko": "L7 [[val]] 전환",
+          "ar": "تبديل L7 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l7"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.l7"
+      },
+      {
+        "title": {
+          "en": "Switch L8 On or Off",
+          "nl": "Zet L8 Aan of Uit",
+          "da": "Tænd eller sluk L8",
+          "de": "Schalte L8 Ein oder Aus",
+          "es": "Encender o apagar L8",
+          "fr": "Allumer ou éteindre L8",
+          "it": "Accendi o spegni L8",
+          "no": "Slå L8 på eller av",
+          "sv": "Slå på eller av L8",
+          "pl": "Włącz lub wyłącz L8",
+          "ru": "Включить или выключить L8",
+          "ko": "L8 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف L8"
+        },
+        "titleFormatted": {
+          "en": "Switch L8 [[val]]",
+          "nl": "Schakel L8 [[val]]",
+          "da": "Skift L8 [[val]]",
+          "de": "Schalte L8 [[val]]",
+          "es": "Cambiar L8 [[val]]",
+          "fr": "Basculer L8 [[val]]",
+          "it": "Cambia L8 [[val]]",
+          "no": "Bytt L8 [[val]]",
+          "sv": "Växla L8 [[val]]",
+          "pl": "Przełącz L8 [[val]]",
+          "ru": "Переключить L8 [[val]]",
+          "ko": "L8 [[val]] 전환",
+          "ar": "تبديل L8 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l8"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.l8"
+      },
+      {
+        "title": {
+          "en": "Switch L9 On or Off",
+          "nl": "Zet L9 Aan of Uit",
+          "da": "Tænd eller sluk L9",
+          "de": "Schalte L9 Ein oder Aus",
+          "es": "Encender o apagar L9",
+          "fr": "Allumer ou éteindre L9",
+          "it": "Accendi o spegni L9",
+          "no": "Slå L9 på eller av",
+          "sv": "Slå på eller av L9",
+          "pl": "Włącz lub wyłącz L9",
+          "ru": "Включить или выключить L9",
+          "ko": "L9 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف L9"
+        },
+        "titleFormatted": {
+          "en": "Switch L9 [[val]]",
+          "nl": "Schakel L9 [[val]]",
+          "da": "Skift L9 [[val]]",
+          "de": "Schalte L9 [[val]]",
+          "es": "Cambiar L9 [[val]]",
+          "fr": "Basculer L9 [[val]]",
+          "it": "Cambia L9 [[val]]",
+          "no": "Bytt L9 [[val]]",
+          "sv": "Växla L9 [[val]]",
+          "pl": "Przełącz L9 [[val]]",
+          "ru": "Переключить L9 [[val]]",
+          "ko": "L9 [[val]] 전환",
+          "ar": "تبديل L9 [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=onoff.l9"
+          },
+          {
+            "type": "checkbox",
+            "name": "val",
+            "title": {
+              "en": "On",
+              "nl": "Aan",
+              "da": "Til",
+              "de": "Ein",
+              "es": "Encendido",
+              "fr": "Allumé",
+              "it": "Acceso",
+              "no": "På",
+              "sv": "På",
+              "pl": "Włączony",
+              "ru": "Включено",
+              "ko": "켜짐",
+              "ar": "تشغيل"
+            }
+          }
+        ],
+        "id": "onoff.l9"
       },
       {
         "title": {
@@ -10106,6 +13116,69 @@
       },
       {
         "title": {
+          "en": "Set cooling target temperature",
+          "nl": "Stel doeltemperatuur koelen in",
+          "da": "Indstil måltemperatur køling",
+          "de": "Zieltemperatur Kühlen einstellen",
+          "es": "Establecer temperatura objetivo de refrigeración",
+          "fr": "Régler température cible de refroidissement",
+          "it": "Imposta temperatura target raffreddamento",
+          "no": "Angi måltemperatur kjøling",
+          "sv": "Ställ in måltemperatur kylning",
+          "pl": "Ustaw temperatura docelowa chłodzenia",
+          "ru": "Установить: целевая температура охлаждения",
+          "ko": "냉방 목표 온도 설정",
+          "ar": "تعيين درجة الحرارة المستهدفة للتبريد"
+        },
+        "titleFormatted": {
+          "en": "Set cooling target temperature to [[val]]",
+          "nl": "Stel doeltemperatuur koelen in op [[val]]",
+          "da": "Indstil måltemperatur køling til [[val]]",
+          "de": "Zieltemperatur Kühlen auf [[val]] einstellen",
+          "es": "Establecer temperatura objetivo de refrigeración en [[val]]",
+          "fr": "Régler température cible de refroidissement sur [[val]]",
+          "it": "Imposta temperatura target raffreddamento a [[val]]",
+          "no": "Angi måltemperatur kjøling til [[val]]",
+          "sv": "Ställ in måltemperatur kylning på [[val]]",
+          "pl": "Ustaw temperatura docelowa chłodzenia na [[val]]",
+          "ru": "Установить целевая температура охлаждения: [[val]]",
+          "ko": "냉방 목표 온도을(를) [[val]](으)로 설정",
+          "ar": "تعيين درجة الحرارة المستهدفة للتبريد إلى [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=target_temperature.cooling"
+          },
+          {
+            "name": "val",
+            "type": "number",
+            "min": -10,
+            "max": 70,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C",
+              "nl": "°C",
+              "da": "°C",
+              "de": "°C",
+              "es": "°C",
+              "fr": "°C",
+              "it": "°C",
+              "no": "°C",
+              "sv": "°C",
+              "pl": "°C",
+              "ru": "°C",
+              "ko": "°C",
+              "ar": "°C"
+            }
+          }
+        ],
+        "id": "target_temperature.cooling"
+      },
+      {
+        "title": {
           "en": "Set frost protection temperature",
           "nl": "Stel vorstbeveiligingstemperatuur in",
           "da": "Indstil frostbeskyttelsestemperatur",
@@ -10143,7 +13216,25 @@
           },
           {
             "name": "val",
-            "type": "range"
+            "type": "number",
+            "min": -10,
+            "max": 70,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C",
+              "nl": "°C",
+              "da": "°C",
+              "de": "°C",
+              "es": "°C",
+              "fr": "°C",
+              "it": "°C",
+              "no": "°C",
+              "sv": "°C",
+              "pl": "°C",
+              "ru": "°C",
+              "ko": "°C",
+              "ar": "°C"
+            }
           }
         ],
         "id": "target_temperature.frost_protection"
@@ -10188,10 +13279,91 @@
           },
           {
             "name": "val",
-            "type": "range"
+            "type": "number",
+            "min": -10,
+            "max": 70,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C",
+              "nl": "°C",
+              "da": "°C",
+              "de": "°C",
+              "es": "°C",
+              "fr": "°C",
+              "it": "°C",
+              "no": "°C",
+              "sv": "°C",
+              "pl": "°C",
+              "ru": "°C",
+              "ko": "°C",
+              "ar": "°C"
+            }
           }
         ],
         "id": "target_temperature.local"
+      },
+      {
+        "title": {
+          "en": "Set unoccupied target temperature",
+          "nl": "Stel doeltemperatuur afwezig in",
+          "da": "Indstil måltemperatur ved fravær",
+          "de": "Zieltemperatur abwesend einstellen",
+          "es": "Establecer temperatura objetivo ausente",
+          "fr": "Régler température cible inoccupé",
+          "it": "Imposta temperatura target non occupato",
+          "no": "Angi måltemperatur borte",
+          "sv": "Ställ in måltemperatur borta",
+          "pl": "Ustaw temperatura docelowa – nieobecność",
+          "ru": "Установить: целевая температура при отсутствии",
+          "ko": "부재 시 목표 온도 설정",
+          "ar": "تعيين درجة الحرارة المستهدفة عند الغياب"
+        },
+        "titleFormatted": {
+          "en": "Set unoccupied target temperature to [[val]]",
+          "nl": "Stel doeltemperatuur afwezig in op [[val]]",
+          "da": "Indstil måltemperatur ved fravær til [[val]]",
+          "de": "Zieltemperatur abwesend auf [[val]] einstellen",
+          "es": "Establecer temperatura objetivo ausente en [[val]]",
+          "fr": "Régler température cible inoccupé sur [[val]]",
+          "it": "Imposta temperatura target non occupato a [[val]]",
+          "no": "Angi måltemperatur borte til [[val]]",
+          "sv": "Ställ in måltemperatur borta på [[val]]",
+          "pl": "Ustaw temperatura docelowa – nieobecność na [[val]]",
+          "ru": "Установить целевая температура при отсутствии: [[val]]",
+          "ko": "부재 시 목표 온도을(를) [[val]](으)로 설정",
+          "ar": "تعيين درجة الحرارة المستهدفة عند الغياب إلى [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=target_temperature.unoccupied"
+          },
+          {
+            "name": "val",
+            "type": "number",
+            "min": -10,
+            "max": 70,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C",
+              "nl": "°C",
+              "da": "°C",
+              "de": "°C",
+              "es": "°C",
+              "fr": "°C",
+              "it": "°C",
+              "no": "°C",
+              "sv": "°C",
+              "pl": "°C",
+              "ru": "°C",
+              "ko": "°C",
+              "ar": "°C"
+            }
+          }
+        ],
+        "id": "target_temperature.unoccupied"
       },
       {
         "title": {
@@ -15407,6 +18579,47 @@
       "getable": true,
       "setable": false,
       "icon": "./assets/last_seen.svg"
+    },
+    "measure_heating_demand": {
+      "type": "number",
+      "title": {
+        "en": "Heating demand",
+        "nl": "Warmtevraag",
+        "da": "Varmebehov",
+        "de": "Heizbedarf",
+        "es": "Demanda de calefacción",
+        "fr": "Demande de chauffage",
+        "it": "Richiesta di riscaldamento",
+        "no": "Varmebehov",
+        "sv": "Värmebehov",
+        "pl": "Zapotrzebowanie na ciepło",
+        "ru": "Потребность в отоплении",
+        "ko": "난방 요구량",
+        "ar": "طلب التدفئة"
+      },
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "da": "%",
+        "de": "%",
+        "es": "%",
+        "fr": "%",
+        "it": "%",
+        "no": "%",
+        "sv": "%",
+        "pl": "%",
+        "ru": "%",
+        "ko": "%",
+        "ar": "%"
+      },
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/measure_heating_demand.svg"
     },
     "measure_linkquality": {
       "type": "number",

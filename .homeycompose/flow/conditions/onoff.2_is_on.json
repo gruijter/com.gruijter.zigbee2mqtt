@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Channel 2 is !{{on|off}}",
+    "nl": "Kanaal 2 is !{{aan|uit}}",
+    "da": "Kanal 2 er !{{tændt|slukket}}",
+    "de": "Kanal 2 ist !{{ein|aus}}",
+    "es": "Canal 2 está !{{encendido|apagado}}",
+    "fr": "Canal 2 est !{{allumé|éteint}}",
+    "it": "Canale 2 è !{{acceso|spento}}",
+    "no": "Kanal 2 er !{{på|av}}",
+    "sv": "Kanal 2 är !{{på|av}}",
+    "pl": "Kanał 2 jest !{{włączony|wyłączony}}",
+    "ru": "Канал 2 !{{включен|выключен}}",
+    "ko": "채널 2가 !{{켜짐|꺼짐}}",
+    "ar": "القناة 2 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.2"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Channel 8 is !{{on|off}}",
+    "nl": "Kanaal 8 is !{{aan|uit}}",
+    "da": "Kanal 8 er !{{tændt|slukket}}",
+    "de": "Kanal 8 ist !{{ein|aus}}",
+    "es": "Canal 8 está !{{encendido|apagado}}",
+    "fr": "Canal 8 est !{{allumé|éteint}}",
+    "it": "Canale 8 è !{{acceso|spento}}",
+    "no": "Kanal 8 er !{{på|av}}",
+    "sv": "Kanal 8 är !{{på|av}}",
+    "pl": "Kanał 8 jest !{{włączony|wyłączony}}",
+    "ru": "Канал 8 !{{включен|выключен}}",
+    "ko": "채널 8가 !{{켜짐|꺼짐}}",
+    "ar": "القناة 8 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.8"
+    }
+  ]
+}

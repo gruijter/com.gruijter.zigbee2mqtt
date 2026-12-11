@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off L9",
+    "nl": "Uitgeschakeld L9",
+    "da": "Slukket L9",
+    "de": "Ausgeschaltet L9",
+    "es": "Apagado L9",
+    "fr": "Éteint L9",
+    "it": "Spento L9",
+    "no": "Slått av L9",
+    "sv": "Avstängd L9",
+    "pl": "Wyłączono L9",
+    "ru": "Выключено L9",
+    "ko": "꺼짐 L9",
+    "ar": "تم إيقاف L9"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l9"
+    }
+  ]
+}

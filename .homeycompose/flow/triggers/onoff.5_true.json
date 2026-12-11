@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On Channel 5",
+    "nl": "Ingeschakeld Kanaal 5",
+    "da": "Tændt Kanal 5",
+    "de": "Eingeschaltet Kanal 5",
+    "es": "Encendido Canal 5",
+    "fr": "Allumé Canal 5",
+    "it": "Acceso Canale 5",
+    "no": "Slått på Kanal 5",
+    "sv": "Påslagen Kanal 5",
+    "pl": "Włączono Kanał 5",
+    "ru": "Включено Канал 5",
+    "ko": "켜짐 채널 5",
+    "ar": "تم تشغيل القناة 5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.5"
+    }
+  ]
+}

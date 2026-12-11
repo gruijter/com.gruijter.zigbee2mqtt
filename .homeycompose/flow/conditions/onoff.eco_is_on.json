@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Eco mode is !{{on|off}}",
+    "nl": "Eco-modus is !{{aan|uit}}",
+    "da": "Eco-tilstand er !{{tændt|slukket}}",
+    "de": "Eco-Modus ist !{{ein|aus}}",
+    "es": "Modo eco está !{{encendido|apagado}}",
+    "fr": "Mode éco est !{{allumé|éteint}}",
+    "it": "Modalità eco è !{{acceso|spento}}",
+    "no": "Eco-modus er !{{på|av}}",
+    "sv": "Eco-läge är !{{på|av}}",
+    "pl": "Tryb eko jest !{{włączony|wyłączony}}",
+    "ru": "Эко-режим !{{включен|выключен}}",
+    "ko": "에코 모드가 !{{켜짐|꺼짐}}",
+    "ar": "الوضع الاقتصادي !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.eco"
+    }
+  ]
+}

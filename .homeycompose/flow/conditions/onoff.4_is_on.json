@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Channel 4 is !{{on|off}}",
+    "nl": "Kanaal 4 is !{{aan|uit}}",
+    "da": "Kanal 4 er !{{tændt|slukket}}",
+    "de": "Kanal 4 ist !{{ein|aus}}",
+    "es": "Canal 4 está !{{encendido|apagado}}",
+    "fr": "Canal 4 est !{{allumé|éteint}}",
+    "it": "Canale 4 è !{{acceso|spento}}",
+    "no": "Kanal 4 er !{{på|av}}",
+    "sv": "Kanal 4 är !{{på|av}}",
+    "pl": "Kanał 4 jest !{{włączony|wyłączony}}",
+    "ru": "Канал 4 !{{включен|выключен}}",
+    "ko": "채널 4가 !{{켜짐|꺼짐}}",
+    "ar": "القناة 4 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.4"
+    }
+  ]
+}

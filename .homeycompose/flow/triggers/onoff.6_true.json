@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On Channel 6",
+    "nl": "Ingeschakeld Kanaal 6",
+    "da": "Tændt Kanal 6",
+    "de": "Eingeschaltet Kanal 6",
+    "es": "Encendido Canal 6",
+    "fr": "Allumé Canal 6",
+    "it": "Acceso Canale 6",
+    "no": "Slått på Kanal 6",
+    "sv": "Påslagen Kanal 6",
+    "pl": "Włączono Kanał 6",
+    "ru": "Включено Канал 6",
+    "ko": "켜짐 채널 6",
+    "ar": "تم تشغيل القناة 6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.6"
+    }
+  ]
+}

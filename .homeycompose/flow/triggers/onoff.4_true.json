@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On Channel 4",
+    "nl": "Ingeschakeld Kanaal 4",
+    "da": "Tændt Kanal 4",
+    "de": "Eingeschaltet Kanal 4",
+    "es": "Encendido Canal 4",
+    "fr": "Allumé Canal 4",
+    "it": "Acceso Canale 4",
+    "no": "Slått på Kanal 4",
+    "sv": "Påslagen Kanal 4",
+    "pl": "Włączono Kanał 4",
+    "ru": "Включено Канал 4",
+    "ko": "켜짐 채널 4",
+    "ar": "تم تشغيل القناة 4"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.4"
+    }
+  ]
+}

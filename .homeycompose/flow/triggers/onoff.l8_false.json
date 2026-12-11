@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off L8",
+    "nl": "Uitgeschakeld L8",
+    "da": "Slukket L8",
+    "de": "Ausgeschaltet L8",
+    "es": "Apagado L8",
+    "fr": "Éteint L8",
+    "it": "Spento L8",
+    "no": "Slått av L8",
+    "sv": "Avstängd L8",
+    "pl": "Wyłączono L8",
+    "ru": "Выключено L8",
+    "ko": "꺼짐 L8",
+    "ar": "تم إيقاف L8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l8"
+    }
+  ]
+}

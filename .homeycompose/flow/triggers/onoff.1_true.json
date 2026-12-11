@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On Channel 1",
+    "nl": "Ingeschakeld Kanaal 1",
+    "da": "Tændt Kanal 1",
+    "de": "Eingeschaltet Kanal 1",
+    "es": "Encendido Canal 1",
+    "fr": "Allumé Canal 1",
+    "it": "Acceso Canale 1",
+    "no": "Slått på Kanal 1",
+    "sv": "Påslagen Kanal 1",
+    "pl": "Włączono Kanał 1",
+    "ru": "Включено Канал 1",
+    "ko": "켜짐 채널 1",
+    "ar": "تم تشغيل القناة 1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.1"
+    }
+  ]
+}

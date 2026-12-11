@@ -38,7 +38,25 @@
     },
     {
       "name": "val",
-      "type": "range"
+      "type": "number",
+      "min": -50,
+      "max": 120,
+      "step": 0.1,
+      "placeholder": {
+        "en": "°C",
+        "nl": "°C",
+        "da": "°C",
+        "de": "°C",
+        "es": "°C",
+        "fr": "°C",
+        "it": "°C",
+        "no": "°C",
+        "sv": "°C",
+        "pl": "°C",
+        "ru": "°C",
+        "ko": "°C",
+        "ar": "°C"
+      }
     }
   ]
 }

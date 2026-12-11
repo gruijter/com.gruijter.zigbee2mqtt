@@ -1,0 +1,41 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Heating demand",
+    "nl": "Warmtevraag",
+    "da": "Varmebehov",
+    "de": "Heizbedarf",
+    "es": "Demanda de calefacción",
+    "fr": "Demande de chauffage",
+    "it": "Richiesta di riscaldamento",
+    "no": "Varmebehov",
+    "sv": "Värmebehov",
+    "pl": "Zapotrzebowanie na ciepło",
+    "ru": "Потребность в отоплении",
+    "ko": "난방 요구량",
+    "ar": "طلب التدفئة"
+  },
+  "units": {
+    "en": "%",
+    "nl": "%",
+    "da": "%",
+    "de": "%",
+    "es": "%",
+    "fr": "%",
+    "it": "%",
+    "no": "%",
+    "sv": "%",
+    "pl": "%",
+    "ru": "%",
+    "ko": "%",
+    "ar": "%"
+  },
+  "min": 0,
+  "max": 100,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "./assets/measure_heating_demand.svg"
+}

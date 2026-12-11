@@ -1,1 +1,5 @@
-{}
+{
+  "errors": {
+    "outOfRange": "Toegestaan: __min__ tot __max__ __unit__"
+  }
+}

@@ -101,6 +101,9 @@ export interface CapabilityOptions {
     units?: { en: string };
     title?: { en: string };
     duration?: boolean;
+    min?: number;
+    max?: number;
+    step?: number;
 }
 
 /*------------------------------------------------------------------------*/

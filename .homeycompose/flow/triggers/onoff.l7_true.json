@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On L7",
+    "nl": "Ingeschakeld L7",
+    "da": "Tændt L7",
+    "de": "Eingeschaltet L7",
+    "es": "Encendido L7",
+    "fr": "Allumé L7",
+    "it": "Acceso L7",
+    "no": "Slått på L7",
+    "sv": "Påslagen L7",
+    "pl": "Włączono L7",
+    "ru": "Включено L7",
+    "ko": "켜짐 L7",
+    "ar": "تم تشغيل L7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l7"
+    }
+  ]
+}

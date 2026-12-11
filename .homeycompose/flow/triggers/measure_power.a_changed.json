@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Power phase A changed",
+    "nl": "Vermogen fase A is gewijzigd",
+    "da": "Effekt fase A er ændret",
+    "de": "Leistung Phase A hat sich geändert",
+    "es": "Ha cambiado: Potencia fase A",
+    "fr": "A changé : Puissance phase A",
+    "it": "Variazione: Potenza fase A",
+    "no": "Effekt fase A er endret",
+    "sv": "Effekt fas A har ändrats",
+    "pl": "Zmiana: Moc faza A",
+    "ru": "Изменение: Мощность фаза A",
+    "ko": "전력 위상 A 변경됨",
+    "ar": "تغيير: القدرة الطور A"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_power.a"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_power.a",
+      "type": "number",
+      "title": {
+        "en": "Power phase A",
+        "nl": "Vermogen fase A",
+        "da": "Effekt fase A",
+        "de": "Leistung Phase A",
+        "es": "Potencia fase A",
+        "fr": "Puissance phase A",
+        "it": "Potenza fase A",
+        "no": "Effekt fase A",
+        "sv": "Effekt fas A",
+        "pl": "Moc faza A",
+        "ru": "Мощность фаза A",
+        "ko": "전력 위상 A",
+        "ar": "القدرة الطور A"
+      },
+      "example": 230
+    }
+  ]
+}

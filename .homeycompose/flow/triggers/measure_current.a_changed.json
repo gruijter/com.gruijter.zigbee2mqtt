@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Current phase A changed",
+    "nl": "Stroom fase A is gewijzigd",
+    "da": "Strøm fase A er ændret",
+    "de": "Strom Phase A hat sich geändert",
+    "es": "Ha cambiado: Corriente fase A",
+    "fr": "A changé : Courant phase A",
+    "it": "Variazione: Corrente fase A",
+    "no": "Strøm fase A er endret",
+    "sv": "Ström fas A har ändrats",
+    "pl": "Zmiana: Prąd faza A",
+    "ru": "Изменение: Ток фаза A",
+    "ko": "전류 위상 A 변경됨",
+    "ar": "تغيير: التيار الطور A"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_current.a"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_current.a",
+      "type": "number",
+      "title": {
+        "en": "Current phase A",
+        "nl": "Stroom fase A",
+        "da": "Strøm fase A",
+        "de": "Strom Phase A",
+        "es": "Corriente fase A",
+        "fr": "Courant phase A",
+        "it": "Corrente fase A",
+        "no": "Strøm fase A",
+        "sv": "Ström fas A",
+        "pl": "Prąd faza A",
+        "ru": "Ток фаза A",
+        "ko": "전류 위상 A",
+        "ar": "التيار الطور A"
+      },
+      "example": 1.2
+    }
+  ]
+}

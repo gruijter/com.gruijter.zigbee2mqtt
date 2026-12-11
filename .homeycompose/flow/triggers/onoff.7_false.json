@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Channel 7",
+    "nl": "Uitgeschakeld Kanaal 7",
+    "da": "Slukket Kanal 7",
+    "de": "Ausgeschaltet Kanal 7",
+    "es": "Apagado Canal 7",
+    "fr": "Éteint Canal 7",
+    "it": "Spento Canale 7",
+    "no": "Slått av Kanal 7",
+    "sv": "Avstängd Kanal 7",
+    "pl": "Wyłączono Kanał 7",
+    "ru": "Выключено Канал 7",
+    "ko": "꺼짐 채널 7",
+    "ar": "تم إيقاف القناة 7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.7"
+    }
+  ]
+}

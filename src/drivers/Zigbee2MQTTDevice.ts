@@ -31,6 +31,7 @@ import {
 import legacyClassAndIcon from '../legacyclass';
 import {
   CapabilityMapping, CapabilityMappings, DeviceAvailability, Z2MDevice, Z2MGroup, DeviceSettings, CapabilityOptions, Z2MState,
+  zigbeeHerdsmanConverter,
 } from '../types';
 import {
   restartDevice, setDeviceCapability, setDeviceSetting, setTimeoutPromise, StaleReportFilter, syncCapabilities,
@@ -48,6 +49,9 @@ export const STORE_VERSION = 2;
 // are not always light channels (onoff.backlight, onoff.indicator, ...).
 const DURATION_CAPABILITY_FAMILIES = ['dim', 'light_temperature', 'light_hue', 'light_saturation'];
 const DURATION_CAPABILITIES = ['onoff'];
+
+// Capabilities whose Homey value is the Z2M value itself, so they can take the range of the device
+const RANGE_CAPABILITIES = ['target_temperature', 'measure_temperature', 'measure_humidity'];
 
 function supportsDurationOption(homeyCapability: string): boolean {
   return DURATION_CAPABILITIES.includes(homeyCapability)
@@ -342,13 +346,19 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         capOptions.units = { en: expose.unit };
       }
       // Manually mapped switches have their titles in the manifest
-      if (expose.name && (!homeyCapability.includes('onoff') || isGenericMapping(property))) {
+      if (expose.name && (!homeyCapability.includes('onoff') || isGenericMapping(property, expose))) {
         const title = expose.name.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
         capOptions.title = { en: title };
       }
       // Add duration support for eligible capabilities on devices that support transition
       if (supportsTransition && supportsDurationOption(homeyCapability)) {
         capOptions.duration = true;
+      }
+      if (expose.type === 'numeric' && (expose.access & 2) && RANGE_CAPABILITIES.includes(homeyCapability.split('.')[0])
+        && expose.value_min !== undefined && expose.value_max !== undefined) {
+        capOptions.min = expose.value_min;
+        capOptions.max = expose.value_max;
+        if (expose.value_step) capOptions.step = expose.value_step;
       }
 
       if (Object.keys(capOptions).length > 0) {
@@ -361,13 +371,16 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         }
         if (currentCapOptions.units?.en !== capOptions.units?.en
           || currentCapOptions.title?.en !== capOptions.title?.en
-          || currentCapOptions.duration !== capOptions.duration) {
+          || currentCapOptions.duration !== capOptions.duration
+          || currentCapOptions.min !== capOptions.min
+          || currentCapOptions.max !== capOptions.max
+          || currentCapOptions.step !== capOptions.step) {
           if (!optionsChanged) {
             // Only show migrating message on first change
             this.setUnavailable(`${this.zigbee2MqttType} is migrating. Please wait!`).catch(this.error);
           }
           optionsChanged = true;
-          this.log('Migrating capability options for', homeyCapability, (expose.type === 'numeric' ? expose.unit : 'no unit'), expose.name);
+          this.log('Migrating capability options for', homeyCapability, JSON.stringify(capOptions));
           await this.setCapabilityOptions(homeyCapability, capOptions).catch(this.error);
           await setTimeoutPromise(2 * 1000).catch((error) => this.log(error));
         }
@@ -505,6 +518,18 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     );
     if (command) {
       await this.setCommand(command, source);
+    }
+  }
+
+  // Throws when the value is outside the range the device declares for this capability
+  checkRange(homeyCapability: string, value: number) {
+    const mapping = Object.values(this.store.capabilityMappings || {})
+      .find((m) => m.homeyCapabilities.includes(homeyCapability));
+    if (mapping?.expose.type !== 'numeric') return;
+    const { value_min: min, value_max: max, unit } = mapping.expose as zigbeeHerdsmanConverter.Numeric;
+    if (min === undefined || max === undefined) return;
+    if (value < min || value > max) {
+      throw Error(this.homey.__('errors.outOfRange', { min, max, unit: unit || '' }).trim());
     }
   }
 

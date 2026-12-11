@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Channel 5 is !{{on|off}}",
+    "nl": "Kanaal 5 is !{{aan|uit}}",
+    "da": "Kanal 5 er !{{tændt|slukket}}",
+    "de": "Kanal 5 ist !{{ein|aus}}",
+    "es": "Canal 5 está !{{encendido|apagado}}",
+    "fr": "Canal 5 est !{{allumé|éteint}}",
+    "it": "Canale 5 è !{{acceso|spento}}",
+    "no": "Kanal 5 er !{{på|av}}",
+    "sv": "Kanal 5 är !{{på|av}}",
+    "pl": "Kanał 5 jest !{{włączony|wyłączony}}",
+    "ru": "Канал 5 !{{включен|выключен}}",
+    "ko": "채널 5가 !{{켜짐|꺼짐}}",
+    "ar": "القناة 5 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.5"
+    }
+  ]
+}

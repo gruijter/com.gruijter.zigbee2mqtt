@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned On L6",
+    "nl": "Ingeschakeld L6",
+    "da": "Tændt L6",
+    "de": "Eingeschaltet L6",
+    "es": "Encendido L6",
+    "fr": "Allumé L6",
+    "it": "Acceso L6",
+    "no": "Slått på L6",
+    "sv": "Påslagen L6",
+    "pl": "Włączono L6",
+    "ru": "Включено L6",
+    "ko": "켜짐 L6",
+    "ar": "تم تشغيل L6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l6"
+    }
+  ]
+}

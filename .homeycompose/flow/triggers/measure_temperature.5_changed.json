@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature 5 changed",
+    "nl": "Temperatuur 5 is gewijzigd",
+    "da": "Temperatur 5 er ændret",
+    "de": "Temperatur 5 hat sich geändert",
+    "es": "Ha cambiado: Temperatura 5",
+    "fr": "A changé : Température 5",
+    "it": "Variazione: Temperatura 5",
+    "no": "Temperatur 5 er endret",
+    "sv": "Temperatur 5 har ändrats",
+    "pl": "Zmiana: Temperatura 5",
+    "ru": "Изменение: Температура 5",
+    "ko": "온도 5 변경됨",
+    "ar": "تغيير: درجة الحرارة 5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.5"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.5",
+      "type": "number",
+      "title": {
+        "en": "Temperature 5",
+        "nl": "Temperatuur 5",
+        "da": "Temperatur 5",
+        "de": "Temperatur 5",
+        "es": "Temperatura 5",
+        "fr": "Température 5",
+        "it": "Temperatura 5",
+        "no": "Temperatur 5",
+        "sv": "Temperatur 5",
+        "pl": "Temperatura 5",
+        "ru": "Температура 5",
+        "ko": "온도 5",
+        "ar": "درجة الحرارة 5"
+      },
+      "example": 21.5
+    }
+  ]
+}

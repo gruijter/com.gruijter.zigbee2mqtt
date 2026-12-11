@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Voltage phase C changed",
+    "nl": "Spanning fase C is gewijzigd",
+    "da": "Spænding fase C er ændret",
+    "de": "Spannung Phase C hat sich geändert",
+    "es": "Ha cambiado: Tensión fase C",
+    "fr": "A changé : Tension phase C",
+    "it": "Variazione: Tensione fase C",
+    "no": "Spenning fase C er endret",
+    "sv": "Spänning fas C har ändrats",
+    "pl": "Zmiana: Napięcie faza C",
+    "ru": "Изменение: Напряжение фаза C",
+    "ko": "전압 위상 C 변경됨",
+    "ar": "تغيير: الجهد الطور C"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_voltage.c"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_voltage.c",
+      "type": "number",
+      "title": {
+        "en": "Voltage phase C",
+        "nl": "Spanning fase C",
+        "da": "Spænding fase C",
+        "de": "Spannung Phase C",
+        "es": "Tensión fase C",
+        "fr": "Tension phase C",
+        "it": "Tensione fase C",
+        "no": "Spenning fase C",
+        "sv": "Spänning fas C",
+        "pl": "Napięcie faza C",
+        "ru": "Напряжение фаза C",
+        "ko": "전압 위상 C",
+        "ar": "الجهد الطور C"
+      },
+      "example": 230
+    }
+  ]
+}

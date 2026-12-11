@@ -1,0 +1,59 @@
+{
+  "title": {
+    "en": "Switch Channel 5 On or Off",
+    "nl": "Zet Kanaal 5 Aan of Uit",
+    "da": "Tænd eller sluk Kanal 5",
+    "de": "Schalte Kanal 5 Ein oder Aus",
+    "es": "Encender o apagar Canal 5",
+    "fr": "Allumer ou éteindre Canal 5",
+    "it": "Accendi o spegni Canale 5",
+    "no": "Slå Kanal 5 på eller av",
+    "sv": "Slå på eller av Kanal 5",
+    "pl": "Włącz lub wyłącz Kanał 5",
+    "ru": "Включить или выключить Канал 5",
+    "ko": "채널 5 켜기 또는 끄기",
+    "ar": "تشغيل أو إيقاف القناة 5"
+  },
+  "titleFormatted": {
+    "en": "Switch Channel 5 [[val]]",
+    "nl": "Schakel Kanaal 5 [[val]]",
+    "da": "Skift Kanal 5 [[val]]",
+    "de": "Schalte Kanal 5 [[val]]",
+    "es": "Cambiar Canal 5 [[val]]",
+    "fr": "Basculer Canal 5 [[val]]",
+    "it": "Cambia Canale 5 [[val]]",
+    "no": "Bytt Kanal 5 [[val]]",
+    "sv": "Växla Kanal 5 [[val]]",
+    "pl": "Przełącz Kanał 5 [[val]]",
+    "ru": "Переключить Канал 5 [[val]]",
+    "ko": "채널 5 [[val]] 전환",
+    "ar": "تبديل القناة 5 [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.5"
+    },
+    {
+      "type": "checkbox",
+      "name": "val",
+      "title": {
+        "en": "On",
+        "nl": "Aan",
+        "da": "Til",
+        "de": "Ein",
+        "es": "Encendido",
+        "fr": "Allumé",
+        "it": "Acceso",
+        "no": "På",
+        "sv": "På",
+        "pl": "Włączony",
+        "ru": "Включено",
+        "ko": "켜짐",
+        "ar": "تشغيل"
+      }
+    }
+  ]
+}

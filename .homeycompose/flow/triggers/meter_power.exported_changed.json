@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Exported energy changed",
+    "nl": "Teruggeleverde energie is gewijzigd",
+    "da": "Eksporteret energi er ændret",
+    "de": "Eingespeiste Energie hat sich geändert",
+    "es": "Ha cambiado: Energía exportada",
+    "fr": "A changé : Énergie exportée",
+    "it": "Variazione: Energia esportata",
+    "no": "Eksportert energi er endret",
+    "sv": "Exporterad energi har ändrats",
+    "pl": "Zmiana: Energia oddana",
+    "ru": "Изменение: Отданная энергия",
+    "ko": "내보낸 에너지 변경됨",
+    "ar": "تغيير: الطاقة المصدّرة"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.exported"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.exported",
+      "type": "number",
+      "title": {
+        "en": "Exported energy",
+        "nl": "Teruggeleverde energie",
+        "da": "Eksporteret energi",
+        "de": "Eingespeiste Energie",
+        "es": "Energía exportada",
+        "fr": "Énergie exportée",
+        "it": "Energia esportata",
+        "no": "Eksportert energi",
+        "sv": "Exporterad energi",
+        "pl": "Energia oddana",
+        "ru": "Отданная энергия",
+        "ko": "내보낸 에너지",
+        "ar": "الطاقة المصدّرة"
+      },
+      "example": 12.3
+    }
+  ]
+}

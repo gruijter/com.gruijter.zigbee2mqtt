@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Turned Off Channel 4",
+    "nl": "Uitgeschakeld Kanaal 4",
+    "da": "Slukket Kanal 4",
+    "de": "Ausgeschaltet Kanal 4",
+    "es": "Apagado Canal 4",
+    "fr": "Éteint Canal 4",
+    "it": "Spento Canale 4",
+    "no": "Slått av Kanal 4",
+    "sv": "Avstängd Kanal 4",
+    "pl": "Wyłączono Kanał 4",
+    "ru": "Выключено Канал 4",
+    "ko": "꺼짐 채널 4",
+    "ar": "تم إيقاف القناة 4"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.4"
+    }
+  ]
+}

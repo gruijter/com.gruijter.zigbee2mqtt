@@ -1,0 +1,59 @@
+{
+  "title": {
+    "en": "Switch Channel 6 On or Off",
+    "nl": "Zet Kanaal 6 Aan of Uit",
+    "da": "Tænd eller sluk Kanal 6",
+    "de": "Schalte Kanal 6 Ein oder Aus",
+    "es": "Encender o apagar Canal 6",
+    "fr": "Allumer ou éteindre Canal 6",
+    "it": "Accendi o spegni Canale 6",
+    "no": "Slå Kanal 6 på eller av",
+    "sv": "Slå på eller av Kanal 6",
+    "pl": "Włącz lub wyłącz Kanał 6",
+    "ru": "Включить или выключить Канал 6",
+    "ko": "채널 6 켜기 또는 끄기",
+    "ar": "تشغيل أو إيقاف القناة 6"
+  },
+  "titleFormatted": {
+    "en": "Switch Channel 6 [[val]]",
+    "nl": "Schakel Kanaal 6 [[val]]",
+    "da": "Skift Kanal 6 [[val]]",
+    "de": "Schalte Kanal 6 [[val]]",
+    "es": "Cambiar Canal 6 [[val]]",
+    "fr": "Basculer Canal 6 [[val]]",
+    "it": "Cambia Canale 6 [[val]]",
+    "no": "Bytt Kanal 6 [[val]]",
+    "sv": "Växla Kanal 6 [[val]]",
+    "pl": "Przełącz Kanał 6 [[val]]",
+    "ru": "Переключить Канал 6 [[val]]",
+    "ko": "채널 6 [[val]] 전환",
+    "ar": "تبديل القناة 6 [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.6"
+    },
+    {
+      "type": "checkbox",
+      "name": "val",
+      "title": {
+        "en": "On",
+        "nl": "Aan",
+        "da": "Til",
+        "de": "Ein",
+        "es": "Encendido",
+        "fr": "Allumé",
+        "it": "Acceso",
+        "no": "På",
+        "sv": "På",
+        "pl": "Włączony",
+        "ru": "Включено",
+        "ko": "켜짐",
+        "ar": "تشغيل"
+      }
+    }
+  ]
+}

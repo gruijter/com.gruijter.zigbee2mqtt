@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "L5 is !{{on|off}}",
+    "nl": "L5 is !{{aan|uit}}",
+    "da": "L5 er !{{tændt|slukket}}",
+    "de": "L5 ist !{{ein|aus}}",
+    "es": "L5 está !{{encendido|apagado}}",
+    "fr": "L5 est !{{allumé|éteint}}",
+    "it": "L5 è !{{acceso|spento}}",
+    "no": "L5 er !{{på|av}}",
+    "sv": "L5 är !{{på|av}}",
+    "pl": "L5 jest !{{włączony|wyłączony}}",
+    "ru": "L5 !{{включен|выключен}}",
+    "ko": "L5가 !{{켜짐|꺼짐}}",
+    "ar": "L5 !{{مُفعّل|مُعطّل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=onoff.l5"
+    }
+  ]
+}
