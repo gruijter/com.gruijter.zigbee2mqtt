@@ -1,4 +1,3 @@
-/* eslint-disable prefer-destructuring */
 /*
 Copyright 2023 - 2026, Robin de Gruijter (gruijter@hotmail.com)
 
@@ -21,6 +20,10 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 'use strict';
 
 import Homey from 'homey';
+import Zigbee2MQTTBridge from './bridge/device';
+import { mapCapabilities, mapClassAndIcon } from '../capabilitymap';
+import { DeviceSettings, Z2MDevice } from '../types';
+import { STORE_VERSION } from './Zigbee2MQTTDevice';
 
 export default class Zigbee2MQTTDriver extends Homey.Driver {
 
@@ -30,6 +33,35 @@ export default class Zigbee2MQTTDriver extends Homey.Driver {
 
   async onUninit() {
     this.log('driver onUninit');
+  }
+
+  // The bridges in Homey, for pairing
+  protected async getBridges(): Promise<Zigbee2MQTTBridge[]> {
+    const bridgeDriver = this.homey.drivers.getDriver('bridge');
+    await bridgeDriver.ready();
+    const bridges = bridgeDriver.getDevices() as unknown as Zigbee2MQTTBridge[];
+    if (bridges.length === 0) throw Error(this.homey.__('errors.noBridge'));
+    return bridges;
+  }
+
+  // A device or group to pair, with the capabilities, class and icon of the device it maps
+  protected pairingEntry(
+    name: string,
+    id: string | number,
+    device: Z2MDevice,
+    isGroup: boolean,
+    settings: Omit<DeviceSettings, 'homeyclass'> & Record<string, unknown>,
+  ) {
+    const capabilityMappings = mapCapabilities(device, { isGroup });
+    const { homeyClass, icon } = mapClassAndIcon(device);
+    return {
+      name,
+      data: { id },
+      icon, // relative to /drivers/<driver_id>/assets/
+      capabilities: Object.values(capabilityMappings).flatMap((m) => m.homeyCapabilities),
+      store: { capabilityMappings, storeVersion: STORE_VERSION },
+      settings: { ...settings, homeyclass: homeyClass },
+    };
   }
 
 }

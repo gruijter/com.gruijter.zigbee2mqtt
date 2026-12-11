@@ -1,5 +1,26 @@
 {
   "errors": {
-    "outOfRange": "Tillåtet: __min__ till __max__ __unit__"
+    "outOfRange": "Tillåtet: __min__ till __max__ __unit__",
+    "notConnected": "Bryggan är inte ansluten",
+    "notReady": "Enheten är inte klar än",
+    "notSettable": "__name__ kan inte ställas in",
+    "notSupported": "Den här enheten stöder inte __value__",
+    "noPayload": "Ange en payload",
+    "noBridge": "Lägg först till Zigbee2MQTT-bryggan",
+    "bridgeMissing": "Bryggan för den här enheten saknas",
+    "noBridgeInfo": "Ingen Zigbee2MQTT hittades på topic __topic__",
+    "accessDenied": "MQTT-brokern nekar åtkomst till __topic__",
+    "brokerUnreachable": "Kan inte ansluta till MQTT-brokern"
+  },
+  "status": {
+    "deviceOffline": "Enheten är offline",
+    "bridgeOffline": "Bryggan är offline",
+    "updating": "Uppdaterar, vänta",
+    "missing": "Borttagen från Zigbee2MQTT"
+  },
+  "notify": {
+    "updated": "Zigbee2MQTT har uppdaterats till __version__",
+    "panId": "Zigbee2MQTT PAN ID ändrat till __id__",
+    "channel": "Zigbee2MQTT-kanal ändrad till __channel__"
   }
 }

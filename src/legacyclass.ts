@@ -25,7 +25,7 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 // user chose. Remove once all devices have migrated.
 
 import { Z2MDevice } from './types';
-import { mapCapabilities } from './capabilitymap';
+import { exposedProperties, measuresSomething } from './capabilitymap';
 
 // Map Z2M device description to Homey class and icon. First hit is chosen.
 // Format: '(part of) description': ['homeyClass', 'iconName']
@@ -100,15 +100,6 @@ const propertyClassIconMap: { [key: string]: [string, string] } = {
   lock_state: ['lock', 'lock.svg'],
 };
 
-// Measurements a light itself can report. Any other measurement, such as CO2 or PM2.5, makes a
-// device with a light expose a sensor with a status light, not a light.
-const LIGHT_MEASUREMENTS = ['measure_power', 'measure_voltage', 'measure_current', 'measure_linkquality', 'measure_battery', 'measure_temperature.device'];
-
-function measuresSomething(device: Z2MDevice) {
-  return Object.values(mapCapabilities(device)).some((mapping) => mapping.homeyCapabilities
-    .some((cap) => cap.startsWith('measure_') && !LIGHT_MEASUREMENTS.includes(cap)));
-}
-
 export default function legacyClassAndIcon(device: Z2MDevice) {
   let icon = 'icon.svg';
   let homeyClass = 'other';
@@ -136,13 +127,7 @@ export default function legacyClassAndIcon(device: Z2MDevice) {
     return { homeyClass: 'light', icon: 'light.svg' };
   }
   if (!descriptionMatched && device.definition?.exposes) {
-    const properties = new Set<string>();
-    device.definition.exposes.forEach((expose) => {
-      if (expose.property) properties.add(expose.property);
-      expose.features?.forEach((feature) => {
-        if (feature.property) properties.add(feature.property);
-      });
-    });
+    const properties = exposedProperties(device);
     const match = Object.entries(propertyClassIconMap)
       .find(([property]) => properties.has(property));
     if (match) {

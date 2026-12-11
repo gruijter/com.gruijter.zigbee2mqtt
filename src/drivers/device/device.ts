@@ -1,6 +1,3 @@
-/* eslint-disable max-len */
-/* eslint-disable camelcase */
-/* eslint-disable no-await-in-loop */
 /*
 Copyright 2023 - 2026, Robin de Gruijter (gruijter@hotmail.com)
 
@@ -22,7 +19,6 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 
 'use strict';
 
-import { Z2MDevice } from '../../types';
 import Zigbee2MQTTDevice from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
@@ -30,23 +26,16 @@ module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
   zigbee2MqttType = 'Device';
 
   getDeviceInfo() {
-    if (!this.bridge || !this.bridge.devices) {
+    if (!this.bridge?.devices) {
       this.log('Bridge or device list not ready yet');
       return null;
     }
-
-    const allDevices = this.bridge.devices as Z2MDevice[];
-    const device = allDevices.filter((dev: any) => dev.ieee_address === this.settings.uid)[0];
-
+    const device = this.bridge.devices.find((dev) => dev.ieee_address === this.settings.uid);
     if (!device) {
       this.log('Could not find device with ieee_address', this.settings.uid, 'in bridge devices');
       return null;
     }
-
-    return {
-      type: 'device' as const,
-      device,
-    };
+    return { type: 'device' as const, device };
   }
 
 };

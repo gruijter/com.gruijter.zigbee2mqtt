@@ -1,5 +1,26 @@
 {
   "errors": {
-    "outOfRange": "المسموح: من __min__ إلى __max__ __unit__"
+    "outOfRange": "المسموح: من __min__ إلى __max__ __unit__",
+    "notConnected": "الجسر غير متصل",
+    "notReady": "الجهاز غير جاهز بعد",
+    "notSettable": "لا يمكن ضبط __name__",
+    "notSupported": "هذا الجهاز لا يدعم __value__",
+    "noPayload": "أدخل payload",
+    "noBridge": "أضف جسر Zigbee2MQTT أولاً",
+    "bridgeMissing": "جسر هذا الجهاز مفقود",
+    "noBridgeInfo": "لم يتم العثور على Zigbee2MQTT في الموضوع __topic__",
+    "accessDenied": "وسيط MQTT يرفض الوصول إلى __topic__",
+    "brokerUnreachable": "تعذّر الاتصال بوسيط MQTT"
+  },
+  "status": {
+    "deviceOffline": "الجهاز غير متصل",
+    "bridgeOffline": "الجسر غير متصل",
+    "updating": "جارٍ التحديث، يرجى الانتظار",
+    "missing": "تمت الإزالة من Zigbee2MQTT"
+  },
+  "notify": {
+    "updated": "تم تحديث Zigbee2MQTT إلى __version__",
+    "panId": "تم تغيير PAN ID لـ Zigbee2MQTT إلى __id__",
+    "channel": "تم تغيير قناة Zigbee2MQTT إلى __channel__"
   }
 }

@@ -1,5 +1,26 @@
 {
   "errors": {
-    "outOfRange": "Dozwolone: od __min__ do __max__ __unit__"
+    "outOfRange": "Dozwolone: od __min__ do __max__ __unit__",
+    "notConnected": "Mostek nie jest połączony",
+    "notReady": "Urządzenie nie jest jeszcze gotowe",
+    "notSettable": "Nie można ustawić __name__",
+    "notSupported": "To urządzenie nie obsługuje __value__",
+    "noPayload": "Podaj payload",
+    "noBridge": "Najpierw dodaj mostek Zigbee2MQTT",
+    "bridgeMissing": "Brakuje mostka tego urządzenia",
+    "noBridgeInfo": "Nie znaleziono Zigbee2MQTT w temacie __topic__",
+    "accessDenied": "Broker MQTT odmawia dostępu do __topic__",
+    "brokerUnreachable": "Nie można połączyć się z brokerem MQTT"
+  },
+  "status": {
+    "deviceOffline": "Urządzenie jest offline",
+    "bridgeOffline": "Mostek jest offline",
+    "updating": "Aktualizacja, proszę czekać",
+    "missing": "Usunięto z Zigbee2MQTT"
+  },
+  "notify": {
+    "updated": "Zigbee2MQTT zaktualizowano do __version__",
+    "panId": "PAN ID Zigbee2MQTT zmieniono na __id__",
+    "channel": "Kanał Zigbee2MQTT zmieniono na __channel__"
   }
 }

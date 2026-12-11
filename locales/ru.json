@@ -1,5 +1,26 @@
 {
   "errors": {
-    "outOfRange": "Допустимо: от __min__ до __max__ __unit__"
+    "outOfRange": "Допустимо: от __min__ до __max__ __unit__",
+    "notConnected": "Мост не подключён",
+    "notReady": "Устройство ещё не готово",
+    "notSettable": "__name__ нельзя изменить",
+    "notSupported": "Устройство не поддерживает __value__",
+    "noPayload": "Введите payload",
+    "noBridge": "Сначала добавьте мост Zigbee2MQTT",
+    "bridgeMissing": "Мост этого устройства отсутствует",
+    "noBridgeInfo": "Zigbee2MQTT не найден в топике __topic__",
+    "accessDenied": "MQTT-брокер запрещает доступ к __topic__",
+    "brokerUnreachable": "Не удаётся подключиться к MQTT-брокеру"
+  },
+  "status": {
+    "deviceOffline": "Устройство не в сети",
+    "bridgeOffline": "Мост не в сети",
+    "updating": "Обновление, подождите",
+    "missing": "Удалено из Zigbee2MQTT"
+  },
+  "notify": {
+    "updated": "Zigbee2MQTT обновлён до __version__",
+    "panId": "PAN ID Zigbee2MQTT изменён на __id__",
+    "channel": "Канал Zigbee2MQTT изменён на __channel__"
   }
 }

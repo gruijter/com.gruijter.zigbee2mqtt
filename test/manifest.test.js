@@ -13,23 +13,37 @@ const { execSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'));
-const source = fs.readFileSync(path.join(root, 'src', 'capabilitymap.ts'), 'utf8');
+const {
+  supportedProperties, mapCapabilities, getCapabilityConverters, isGenericMapping,
+} = require('../.homeybuild/capabilitymap');
 
-// Capabilities the map can put on a device. Parsed from the source, because the map holds them in
-// tuples and converter closures that are not worth calling one by one.
-const mapBody = source.split('const capabilityMap: { [key: string]: CapabilityMapEntry } = {')[1].split('\n};')[0];
-const mappedCaps = new Set([...mapBody.matchAll(/\[\s*'([A-Za-z0-9_.]+)'\s*,/g)].map((m) => m[1]));
-[...mapBody.matchAll(/caps:\s*\[([^\]]+)\]/g)].forEach((m) => {
-  [...m[1].matchAll(/'([A-Za-z0-9_.]+)'/g)].forEach((c) => mappedCaps.add(c[1]));
-});
-mappedCaps.delete('x'); // from the color feature check, not a capability
-mappedCaps.add('measure_voltage'); // both come from the dynamic voltage entry
-mappedCaps.add('measure_voltage_mv');
+// Capabilities the map can put on a device, found by mapping every property of the map with each
+// kind of expose. An expose kind the map does not handle falls to the generic mapping: skipped.
+const exposeKinds = [
+  { type: 'numeric', unit: 'V' }, { type: 'numeric' },
+  { type: 'binary', value_on: 'ON', value_off: 'OFF' }, { type: 'binary', value_on: 'LOCK', value_off: 'UNLOCK' },
+  { type: 'enum', values: ['OPEN', 'CLOSE', 'STOP'] }, { type: 'enum', values: ['ON', 'OFF'] },
+  { type: 'composite', name: 'color_xy', features: [{ name: 'x' }, { name: 'y' }] },
+  {},
+];
+const mappedCaps = new Set();
+const settableCaps = new Set();
+supportedProperties().forEach((property) => exposeKinds.forEach((kind) => [1, 7].forEach((access) => {
+  const expose = {
+    name: property, ...kind, property, access,
+  };
+  if (isGenericMapping(property, expose)) return;
+  const mapping = mapCapabilities({ definition: { exposes: [expose] } }, { isGroup: true })[property];
+  if (!mapping) return;
+  mapping.homeyCapabilities.forEach((cap) => mappedCaps.add(cap));
+  if (access === 7 && getCapabilityConverters(property, expose)?.homeyToZ2m) {
+    mapping.homeyCapabilities.forEach((cap) => settableCaps.add(cap));
+  }
+})));
+mappedCaps.add('measure_linkquality'); // skipped above by isGroup, which keeps last_seen out
+mappedCaps.add('last_seen');
 mappedCaps.add('enum_state'); // from the generic enum mapping
 ['measure_value', 'binary_state', 'text_state', 'measure_reactive_power', 'meter_reactive_energy'].forEach((cap) => mappedCaps.add(cap)); // from the generic value mapping
-// Capabilities of binaryEntry() calls; settable unless the call passes false
-const binaryCalls = [...mapBody.matchAll(/binaryEntry\('([A-Za-z0-9_.]+)'(, false)?\)/g)];
-binaryCalls.forEach((m) => mappedCaps.add(m[1]));
 
 // Capabilities the bridge declares in its driver, outside the map. They are not in the driver
 // manifest: the bridge passes them at pairing time.
@@ -101,9 +115,7 @@ test('no custom capability is defined without being used', () => {
 
 test('every settable custom or sub capability has an action card', () => {
   const actionIds = new Set((manifest.flow.actions || []).map((c) => c.id));
-  const settable = [...mapBody.matchAll(/\[\s*'([A-Za-z0-9_.]+)'\s*,\s*\(.*?\)\s*=>.*?,\s*\(.*?\)\s*=>/g)]
-    .map((m) => m[1])
-    .concat(binaryCalls.filter((m) => !m[2]).map((m) => m[1]))
+  const settable = [...settableCaps]
     .filter((cap) => cap.includes('.') || (manifest.capabilities || {})[cap.split('.')[0]]);
   const missing = settable.filter((cap) => !actionIds.has(cap));
   assert.deepEqual(missing, [], 'settable from Z2M but not settable from a flow');
@@ -146,11 +158,13 @@ test('every capability icon referenced by the manifest exists', () => {
 test('pairing stores the store version alongside the mappings', () => {
   // Without it isStoreUpToDate() is false on the first onInit, and state messages arriving between
   // connectBridge() and migrateStore() are dropped
+  const src = fs.readFileSync(path.join(root, 'src', 'drivers', 'Zigbee2MQTTDriver.ts'), 'utf8');
+  assert.match(src, /store:\s*\{\s*capabilityMappings,\s*storeVersion: STORE_VERSION\s*\}/,
+    'the pairing entry must have a versioned store');
+  assert.match(src, /import \{ STORE_VERSION \} from '\.\/Zigbee2MQTTDevice';/,
+    'the pairing entry must use the shared constant, not a copy');
   ['device', 'group'].forEach((driver) => {
-    const src = fs.readFileSync(path.join(root, 'src', 'drivers', driver, 'driver.ts'), 'utf8');
-    assert.match(src, /store:\s*\{\s*capabilityMappings,\s*storeVersion: STORE_VERSION\s*\}/,
-      `${driver} driver must pair with a versioned store`);
-    assert.match(src, /import \{ STORE_VERSION \} from '\.\.\/Zigbee2MQTTDevice';/,
-      `${driver} driver must use the shared constant, not a copy`);
+    const driverSrc = fs.readFileSync(path.join(root, 'src', 'drivers', driver, 'driver.ts'), 'utf8');
+    assert.match(driverSrc, /this\.pairingEntry\(/, `${driver} driver must pair through pairingEntry`);
   });
 });

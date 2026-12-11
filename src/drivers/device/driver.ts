@@ -1,4 +1,3 @@
-/* eslint-disable prefer-destructuring */
 /*
 Copyright 2023 - 2026, Robin de Gruijter (gruijter@hotmail.com)
 
@@ -22,59 +21,22 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 
 import PairSession from 'homey/lib/PairSession';
 import Zigbee2MQTTDriver from '../Zigbee2MQTTDriver';
-import Zigbee2MQTTBridgeDriver from '../bridge/driver';
-import Zigbee2MQTTBridge from '../bridge/device';
-import { mapCapabilities, mapClassAndIcon } from '../../capabilitymap';
-import { DeviceSettings } from '../../types';
-import { STORE_VERSION } from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeDeviceDriver extends Zigbee2MQTTDriver {
 
   async onPair(session: PairSession) {
     session.setHandler('list_devices', async () => {
-      // get all devices from all bridges
-      try {
-        this.log('Pairing of new Attached device started');
-        const bridgeDriver = this.homey.drivers.getDriver('bridge') as Zigbee2MQTTBridgeDriver;
-        await bridgeDriver.ready();
-        const bridges = bridgeDriver.getDevices() as unknown as Zigbee2MQTTBridge[];
-        if (!bridges || !bridges[0]) {
-          throw Error('Cannot find bridge device in Homey. Bridge needs to be added first!');
-        }
-        const devices: any[] = [];
-        bridges.forEach((bridge) => {
-          bridge.devices
-            .filter((dev) => dev.definition && dev.definition.exposes && !dev.disabled)
-            .forEach((dev) => {
-              const capabilityMappings = mapCapabilities(dev);
-              const { homeyClass, icon } = mapClassAndIcon(dev);
-
-              const settings: DeviceSettings = {
-                homeyclass: homeyClass,
-                uid: dev.ieee_address,
-                friendly_name: dev.friendly_name,
-                bridge_uid: bridge.getData().id,
-                model: dev.definition?.model,
-                description: dev.definition?.description,
-              };
-
-              devices.push({
-                name: dev.friendly_name,
-                data: {
-                  id: dev.ieee_address, // `zigbee2mqtt_${Math.random().toString(16).substring(2, 8)}`,
-                },
-                icon, // "/my_icon.svg", // relative to: /drivers/<driver_id>/assets/
-                capabilities: Object.values(capabilityMappings).flatMap((m) => m.homeyCapabilities),
-                store: { capabilityMappings, storeVersion: STORE_VERSION },
-                settings,
-              });
-            });
-        });
-        return Promise.all(devices);
-      } catch (error) {
-        this.error(error);
-        return Promise.reject(error);
-      }
+      this.log('Pairing of new Attached device started');
+      const bridges = await this.getBridges();
+      return bridges.flatMap((bridge) => bridge.devices
+        .filter((dev) => dev.definition?.exposes && !dev.disabled)
+        .map((dev) => this.pairingEntry(dev.friendly_name, dev.ieee_address, dev, false, {
+          uid: dev.ieee_address,
+          friendly_name: dev.friendly_name,
+          bridge_uid: bridge.getData().id,
+          model: dev.definition?.model,
+          description: dev.definition?.description,
+        })));
     });
   }
 

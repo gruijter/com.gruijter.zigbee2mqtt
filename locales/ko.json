@@ -1,5 +1,26 @@
 {
   "errors": {
-    "outOfRange": "허용 범위: __min__~__max__ __unit__"
+    "outOfRange": "허용 범위: __min__~__max__ __unit__",
+    "notConnected": "브리지가 연결되어 있지 않습니다",
+    "notReady": "기기가 아직 준비되지 않았습니다",
+    "notSettable": "__name__ 값을 설정할 수 없습니다",
+    "notSupported": "이 기기는 __value__을(를) 지원하지 않습니다",
+    "noPayload": "payload를 입력하세요",
+    "noBridge": "먼저 Zigbee2MQTT 브리지를 추가하세요",
+    "bridgeMissing": "이 기기의 브리지가 없습니다",
+    "noBridgeInfo": "__topic__ 토픽에서 Zigbee2MQTT를 찾을 수 없습니다",
+    "accessDenied": "MQTT 브로커가 __topic__ 접근을 거부합니다",
+    "brokerUnreachable": "MQTT 브로커에 연결할 수 없습니다"
+  },
+  "status": {
+    "deviceOffline": "기기가 오프라인입니다",
+    "bridgeOffline": "브리지가 오프라인입니다",
+    "updating": "업데이트 중입니다. 잠시 기다려 주세요",
+    "missing": "Zigbee2MQTT에서 제거됨"
+  },
+  "notify": {
+    "updated": "Zigbee2MQTT가 __version__(으)로 업데이트되었습니다",
+    "panId": "Zigbee2MQTT PAN ID가 __id__(으)로 변경되었습니다",
+    "channel": "Zigbee2MQTT 채널이 __channel__(으)로 변경되었습니다"
   }
 }

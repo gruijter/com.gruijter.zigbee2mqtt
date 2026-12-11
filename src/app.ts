@@ -73,10 +73,6 @@ module.exports = class MyApp extends Homey.App {
   }
 
   registerFlowListeners() {
-    // custom action cards
-    // const setDimL1 = this.homey.flow.getActionCard('set_dim.l1');
-    // setDimL1.registerRunListener((args) => args.device.setCommand({ brightness_l1: Number(args.dim) * 254 }, 'flow'));
-
     const actionList = this.manifest.flow.actions as ManifestFlowAction[];
 
     actionList.forEach((action) => {
@@ -215,7 +211,7 @@ module.exports = class MyApp extends Homey.App {
       .registerRunListener(async (args) => {
         const device = args.device as Zigbee2MQTTDevice;
         const flowValue = device.flowValues().find((v) => v.property === args.property.id);
-        if (!flowValue) throw Error(`${args.property.id} is not settable`);
+        if (!flowValue) throw Error(this.homey.__('errors.notSettable', { name: args.property.id }));
         await device.setFlowValue(args.property.id, args.state === 'on' ? flowValue.valueOn : flowValue.valueOff, 'flow');
       });
   }
@@ -240,23 +236,15 @@ module.exports = class MyApp extends Homey.App {
 
       this.log('setting up condition listener', condition.id, `(capability ${capabilityName})`);
       this.homey.flow.getConditionCard(condition.id).registerRunListener(async (args) => {
-        try {
-          const device = args.device as Zigbee2MQTTDevice;
-          return device.getCapabilityValue(capabilityName) === true;
-        } catch (error) {
-          this.error(error);
-          return false;
-        }
+        const device = args.device as Zigbee2MQTTDevice;
+        return device.hasCapability(capabilityName) && device.getCapabilityValue(capabilityName) === true;
       });
     });
   }
 
   registerFlowTriggers() {
-    // custom trgger cards
-    const actionEventReceived = this.homey.flow.getDeviceTriggerCard('action_event_received');
-    actionEventReceived.registerRunListener(async (args, state) => {
-      return args.event === state.event;
-    });
+    this.homey.flow.getDeviceTriggerCard('action_event_received')
+      .registerRunListener(async (args, state) => args.event === state.event);
   }
 
 };

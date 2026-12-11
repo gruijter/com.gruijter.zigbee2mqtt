@@ -34,7 +34,6 @@ const capabilities = [
   'meter_joined_devices',
   'meter_offline_devices',
   'meter_joined_groups',
-  // 'measure_linkquality', // NO WAY TO RETRIEVE RETAINED STATES WITH DEFAULT Z2M CONFIG
   'alarm_offline',
 ];
 
@@ -51,114 +50,108 @@ export default class Zigbee2MQTTBridgeDriver extends Homey.Driver {
   }
 
   async onPair(session: PairSession) {
-    let settings: MQTTSettings & Record<string, any> | null = null;
-    let mqttClient: MqttClient | null = null;
+    let settings: MQTTSettings | null = null;
     let discovered: any = null;
 
     session.setHandler('mqtt', async (mqttSettings: MQTTSettings) => {
+      this.log({ ...mqttSettings, password: undefined });
+      settings = { ...mqttSettings, topic: (mqttSettings.topic || '').trim().replace(/\/$/, '') || 'zigbee2mqtt' };
+      const client = await this.connectMQTT(settings);
       try {
-        this.log(mqttSettings);
-        // Check MQTT settings
-        settings = { ...mqttSettings };
-        if (settings.topic) {
-          settings.topic = settings.topic.trim();
-          if (settings.topic.endsWith('/')) settings.topic = settings.topic.slice(0, -1);
-        }
-        mqttClient = await this.connectMQTT(settings);
-        discovered = await this.discoverBridge(mqttClient, settings.topic);
-        await mqttClient.endAsync();
-        await session.showView('list_devices');
-        return Promise.resolve(discovered);
+        discovered = await this.discoverBridge(client, settings.topic);
       } catch (error) {
         this.error(error);
-        if (mqttClient) await mqttClient.endAsync();
-        return Promise.reject(error);
+        throw error;
+      } finally {
+        await client.endAsync().catch((error) => this.error(error));
       }
+      await session.showView('list_devices');
+      return discovered;
     });
 
     session.setHandler('list_devices', async () => {
-      if (!discovered || !discovered.version || !discovered.coordinator) throw Error('Bridge information not available');
-      if (!settings) throw Error('MQTT Settings not initialized');
-      const baseTopic = settings.topic === '' ? 'zigbee2mqtt' : `${settings.topic}`;
-      const bridgeSettings = { ...settings };
-      bridgeSettings.topic = baseTopic;
-      bridgeSettings.version = discovered.version;
-      bridgeSettings.uid = discovered.coordinator.ieee_address;
-      bridgeSettings.zigbee_channel = discovered.network.channel.toString();
-      bridgeSettings.pan_id = discovered.network.pan_id.toString();
-
-      const device = {
-        name: `Bridge_${discovered.coordinator.ieee_address}`,
-        data: {
-          id: discovered.coordinator.ieee_address, // `zigbee2mqtt_${Math.random().toString(16).substring(2, 8)}`,
-        },
+      const { coordinator, network, version } = discovered || {};
+      if (!settings || !version || !coordinator || !network) throw Error(this.homey.__('errors.noBridgeInfo', { topic: settings?.topic }));
+      const bridgeSettings: BridgeSettings = {
+        ...settings,
+        version,
+        uid: coordinator.ieee_address,
+        zigbee_channel: String(network.channel),
+        pan_id: String(network.pan_id),
+      };
+      return [{
+        name: `Bridge_${coordinator.ieee_address}`,
+        data: { id: coordinator.ieee_address },
         capabilities,
         settings: bridgeSettings,
-      };
-      return [device];
+      }];
     });
   }
 
-  // returns a connected MQTT client
+  // Returns an MQTT client that connects, and keeps reconnecting, in the background
   async connectMQTT(mqttSettings: MQTTSettings): Promise<MqttClient> {
-    try {
-      if (!mqttSettings) throw Error('mqttSettings are required');
-      const protocol = mqttSettings.tls ? 'mqtts' : 'mqtt';
-      const host = `${protocol}://${mqttSettings.host}:${mqttSettings.port}`;
-      const bridgeUid = (mqttSettings as BridgeSettings).uid;
-      const options: IClientOptions = {
-        clientId: bridgeUid ? `Homey_z2m_${bridgeUid}_${Math.random().toString(16).substring(2, 8)}` : `Homey_z2m_${Math.random().toString(16).substring(2, 8)}`,
-        username: mqttSettings.username || undefined,
-        password: mqttSettings.password || undefined,
-        // protocolId: 'MQTT',
-        // protocolVersion: 4,
-        // Defaults to false to preserve compatibility with the many local brokers running
-        // self-signed certificates. Users who want strict certificate validation can opt in.
-        rejectUnauthorized: !!mqttSettings.tls_reject_unauthorized,
-        keepalive: 60,
-        reconnectPeriod: 10000,
-        clean: true,
-        queueQoSZero: false,
-      };
-      const mqttClient = MQTT.connect(host, options);
-      return Promise.resolve(mqttClient);
-    } catch (error) {
-      this.error(error);
-      return Promise.reject(error);
-    }
+    const protocol = mqttSettings.tls ? 'mqtts' : 'mqtt';
+    const random = Math.random().toString(16).substring(2, 8);
+    const bridgeUid = (mqttSettings as BridgeSettings).uid;
+    const options: IClientOptions = {
+      clientId: bridgeUid ? `Homey_z2m_${bridgeUid}_${random}` : `Homey_z2m_${random}`,
+      username: mqttSettings.username || undefined,
+      password: mqttSettings.password || undefined,
+      // Defaults to false to preserve compatibility with the many local brokers running
+      // self-signed certificates. Users who want strict certificate validation can opt in.
+      rejectUnauthorized: !!mqttSettings.tls_reject_unauthorized,
+      keepalive: 60,
+      reconnectPeriod: 10000,
+      clean: true,
+      queueQoSZero: false,
+    };
+    return MQTT.connect(`${protocol}://${mqttSettings.host}:${mqttSettings.port}`, options);
   }
 
-  // returns bridge info on the MQTT broker
-  async discoverBridge(mqttClient: MqttClient, baseTopic: string) {
-    const infoTopic = baseTopic === '' ? 'zigbee2mqtt/bridge/info' : `${baseTopic}/bridge/info`;
-    let info = null;
-    const messageListener = (topic: string, message: any) => {
-      info = message;
-      try {
-        info = JSON.parse(message);
-      } catch (error) {
-        this.log(error);
-      }
-      this.log('info received from MQTT bridge', topic);
-      this.log(info);
-    };
-    mqttClient.on('message', messageListener);
+  // Waits for the first connection, or fails on the first error or after the timeout
+  private waitForConnection(client: MqttClient, timeout = 10000): Promise<void> {
+    if (client.connected) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      let done: (error?: Error) => void = () => undefined;
+      const onConnect = () => done();
+      const onError = (error: Error) => done(Error(`${this.homey.__('errors.brokerUnreachable')}: ${error.message}`));
+      const timer = this.homey.setTimeout(() => done(Error(this.homey.__('errors.brokerUnreachable'))), timeout);
+      done = (error) => {
+        this.homey.clearTimeout(timer);
+        client.off('connect', onConnect).off('error', onError);
+        if (error) reject(error);
+        else resolve();
+      };
+      client.on('connect', onConnect).on('error', onError);
+    });
+  }
 
-    const granted = await mqttClient.subscribeAsync(infoTopic).catch((err: any) => {
-      this.error('Subscribe error:', err);
-      return null;
-    }) as any[] | null;
-
-    if (granted && granted.length > 0 && granted[0].qos === 128) {
-      await mqttClient.removeListener('message', messageListener);
-      throw new Error(`Broker denied subscription. Check ACL/permissions for ${infoTopic}`);
+  // Returns the bridge info Zigbee2MQTT publishes retained on the broker
+  async discoverBridge(client: MqttClient, baseTopic: string) {
+    const infoTopic = `${baseTopic}/bridge/info`;
+    await this.waitForConnection(client);
+    let listener: ((topic: string, message: Buffer) => void) | undefined;
+    try {
+      const received = new Promise<any>((resolve) => {
+        listener = (topic, message) => {
+          if (topic !== infoTopic) return;
+          try {
+            resolve(JSON.parse(message.toString()));
+          } catch {
+            // not the bridge info
+          }
+        };
+        client.on('message', listener);
+      });
+      const granted = await client.subscribeAsync(infoTopic);
+      if (granted[0]?.qos === 128) throw Error(this.homey.__('errors.accessDenied', { topic: infoTopic }));
+      const info = await Promise.race([received, setTimeoutPromise(5000).then(() => null)]);
+      if (!info) throw Error(this.homey.__('errors.noBridgeInfo', { topic: infoTopic }));
+      this.log('info received from MQTT bridge', infoTopic);
+      return info;
+    } finally {
+      if (listener) client.off('message', listener);
     }
-
-    await setTimeoutPromise(5000); // wait 5 secs for message
-    await mqttClient.unsubscribeAsync(infoTopic);
-    await mqttClient.removeListener('message', messageListener);
-    if (!info) throw Error(`MQTT settings OK, but no Zigbee2MQTT bridge info found on topic: ${infoTopic}`);
-    return info;
   }
 
 }

@@ -66,6 +66,30 @@ import { hsToXy, xyYToHueSat } from './utilities';
  * - The only file to modify to add device support is this capabilitymap
  */
 
+const toNumber = (v: unknown) => Number(v);
+const asIs = (v: unknown) => v;
+const asText = (v: unknown) => (v || '').toString();
+const propertyOf = (expose: zigbeeHerdsmanConverter.Expose) => expose.property as string;
+
+// Builders for the common entries. A settable entry sends its value back under the property it maps.
+const num = (capability: string): SingleCapabilityMap => [capability, toNumber];
+const settableNum = (capability: string): CapabilityMapEntry => (expose) => [capability, toNumber,
+  (v) => ({ [propertyOf(expose)]: Number(v) })];
+const brightness = (capability: string): CapabilityMapEntry => (expose) => [capability, (v) => Number(v) / 254,
+  (v) => ({ [propertyOf(expose)]: Number(v) * 254 })];
+const colorTemp = (capability: string): CapabilityMapEntry => (expose) => [capability, (v) => (Number(v) - 153) / 347,
+  (v) => ({ [propertyOf(expose)]: 153 + Number(v) * 347 })];
+// A switch with the fixed values ON and OFF
+const onOff = (capability: string): CapabilityMapEntry => (expose) => [capability, (v) => v === 'ON',
+  (v) => ({ [propertyOf(expose)]: v ? 'ON' : 'OFF' })];
+const lock = (capability: string): CapabilityMapEntry => (expose) => [capability, (v) => v === 'LOCK',
+  (v) => ({ [propertyOf(expose)]: v ? 'LOCK' : 'UNLOCK' })];
+const settableEnum = (capability: string) => (expose: zigbeeHerdsmanConverter.Expose): SingleCapabilityMap => [capability, asIs,
+  (v) => ({ [propertyOf(expose)]: v })];
+// A read only value passed as is
+const plain = (capability: string): SingleCapabilityMap => [capability, asIs];
+const text = (capability: string): SingleCapabilityMap => [capability, asText];
+
 // A binary expose as a Homey boolean, with the on and off values the expose itself declares: these
 // differ per device ('ON', 'On', true, 'YES', 'open'). Not a binary expose: not mapped.
 function binaryEntry(capability: string, settable = true): CapabilityMapEntry {
@@ -77,89 +101,93 @@ function binaryEntry(capability: string, settable = true): CapabilityMapEntry {
   };
 }
 
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+
+// Entries for each id of a series, e.g. temperature_1 to temperature_8
+function series(ids: string[], entries: (id: string) => [string, CapabilityMapEntry][]): { [key: string]: CapabilityMapEntry } {
+  return Object.fromEntries(ids.flatMap(entries));
+}
+
+const lastSeen = (v: any, _state: unknown, device: any) => {
+  if (!v) return '';
+  const date = new Date(typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v);
+  if (Number.isNaN(date.getTime())) return v.toString();
+  const format = (timeZone: string) => {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+    }).formatToParts(date);
+    const part = (type: string) => parts.find((p) => p.type === type)?.value || '00';
+    return `${part('day')}-${part('month')} ${part('hour')}:${part('minute')}`;
+  };
+  try {
+    return format(device?.homey?.clock?.getTimezone() || 'UTC');
+  } catch {
+    return format('UTC'); // unknown time zone
+  }
+};
+
 const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   // Standard Homey Number capabilities
-  current_heating_setpoint: ['target_temperature', (v) => Number(v), (v) => ({ current_heating_setpoint: Number(v) })],
-  temperature: ['measure_temperature', (v) => Number(v)],
-  occupied_heating_setpoint: ['target_temperature.local', (v) => Number(v), (v) => ({ occupied_heating_setpoint: Number(v) })],
-  local_temperature: ['measure_temperature.local', (v) => Number(v)],
-  frost_protection_temperature: ['target_temperature.frost_protection', (v) => Number(v), (v) => ({ frost_protection_temperature: Number(v) })],
-  device_temperature: ['measure_temperature.device', (v) => Number(v)],
-  internalTemperature: ['measure_temperature.internal', (v) => Number(v)],
-  external_temperature: ['measure_temperature.external', (v) => Number(v), (v) => ({ external_temperature: Number(v) })],
-  co: ['measure_co', (v) => Number(v)],
-  carbon_monoxide_value: ['measure_co', (v) => Number(v)], // e.g. Nous E12
-  co2: ['measure_co2', (v) => Number(v)],
-  smoke_concentration: ['measure_pm1', (v) => Number(v)],
-  pm10: ['measure_pm10', (v) => Number(v)],
-  pm25: ['measure_pm25', (v) => Number(v)],
-  humidity: ['measure_humidity', (v) => Number(v)],
-  external_humidity: ['measure_humidity.external', (v) => Number(v), (v) => ({ external_humidity: Number(v) })],
-  soil_moisture: ['measure_humidity.soil', (v) => Number(v)],
-  pressure: ['measure_pressure', (v) => Number(v)],
-  battery: ['measure_battery', (v) => Number(v)],
-  power: ['measure_power', (v) => Number(v)],
-  voltage: (exp) => [(exp as zigbeeHerdsmanConverter.Numeric)?.unit === 'V' ? 'measure_voltage' : 'measure_voltage_mv', (v) => Number(v)],
-  current: ['measure_current', (v) => Number(v)],
-  illuminance: ['measure_luminance', (v) => Number(v)],
-  illuminance_lux: ['measure_luminance.lux', (v) => Number(v)],
-  water_flow: ['measure_water', (v) => Number(v)],
-  energy: ['meter_power', (v) => Number(v)],
-  water_consumed: ['meter_water', (v) => Number(v)],
+  current_heating_setpoint: settableNum('target_temperature'),
+  temperature: num('measure_temperature'),
+  occupied_heating_setpoint: settableNum('target_temperature.local'),
+  local_temperature: num('measure_temperature.local'),
+  frost_protection_temperature: settableNum('target_temperature.frost_protection'),
+  device_temperature: num('measure_temperature.device'),
+  internalTemperature: num('measure_temperature.internal'),
+  external_temperature: settableNum('measure_temperature.external'),
+  co: num('measure_co'),
+  carbon_monoxide_value: num('measure_co'), // e.g. Nous E12
+  co2: num('measure_co2'),
+  smoke_concentration: num('measure_pm1'),
+  pm10: num('measure_pm10'),
+  pm25: num('measure_pm25'),
+  humidity: num('measure_humidity'),
+  external_humidity: settableNum('measure_humidity.external'),
+  soil_moisture: num('measure_humidity.soil'),
+  pressure: num('measure_pressure'),
+  battery: num('measure_battery'),
+  power: num('measure_power'),
+  voltage: (exp) => [(exp as zigbeeHerdsmanConverter.Numeric)?.unit === 'V' ? 'measure_voltage' : 'measure_voltage_mv', toNumber],
+  current: num('measure_current'),
+  illuminance: num('measure_luminance'),
+  illuminance_lux: num('measure_luminance.lux'),
+  water_flow: num('measure_water'),
+  energy: num('meter_power'),
+  water_consumed: num('meter_water'),
   position: ['windowcoverings_set', (v) => Number(v) / 100, (v) => ({ position: Number(v) * 100 })],
   tilt: ['windowcoverings_tilt_set', (v) => Number(v) / 100, (v) => ({ tilt: Number(v) * 100 })],
-  valve_state: ['valve_state', (v) => Number(v), (v) => ({ valve_state: Number(v) * 100 })],
-  target_distance: ['target_distance', (v) => Number(v)],
-  wind_speed: ['measure_wind_strength', (v) => Number(v)],
-  wind_direction: ['measure_wind_angle', (v) => Number(v)],
-  gust_speed: ['measure_gust_strength', (v) => Number(v)],
-  uv_index: ['measure_ultraviolet', (v) => Number(v)],
-  precipitation: ['measure_rain', (v) => Number(v)],
-  rain_rate: ['measure_rain_intensity', (v) => Number(v)],
-  ac_frequency: ['measure_frequency', (v) => Number(v)],
-  produced_energy: ['meter_power.exported', (v) => Number(v)],
-  current_temperature: ['measure_temperature', (v) => Number(v)], // air conditioner adapters
-  outdoor_temperature: ['measure_temperature.outdoor', (v) => Number(v)],
-  pi_heating_demand: ['measure_heating_demand', (v) => Number(v)],
-  unoccupied_heating_setpoint: ['target_temperature.unoccupied', (v) => Number(v), (v) => ({ unoccupied_heating_setpoint: Number(v) })],
-  occupied_cooling_setpoint: ['target_temperature.cooling', (v) => Number(v), (v) => ({ occupied_cooling_setpoint: Number(v) })],
-  temperature_1: ['measure_temperature.1', (v) => Number(v)],
-  temperature_2: ['measure_temperature.2', (v) => Number(v)],
-  temperature_3: ['measure_temperature.3', (v) => Number(v)],
-  temperature_4: ['measure_temperature.4', (v) => Number(v)],
-  temperature_5: ['measure_temperature.5', (v) => Number(v)],
-  temperature_6: ['measure_temperature.6', (v) => Number(v)],
-  temperature_7: ['measure_temperature.7', (v) => Number(v)],
-  temperature_8: ['measure_temperature.8', (v) => Number(v)],
-  power_a: ['measure_power.a', (v) => Number(v)],
-  power_phase_a: ['measure_power.a', (v) => Number(v)],
-  current_a: ['measure_current.a', (v) => Number(v)],
-  current_phase_a: ['measure_current.a', (v) => Number(v)],
-  voltage_a: ['measure_voltage.a', (v) => Number(v)],
-  voltage_phase_a: ['measure_voltage.a', (v) => Number(v)],
-  power_b: ['measure_power.b', (v) => Number(v)],
-  power_phase_b: ['measure_power.b', (v) => Number(v)],
-  current_b: ['measure_current.b', (v) => Number(v)],
-  current_phase_b: ['measure_current.b', (v) => Number(v)],
-  voltage_b: ['measure_voltage.b', (v) => Number(v)],
-  voltage_phase_b: ['measure_voltage.b', (v) => Number(v)],
-  power_c: ['measure_power.c', (v) => Number(v)],
-  power_phase_c: ['measure_power.c', (v) => Number(v)],
-  current_c: ['measure_current.c', (v) => Number(v)],
-  current_phase_c: ['measure_current.c', (v) => Number(v)],
-  voltage_c: ['measure_voltage.c', (v) => Number(v)],
-  voltage_phase_c: ['measure_voltage.c', (v) => Number(v)],
+  valve_state: ['valve_state', toNumber, (v) => ({ valve_state: Number(v) * 100 })],
+  target_distance: num('target_distance'),
+  wind_speed: num('measure_wind_strength'),
+  wind_direction: num('measure_wind_angle'),
+  gust_speed: num('measure_gust_strength'),
+  uv_index: num('measure_ultraviolet'),
+  precipitation: num('measure_rain'),
+  rain_rate: num('measure_rain_intensity'),
+  ac_frequency: num('measure_frequency'),
+  produced_energy: num('meter_power.exported'),
+  current_temperature: num('measure_temperature'), // air conditioner adapters
+  outdoor_temperature: num('measure_temperature.outdoor'),
+  pi_heating_demand: num('measure_heating_demand'),
+  unoccupied_heating_setpoint: settableNum('target_temperature.unoccupied'),
+  occupied_cooling_setpoint: settableNum('target_temperature.cooling'),
+  ...series(range(1, 8), (i) => [[`temperature_${i}`, num(`measure_temperature.${i}`)]]),
+  ...series(['a', 'b', 'c'], (phase) => ['power', 'current', 'voltage'].flatMap((quantity): [string, CapabilityMapEntry][] => [
+    [`${quantity}_${phase}`, num(`measure_${quantity}.${phase}`)],
+    [`${quantity}_phase_${phase}`, num(`measure_${quantity}.${phase}`)],
+  ])),
 
   // Color light related number capabilities
-  brightness: ['dim', (v) => Number(v) / 254, (v) => ({ brightness: Number(v) * 254 })],
-  brightness_11: ['dim.11', (v) => Number(v) / 254, (v) => ({ brightness_11: Number(v) * 254 })],
-  brightness_l1: ['dim.l1', (v) => Number(v) / 254, (v) => ({ brightness_l1: Number(v) * 254 })],
-  brightness_l2: ['dim.l2', (v) => Number(v) / 254, (v) => ({ brightness_l2: Number(v) * 254 })],
-  color_temp: ['light_temperature', (v) => (Number(v) - 153) / 347, (v) => ({ color_temp: 153 + Number(v) * 347 })],
+  brightness: brightness('dim'),
+  brightness_11: brightness('dim.11'),
+  brightness_l1: brightness('dim.l1'),
+  brightness_l2: brightness('dim.l2'),
+  color_temp: colorTemp('light_temperature'),
   // Main panel of lights with a separate white and color light, such as the Aqara T1M ceiling light
-  brightness_white: ['dim', (v) => Number(v) / 254, (v) => ({ brightness_white: Number(v) * 254 })],
-  color_temp_white: ['light_temperature', (v) => (Number(v) - 153) / 347, (v) => ({ color_temp_white: 153 + Number(v) * 347 })],
-  color_temp_11: ['light_temperature.11', (v) => (Number(v) - 153) / 347, (v) => ({ color_temp_11: 153 + Number(v) * 347 })],
+  brightness_white: brightness('dim'),
+  color_temp_white: colorTemp('light_temperature'),
+  color_temp_11: colorTemp('light_temperature.11'),
   color: (expose) => {
     const isColorTemp = expose.name && expose.name.includes('color_temp');
     const hasTrueColor = expose.name === 'color_hs' || expose.name === 'color_xy'
@@ -212,9 +240,9 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   },
 
   // Air Quality capabilities
-  voc: ['measure_tvoc', (v) => Number(v)],
-  voc_index: ['measure_tvoc_index', (v) => Number(v)],
-  aqi: ['measure_aqi', (v) => Number(v)],
+  voc: num('measure_tvoc'),
+  voc_index: num('measure_tvoc_index'),
+  aqi: num('measure_aqi'),
 
   // Standard Homey Boolean capabilities
   // handle different Z2M state scenario's
@@ -242,276 +270,126 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
     if (expose.type === 'enum' && !expose.values?.includes('ON')) return null;
     return ['onoff', (v) => v === 'ON', (v) => ({ state: v ? 'ON' : 'OFF' })];
   },
-  state_white: ['onoff', (v) => v === 'ON', (v) => ({ state_white: v ? 'ON' : 'OFF' })],
-  state_11: ['onoff.11', (v) => v === 'ON', (v) => ({ state_11: v ? 'ON' : 'OFF' })],
-  state_l1: ['onoff.l1', (v) => v === 'ON', (v) => ({ state_l1: v ? 'ON' : 'OFF' })],
-  state_l2: ['onoff.l2', (v) => v === 'ON', (v) => ({ state_l2: v ? 'ON' : 'OFF' })],
-  state_l3: ['onoff.l3', (v) => v === 'ON', (v) => ({ state_l3: v ? 'ON' : 'OFF' })],
-  state_l4: ['onoff.l4', (v) => v === 'ON', (v) => ({ state_l4: v ? 'ON' : 'OFF' })],
-  state_left: ['onoff.left', (v) => v === 'ON', (v) => ({ state_left: v ? 'ON' : 'OFF' })],
-  state_center: ['onoff.center', (v) => v === 'ON', (v) => ({ state_center: v ? 'ON' : 'OFF' })],
-  state_right: ['onoff.right', (v) => v === 'ON', (v) => ({ state_right: v ? 'ON' : 'OFF' })],
-  state_top: ['onoff.top', (v) => v === 'ON', (v) => ({ state_top: v ? 'ON' : 'OFF' })],
-  state_bottom: ['onoff.bottom', (v) => v === 'ON', (v) => ({ state_bottom: v ? 'ON' : 'OFF' })],
-  state_center_left: ['onoff.center_left', (v) => v === 'ON', (v) => ({ state_center_left: v ? 'ON' : 'OFF' })],
-  state_l5: binaryEntry('onoff.l5'),
-  state_l6: binaryEntry('onoff.l6'),
-  state_l7: binaryEntry('onoff.l7'),
-  state_l8: binaryEntry('onoff.l8'),
-  state_l9: binaryEntry('onoff.l9'),
-  state_1: binaryEntry('onoff.1'),
-  state_2: binaryEntry('onoff.2'),
-  state_3: binaryEntry('onoff.3'),
-  state_4: binaryEntry('onoff.4'),
-  state_5: binaryEntry('onoff.5'),
-  state_6: binaryEntry('onoff.6'),
-  state_7: binaryEntry('onoff.7'),
-  state_8: binaryEntry('onoff.8'),
+  state_white: onOff('onoff'),
+  ...series(['11', 'l1', 'l2', 'l3', 'l4', 'left', 'center', 'right', 'top', 'bottom', 'center_left', 'center_right'],
+    (channel) => [[`state_${channel}`, onOff(`onoff.${channel}`)]]),
+  ...series(['l5', 'l6', 'l7', 'l8', 'l9', ...range(1, 8)], (channel) => [[`state_${channel}`, binaryEntry(`onoff.${channel}`)]]),
   eco_mode: binaryEntry('onoff.eco'),
   window_open: binaryEntry('alarm_generic.open_window', false),
-  state_center_right: ['onoff.center_right', (v) => v === 'ON', (v) => ({ state_center_right: v ? 'ON' : 'OFF' })],
-  backlight_mode: ['onoff.backlight', (v) => v === 'ON', (v) => ({ backlight_mode: v ? 'ON' : 'OFF' })],
-  indicator: ['onoff.indicator', (v) => v === 'ON', (v) => ({ indicator: v ? 'ON' : 'OFF' })], // TuYa ZG-204ZM presence sensor
-  heartbeat: ['onoff.heartbeat', (v) => v === 'ON', (v) => ({ heartbeat: v ? 'ON' : 'OFF' })], // Bosch TwinGuard
-  pre_alarm: ['onoff.pre_alarm', (v) => v === 'ON', (v) => ({ pre_alarm: v ? 'ON' : 'OFF' })], // Bosch TwinGuard
-  self_test: ['onoff.self_test', (v) => v === 'ON', (v) => ({ self_test: v ? 'ON' : 'OFF' })], // Bosch TwinGuard
+  backlight_mode: onOff('onoff.backlight'),
+  indicator: onOff('onoff.indicator'), // TuYa ZG-204ZM presence sensor
+  heartbeat: onOff('onoff.heartbeat'), // Bosch TwinGuard
+  pre_alarm: onOff('onoff.pre_alarm'), // Bosch TwinGuard
+  self_test: onOff('onoff.self_test'), // Bosch TwinGuard
   open_window: ['alarm_generic.open_window', (v) => v === 'ON'],
-  identify: ['button.identify', (v) => v === 'NEVER_PUBLISHED', (v) => ({ identify: v ? 'identify' : 'identify' })],
-  thermostat_mode: ['onoff.thermostat_mode', (v) => v === 'ON', (v) => ({ thermostat_mode: v ? 'ON' : 'OFF' })],
+  identify: ['button.identify', (v) => v === 'NEVER_PUBLISHED', () => ({ identify: 'identify' })],
+  thermostat_mode: onOff('onoff.thermostat_mode'),
 
-  device_fault: ['alarm_problem', (v) => v],
-  vibration: ['alarm_vibration', (v) => v],
-  gas: ['alarm_gas', (v) => v],
-  occupancy: ['alarm_occupancy', (v) => v],
-  mmwave_area1_occupancy: ['alarm_occupancy.area1', (v) => v],
-  mmwave_area2_occupancy: ['alarm_occupancy.area2', (v) => v],
-  mmwave_area3_occupancy: ['alarm_occupancy.area3', (v) => v],
-  mmwave_area4_occupancy: ['alarm_occupancy.area4', (v) => v],
-  presence: ['alarm_presence', (v) => v],
-  pir_detection: ['alarm_motion', (v) => v],
+  device_fault: plain('alarm_problem'),
+  vibration: plain('alarm_vibration'),
+  gas: plain('alarm_gas'),
+  occupancy: plain('alarm_occupancy'),
+  ...series(range(1, 4), (i) => [[`mmwave_area${i}_occupancy`, plain(`alarm_occupancy.area${i}`)]]),
+  presence: plain('alarm_presence'),
+  pir_detection: plain('alarm_motion'),
   contact: ['alarm_contact', (v) => !v],
-  carbon_monoxide: ['alarm_co', (v) => v],
-  tamper: ['alarm_tamper', (v) => v],
-  smoke: ['alarm_smoke', (v) => v],
-  water_leak: ['alarm_water', (v) => v],
-  rain: ['alarm_water.rain', (v) => v],
-  rain_status: ['alarm_rain', (v) => v],
+  carbon_monoxide: plain('alarm_co'),
+  tamper: plain('alarm_tamper'),
+  smoke: plain('alarm_smoke'),
+  water_leak: plain('alarm_water'),
+  rain: plain('alarm_water.rain'),
+  rain_status: plain('alarm_rain'),
   water_warning: ['alarm_water.warning', (v) => v === 'alarm'],
-  battery_low: ['alarm_battery', (v) => v],
-  lock: ['locked', (v) => v, (v) => ({ lock: v ? 'LOCK' : 'UNLOCK' })],
-  child_lock: ['locked.child', (v) => v === 'LOCK', (v) => ({ child_lock: v ? 'LOCK' : 'UNLOCK' })],
-  hooks_lock: ['locked.hooks', (v) => v === 'LOCK', (v) => ({ hooks_lock: v ? 'LOCK' : 'UNLOCK' })],
+  battery_low: plain('alarm_battery'),
+  lock: ['locked', asIs, (v) => ({ lock: v ? 'LOCK' : 'UNLOCK' })],
+  child_lock: lock('locked.child'),
+  hooks_lock: lock('locked.hooks'),
   hand_open: ['locked.hand_open', (v) => v === 'OFF', (v) => ({ hand_open: v ? 'OFF' : 'ON' })], // Aqara Curtain driver E1
-  garage_door_contact: ['garagedoor_closed', (v) => v],
+  garage_door_contact: plain('garagedoor_closed'),
 
   // Custom number capabilities
-  linkquality: ['measure_linkquality', (v) => Number(v)],
-  strength: ['meter_strength', (v) => Number(v)],
-  angle_x: ['meter_angle_x', (v) => Number(v)],
-  angle_y: ['meter_angle_y', (v) => Number(v)],
-  angle_z: ['meter_angle_z', (v) => Number(v)],
-  x_axis: ['meter_axis_x', (v) => Number(v)],
-  y_axis: ['meter_axis_y', (v) => Number(v)],
-  z_axis: ['meter_axis_z', (v) => Number(v)],
-  action_group: ['action_group', (v) => Number(v)],
-  action_level: ['action_level', (v) => Number(v)],
+  linkquality: num('measure_linkquality'),
+  strength: num('meter_strength'),
+  ...series(['x', 'y', 'z'], (axis) => [[`angle_${axis}`, num(`meter_angle_${axis}`)], [`${axis}_axis`, num(`meter_axis_${axis}`)]]),
+  action_group: num('action_group'),
+  action_level: num('action_level'),
   // Raw Z2M value; scale differs per fromZigbee converter (transtime or transtime/100), so no fixed unit here
-  action_transition_time: ['action_transition_time', (v) => Number(v)],
+  action_transition_time: num('action_transition_time'),
 
   // Custom string capabilities
-  action: ['action', (v) => (v || '').toString()],
-  last_seen: ['last_seen', (v, state, device) => {
-    if (!v) return '';
-    const parsedValue = (typeof v === 'string' && /^\d+$/.test(v)) ? Number(v) : v;
-    const date = new Date(parsedValue);
-    if (Number.isNaN(date.getTime())) return v.toString();
-
-    let timeZone = 'UTC';
-    try {
-      if (device?.homey?.clock) {
-        timeZone = device.homey.clock.getTimezone() || 'UTC';
-      }
-    } catch {
-      // fallback to UTC
-    }
-
-    try {
-      const formatter = new Intl.DateTimeFormat('en-GB', {
-        timeZone,
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      });
-
-      const parts = formatter.formatToParts(date);
-      const dd = parts.find((p) => p.type === 'day')?.value || '00';
-      const mm = parts.find((p) => p.type === 'month')?.value || '00';
-      const hh = parts.find((p) => p.type === 'hour')?.value || '00';
-      const min = parts.find((p) => p.type === 'minute')?.value || '00';
-
-      return `${dd}-${mm} ${hh}:${min}`;
-    } catch {
-      // Fallback if Intl.DateTimeFormat fails
-      const day = date.getDate().toString().padStart(2, '0');
-      const month = (date.getMonth() + 1).toString().padStart(2, '0');
-      const hours = date.getHours().toString().padStart(2, '0');
-      const minutes = date.getMinutes().toString().padStart(2, '0');
-      return `${day}-${month} ${hours}:${minutes}`;
-    }
-  }],
-  running_state: ['running_state', (v) => (v || '').toString()],
-  motion_state: ['motion_state', (v) => (v || '').toString()],
-  siren_state: ['siren_state', (v) => (v || '').toString()],
-  weather_condition: ['weather_condition', (v) => (v || '').toString()],
+  action: text('action'),
+  last_seen: ['last_seen', lastSeen],
+  running_state: text('running_state'),
+  motion_state: text('motion_state'),
+  siren_state: text('siren_state'),
+  weather_condition: text('weather_condition'),
 
   // Custom settable ENUM capabilities
-  battery_state: ['battery_state', (v) => v],
-  preset: ['preset', (v) => v, (v) => ({ preset: v })], // ["auto", "manual", "holiday"]
-  power_on_behavior: ['power_on_behavior', (v) => v, (v) => ({ power_on_behavior: v })], // [off, on, toggle, previous]
-  power_on_behavior_11: ['power_on_behavior.11', (v) => v, (v) => ({ power_on_behavior_11: v })], // [off, on, toggle, previous]
-  color_power_on_behavior: ['color_power_on_behavior', (v) => v, (v) => ({ color_power_on_behavior: v })], // [initial, previous, cutomized]
-  power_outage_memory: ['power_outage_memory', (v) => v, (v) => ({ power_outage_memory: v })], // [off, on, restore]
-  indicator_mode: ['indicator_mode', (v) => v, (v) => ({ indicator_mode: v })], // [off, off/on, on/off, on]
-  switch_type: ['switch_type', (v) => v, (v) => ({ switch_type: v })], // [toggle, state, momentary]
-  switch_type_l1: ['switch_type.l1', (v) => v, (v) => ({ switch_type_l1: v })], // [toggle, state, momentary]
-  switch_type_l2: ['switch_type.l2', (v) => v, (v) => ({ switch_type_l2: v })], // [toggle, state, momentary]
-  switch_type_left: ['switch_type.left', (v) => v, (v) => ({ switch_type_left: v })], // [toggle, state, momentary]
-  switch_type_center: ['switch_type.center', (v) => v, (v) => ({ switch_type_center: v })], // [toggle, state, momentary]
-  switch_type_right: ['switch_type.right', (v) => v, (v) => ({ switch_type_right: v })], // [toggle, state, momentary]
-  switch_type_top: ['switch_type.top', (v) => v, (v) => ({ switch_type_top: v })], // [toggle, state, momentary]
-  switch_type_bottom: ['switch_type.bottom', (v) => v, (v) => ({ switch_type_bottom: v })], // [toggle, state, momentary]
-  switch_type_center_left: ['switch_type.center_left', (v) => v, (v) => ({ switch_type_center_left: v })], // [toggle, state, momentary]
-  switch_type_center_right: ['switch_type.center_right', (v) => v, (v) => ({ switch_type_center_right: v })], // [toggle, state, momentary]
-  system_mode: ['system_mode', (v) => v, (v) => ({ system_mode: v })], // thermostats
-  fan_mode: ['fan_mode', (v) => v, (v) => ({ fan_mode: v })],
-  sensor: ['sensor', (v) => v, (v) => ({ sensor: v })], // ["IN", "AL", "OU"]  // thermostats and mmWave presence
-  effect: ['effect', (v) => v, (v) => ({ effect: v })], // [blink, breathe, okay, channel_change, finish_effect, stop_effect]
-  effect_11: ['effect.11', (v) => v, (v) => ({ effect_11: v })], // [blink, breathe, okay, channel_change, finish_effect, stop_effect]
-  alarm: ['alarm_sound', (v) => v, (v) => ({ alarm: v })], // [stop, pre_alarm, fire, burglar]
-  sensitivity: ['sensitivity', (v) => v, (v) => ({ sensitivity: v })], // [low, medium, high]
-  motion_sensitivity: ['sensitivity.motion', (v) => v, (v) => ({ motion_sensitivity: v })], // [low, medium, high]
-  pilot_wire_mode: ['pilot_wire_mode', (v) => v, (v) => ({ pilot_wire_mode: v })], // [comfort, eco, frost_protection, off, comfort_-1, comfort_-2]
+  battery_state: plain('battery_state'),
+  preset: settableEnum('preset'), // ["auto", "manual", "holiday"]
+  power_on_behavior: settableEnum('power_on_behavior'), // [off, on, toggle, previous]
+  power_on_behavior_11: settableEnum('power_on_behavior.11'),
+  color_power_on_behavior: settableEnum('color_power_on_behavior'), // [initial, previous, cutomized]
+  power_outage_memory: settableEnum('power_outage_memory'), // [off, on, restore]
+  indicator_mode: settableEnum('indicator_mode'), // [off, off/on, on/off, on]
+  switch_type: settableEnum('switch_type'), // [toggle, state, momentary]
+  ...series(['l1', 'l2', 'left', 'center', 'right', 'top', 'bottom', 'center_left', 'center_right'],
+    (channel) => [[`switch_type_${channel}`, settableEnum(`switch_type.${channel}`)]]),
+  system_mode: settableEnum('system_mode'), // thermostats
+  fan_mode: settableEnum('fan_mode'),
+  sensor: settableEnum('sensor'), // ["IN", "AL", "OU"]  // thermostats and mmWave presence
+  effect: settableEnum('effect'), // [blink, breathe, okay, channel_change, finish_effect, stop_effect]
+  effect_11: settableEnum('effect.11'),
+  alarm: settableEnum('alarm_sound'), // [stop, pre_alarm, fire, burglar]
+  sensitivity: settableEnum('sensitivity'), // [low, medium, high]
+  motion_sensitivity: settableEnum('sensitivity.motion'),
+  pilot_wire_mode: settableEnum('pilot_wire_mode'), // [comfort, eco, frost_protection, off, comfort_-1, comfort_-2]
   // a read only one falls back to the generic status
-  mode: (expose) => (expose.access & 2 ? ['mode', (v) => v, (v) => ({ mode: v })] : null), // e.g. airco [heat, cool, auto, dry, fan_only]
-  programming_operation_mode: (expose) => (expose.access & 2
-    ? ['programming_operation_mode', (v) => v, (v) => ({ programming_operation_mode: v })] : null), // [setpoint, schedule, eco]
+  mode: (expose) => (expose.access & 2 ? settableEnum('mode')(expose) : null), // e.g. airco [heat, cool, auto, dry, fan_only]
+  programming_operation_mode: (expose) => (expose.access & 2 ? settableEnum('programming_operation_mode')(expose) : null), // [setpoint, schedule, eco]
   // Energy meters such as the LiXee ZLinky (#81)
-  current_summ_delivered: ['meter_power', (v) => Number(v)],
-  current_summ_received: ['meter_power.exported', (v) => Number(v)],
-  current_tier1_summ_delivered: ['meter_power.tier1', (v) => Number(v)],
-  current_tier2_summ_delivered: ['meter_power.tier2', (v) => Number(v)],
-  current_tier3_summ_delivered: ['meter_power.tier3', (v) => Number(v)],
-  current_tier4_summ_delivered: ['meter_power.tier4', (v) => Number(v)],
-  current_tier5_summ_delivered: ['meter_power.tier5', (v) => Number(v)],
-  current_tier6_summ_delivered: ['meter_power.tier6', (v) => Number(v)],
-  current_tier7_summ_delivered: ['meter_power.tier7', (v) => Number(v)],
-  current_tier8_summ_delivered: ['meter_power.tier8', (v) => Number(v)],
-  current_tier9_summ_delivered: ['meter_power.tier9', (v) => Number(v)],
-  current_tier10_summ_delivered: ['meter_power.tier10', (v) => Number(v)],
-  active_power: ['measure_power', (v) => Number(v)],
-  active_power_ph_b: ['measure_power.b', (v) => Number(v)],
-  active_power_ph_c: ['measure_power.c', (v) => Number(v)],
-  rms_voltage: ['measure_voltage', (v) => Number(v)],
-  rms_voltage_ph_b: ['measure_voltage.b', (v) => Number(v)],
-  rms_voltage_ph_c: ['measure_voltage.c', (v) => Number(v)],
-  rms_current: ['measure_current', (v) => Number(v)],
-  rms_current_ph_b: ['measure_current.b', (v) => Number(v)],
-  rms_current_ph_c: ['measure_current.c', (v) => Number(v)],
-  apparent_power: ['measure_apparent_power', (v) => Number(v)],
-  apparent_power_ph_b: ['measure_apparent_power.b', (v) => Number(v)],
-  apparent_power_ph_c: ['measure_apparent_power.c', (v) => Number(v)],
-  total_apparent_power: ['measure_apparent_power.total', (v) => Number(v)],
-  power_factor: ['measure_power_factor', (v) => Number(v)],
-  power_l1: ['measure_power.l1', (v) => Number(v)],
-  energy_l1: ['meter_power.l1', (v) => Number(v)],
-  voltage_l1: ['measure_voltage.l1', (v) => Number(v)],
-  current_l1: ['measure_current.l1', (v) => Number(v)],
-  power_l2: ['measure_power.l2', (v) => Number(v)],
-  energy_l2: ['meter_power.l2', (v) => Number(v)],
-  voltage_l2: ['measure_voltage.l2', (v) => Number(v)],
-  current_l2: ['measure_current.l2', (v) => Number(v)],
-  power_l3: ['measure_power.l3', (v) => Number(v)],
-  energy_l3: ['meter_power.l3', (v) => Number(v)],
-  voltage_l3: ['measure_voltage.l3', (v) => Number(v)],
-  current_l3: ['measure_current.l3', (v) => Number(v)],
-  temperature_l1: ['measure_temperature.l1', (v) => Number(v)],
-  temperature_l2: ['measure_temperature.l2', (v) => Number(v)],
-  temperature_l3: ['measure_temperature.l3', (v) => Number(v)],
-  temperature_l4: ['measure_temperature.l4', (v) => Number(v)],
-  temperature_l5: ['measure_temperature.l5', (v) => Number(v)],
-  temperature_l6: ['measure_temperature.l6', (v) => Number(v)],
-  temperature_l7: ['measure_temperature.l7', (v) => Number(v)],
-  temperature_l8: ['measure_temperature.l8', (v) => Number(v)],
-  temperature_l9: ['measure_temperature.l9', (v) => Number(v)],
-  temperature_l10: ['measure_temperature.l10', (v) => Number(v)],
-  temperature_l11: ['measure_temperature.l11', (v) => Number(v)],
-  temperature_l12: ['measure_temperature.l12', (v) => Number(v)],
-  temperature_l13: ['measure_temperature.l13', (v) => Number(v)],
-  temperature_l14: ['measure_temperature.l14', (v) => Number(v)],
-  temperature_l15: ['measure_temperature.l15', (v) => Number(v)],
-  local_temperature_l1: ['measure_temperature.l1', (v) => Number(v)],
-  local_temperature_l2: ['measure_temperature.l2', (v) => Number(v)],
-  local_temperature_l3: ['measure_temperature.l3', (v) => Number(v)],
-  local_temperature_l4: ['measure_temperature.l4', (v) => Number(v)],
-  local_temperature_l5: ['measure_temperature.l5', (v) => Number(v)],
-  local_temperature_l6: ['measure_temperature.l6', (v) => Number(v)],
-  local_temperature_l7: ['measure_temperature.l7', (v) => Number(v)],
-  local_temperature_l8: ['measure_temperature.l8', (v) => Number(v)],
-  local_temperature_l9: ['measure_temperature.l9', (v) => Number(v)],
-  local_temperature_l10: ['measure_temperature.l10', (v) => Number(v)],
-  local_temperature_l11: ['measure_temperature.l11', (v) => Number(v)],
-  local_temperature_l12: ['measure_temperature.l12', (v) => Number(v)],
-  local_temperature_l13: ['measure_temperature.l13', (v) => Number(v)],
-  local_temperature_l14: ['measure_temperature.l14', (v) => Number(v)],
-  local_temperature_l15: ['measure_temperature.l15', (v) => Number(v)],
-  humidity_0: ['measure_humidity.0', (v) => Number(v)],
-  humidity_1: ['measure_humidity.1', (v) => Number(v)],
-  humidity_2: ['measure_humidity.2', (v) => Number(v)],
-  humidity_3: ['measure_humidity.3', (v) => Number(v)],
-  humidity_4: ['measure_humidity.4', (v) => Number(v)],
-  humidity_5: ['measure_humidity.5', (v) => Number(v)],
-  humidity_6: ['measure_humidity.6', (v) => Number(v)],
-  humidity_7: ['measure_humidity.7', (v) => Number(v)],
-  humidity_8: ['measure_humidity.8', (v) => Number(v)],
-  humidity_9: ['measure_humidity.9', (v) => Number(v)],
-  humidity_10: ['measure_humidity.10', (v) => Number(v)],
-  humidity_11: ['measure_humidity.11', (v) => Number(v)],
-  humidity_12: ['measure_humidity.12', (v) => Number(v)],
-  humidity_13: ['measure_humidity.13', (v) => Number(v)],
-  humidity_14: ['measure_humidity.14', (v) => Number(v)],
-  humidity_15: ['measure_humidity.15', (v) => Number(v)],
-  humidity_l1: ['measure_humidity.l1', (v) => Number(v)],
-  humidity_l2: ['measure_humidity.l2', (v) => Number(v)],
-  humidity_l3: ['measure_humidity.l3', (v) => Number(v)],
-  humidity_l4: ['measure_humidity.l4', (v) => Number(v)],
-  humidity_l5: ['measure_humidity.l5', (v) => Number(v)],
-  humidity_l6: ['measure_humidity.l6', (v) => Number(v)],
-  illuminance_2: ['measure_luminance.2', (v) => Number(v)],
-  illuminance_3: ['measure_luminance.3', (v) => Number(v)],
-  illuminance_l1: ['measure_luminance.l1', (v) => Number(v)],
-  pressure_1: ['measure_pressure.1', (v) => Number(v)],
-  pressure_2: ['measure_pressure.2', (v) => Number(v)],
-  pressure_l1: ['measure_pressure.l1', (v) => Number(v)],
-  occupancy_1: binaryEntry('alarm_occupancy.area1', false),
-  occupancy_2: binaryEntry('alarm_occupancy.area2', false),
-  occupancy_3: binaryEntry('alarm_occupancy.area3', false),
-  occupancy_4: binaryEntry('alarm_occupancy.area4', false),
-  occupancy_5: binaryEntry('alarm_occupancy.area5', false),
-  occupancy_6: binaryEntry('alarm_occupancy.area6', false),
-  occupancy_7: binaryEntry('alarm_occupancy.area7', false),
-  occupancy_8: binaryEntry('alarm_occupancy.area8', false),
-  occupancy_9: binaryEntry('alarm_occupancy.area9', false),
-  occupancy_10: binaryEntry('alarm_occupancy.area10', false),
-  dew_point: ['measure_temperature.dew_point', (v) => Number(v)],
-  pm1: ['measure_pm1', (v) => Number(v)],
-  noise: (exp) => (exp.type === 'numeric' ? ['measure_noise', (v) => Number(v)] : null),
+  current_summ_delivered: num('meter_power'),
+  current_summ_received: num('meter_power.exported'),
+  ...series(range(1, 10), (i) => [[`current_tier${i}_summ_delivered`, num(`meter_power.tier${i}`)]]),
+  active_power: num('measure_power'),
+  rms_voltage: num('measure_voltage'),
+  rms_current: num('measure_current'),
+  apparent_power: num('measure_apparent_power'),
+  ...series(['b', 'c'], (phase) => [
+    [`active_power_ph_${phase}`, num(`measure_power.${phase}`)],
+    [`rms_voltage_ph_${phase}`, num(`measure_voltage.${phase}`)],
+    [`rms_current_ph_${phase}`, num(`measure_current.${phase}`)],
+    [`apparent_power_ph_${phase}`, num(`measure_apparent_power.${phase}`)],
+  ]),
+  total_apparent_power: num('measure_apparent_power.total'),
+  power_factor: num('measure_power_factor'),
+  ...series(range(1, 3), (i) => [
+    [`power_l${i}`, num(`measure_power.l${i}`)],
+    [`energy_l${i}`, num(`meter_power.l${i}`)],
+    [`voltage_l${i}`, num(`measure_voltage.l${i}`)],
+    [`current_l${i}`, num(`measure_current.l${i}`)],
+  ]),
+  ...series(range(1, 15), (i) => [
+    [`temperature_l${i}`, num(`measure_temperature.l${i}`)],
+    [`local_temperature_l${i}`, num(`measure_temperature.l${i}`)],
+  ]),
+  ...series(range(0, 15), (i) => [[`humidity_${i}`, num(`measure_humidity.${i}`)]]),
+  ...series(range(1, 6), (i) => [[`humidity_l${i}`, num(`measure_humidity.l${i}`)]]),
+  illuminance_2: num('measure_luminance.2'),
+  illuminance_3: num('measure_luminance.3'),
+  illuminance_l1: num('measure_luminance.l1'),
+  pressure_1: num('measure_pressure.1'),
+  pressure_2: num('measure_pressure.2'),
+  pressure_l1: num('measure_pressure.l1'),
+  ...series(range(1, 10), (i) => [[`occupancy_${i}`, binaryEntry(`alarm_occupancy.area${i}`, false)]]),
+  dew_point: num('measure_temperature.dew_point'),
+  pm1: num('measure_pm1'),
+  noise: (exp) => (exp.type === 'numeric' ? num('measure_noise') : null),
   // Homey's air quality capabilities are in µg/m³, the unit shown follows Z2M
-  formaldehyde: ['measure_ch2o', (v) => Number(v)],
-  ozone: ['measure_o3', (v) => Number(v)],
-  nox_index: ['measure_nox', (v) => Number(v)],
-  vpd: ['measure_vpd', (v) => Number(v)],
+  formaldehyde: num('measure_ch2o'),
+  ozone: num('measure_o3'),
+  nox_index: num('measure_nox'),
+  vpd: num('measure_vpd'),
 };
 
 // Z2M marks settings with category 'config'. Those are set in the Zigbee2MQTT frontend and get no
@@ -545,6 +423,30 @@ const propertyAddMap: { [model: string]: zigbeeHerdsmanConverter.Expose[] } = {
 /* Enums without a manual mapping
 /*------------------------------------------------------------------------*/
 
+// A Z2M name as a title, e.g. 'power_on_behavior' to 'Power on behavior'
+export const humanize = (name: string) => name.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+const capabilitySuffix = (property: string) => property.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+
+// Collects an item per property from all exposes and their features, the features first. Features
+// of a composite or list are skipped: they are sent inside their parent.
+function collectFromExposes<T extends { property: string }>(
+  device: Z2MDevice,
+  make: (expose: zigbeeHerdsmanConverter.Expose, parentType?: string) => T | null,
+): T[] {
+  const items: T[] = [];
+  const visit = (expose: zigbeeHerdsmanConverter.Expose, parentType?: string) => {
+    if (expose.type !== 'composite' && expose.type !== 'list') {
+      expose.features?.forEach((feature) => visit(feature, expose.type));
+    }
+    if (items.some((item) => item.property === expose.property)) return;
+    const item = make(expose, parentType);
+    if (item) items.push(item);
+  };
+  device.definition?.exposes?.forEach((expose) => visit(expose));
+  return items;
+}
+
 export interface FlowEnum {
   property: string;
   label: string;
@@ -567,23 +469,17 @@ function isFlowEnum(expose: zigbeeHerdsmanConverter.Expose, parentType?: string)
  * The enums of a device for the generic flow cards, manually mapped ones included.
  */
 export function flowEnums(device: Z2MDevice): FlowEnum[] {
-  const enums: FlowEnum[] = [];
-  const add = (expose: zigbeeHerdsmanConverter.Expose, parentType?: string) => {
-    if (expose.type !== 'composite' && expose.type !== 'list') {
-      expose.features?.forEach((feature) => add(feature, expose.type));
-    }
-    if (!isFlowEnum(expose, parentType) || enums.some((e) => e.property === expose.property)) return;
+  return collectFromExposes(device, (expose, parentType) => {
+    if (!isFlowEnum(expose, parentType)) return null;
     const exp = expose as any;
-    enums.push({
+    return {
       property: exp.property,
-      label: exp.label || exp.name.replace(/_/g, ' ').replace(/^./, (c: string) => c.toUpperCase()),
+      label: exp.label || humanize(exp.name),
       values: exp.values,
       readable: (exp.access & 1) === 1,
       settable: (exp.access & 2) === 2,
-    });
-  };
-  device.definition?.exposes?.forEach((expose) => add(expose));
-  return enums;
+    };
+  });
 }
 
 // Readable enums without a manual mapping. 'off' plus one other value is a switch; any other
@@ -591,7 +487,7 @@ export function flowEnums(device: Z2MDevice): FlowEnum[] {
 function genericEnumEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): CapabilityMapEntry | null {
   if (!isFlowEnum(expose, parentType) || !(expose.access & 1)) return null;
   const { property, values } = expose as zigbeeHerdsmanConverter.Enum & { property: string };
-  const suffix = property.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+  const suffix = capabilitySuffix(property);
   if (!(expose.access & 2)) {
     return [`enum_state.${suffix}`, (v) => (v === undefined || v === null ? null : String(v))];
   }
@@ -702,8 +598,6 @@ function isFlowValue(expose: zigbeeHerdsmanConverter.Expose, parentType?: string
     && !genericSkipList.some((pattern) => pattern.test(exp.property.toLowerCase()));
 }
 
-const capabilitySuffix = (property: string) => property.toLowerCase().replace(/[^a-z0-9_]/g, '_');
-
 // Read only values without a manual mapping. A setting is settable, so it only gets the flow cards.
 function genericValueEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): CapabilityMapEntry | null {
   if (!isFlowValue(expose, parentType) || !(expose.access & 1) || (expose.access & 2)) return null;
@@ -740,16 +634,12 @@ export interface FlowValue {
  * The numbers, on/offs and texts of a device for the generic flow cards, manually mapped ones included.
  */
 export function flowValues(device: Z2MDevice): FlowValue[] {
-  const values: FlowValue[] = [];
-  const add = (expose: zigbeeHerdsmanConverter.Expose, parentType?: string) => {
-    if (expose.type !== 'composite' && expose.type !== 'list') {
-      expose.features?.forEach((feature) => add(feature, expose.type));
-    }
-    if (!isFlowValue(expose, parentType) || values.some((v) => v.property === expose.property)) return;
+  return collectFromExposes(device, (expose, parentType) => {
+    if (!isFlowValue(expose, parentType)) return null;
     const exp = expose as any;
-    values.push({
+    return {
       property: exp.property,
-      label: exp.label || exp.name.replace(/_/g, ' ').replace(/^./, (c: string) => c.toUpperCase()),
+      label: exp.label || humanize(exp.name),
       type: exp.type,
       unit: exp.unit,
       min: exp.value_min,
@@ -758,10 +648,8 @@ export function flowValues(device: Z2MDevice): FlowValue[] {
       valueOff: exp.value_off,
       readable: (exp.access & 1) === 1,
       settable: (exp.access & 2) === 2,
-    });
-  };
-  device.definition?.exposes?.forEach((expose) => add(expose));
-  return values;
+    };
+  });
 }
 
 // A manual mapping always wins over the generic one
@@ -787,15 +675,7 @@ export function isGenericMapping(z2mProperty: string, expose: zigbeeHerdsmanConv
 /*------------------------------------------------------------------------*/
 
 function getDeviceModel(device: Z2MDevice): string {
-  // Look in definition.model
-  if (device.definition?.model) {
-    return device.definition.model.trim().toUpperCase();
-  }
-  // Try model_id
-  if (device.model_id) {
-    return device.model_id.trim().toUpperCase();
-  }
-  return '';
+  return (device.definition?.model || device.model_id || '').trim().toUpperCase();
 }
 
 // Homey capabilities with a fixed unit. A Z2M value in another unit is converted to it.
@@ -984,14 +864,17 @@ export function deviceEnumValues(
   if (!deviceValueCapabilities.includes(capability.split('.')[0])) return undefined;
   return values.map((value) => {
     const id = String(value);
-    const title = manifestValues.find((v) => v.id === id)?.title
-      ?? { en: id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) };
+    const title = manifestValues.find((v) => v.id === id)?.title ?? { en: humanize(id) };
     return { id, title };
   });
 }
 
 export function isPropertySupported(z2mProperty: string): boolean {
   return z2mProperty in capabilityMap;
+}
+
+export function supportedProperties(): string[] {
+  return Object.keys(capabilityMap);
 }
 
 export interface MapCapabilitiesOptions {
@@ -1057,46 +940,28 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
     };
   };
 
-  // Collect all exposes from device definition
-  let exposes: zigbeeHerdsmanConverter.Expose[] = [];
-  if (device.definition?.exposes) {
-    exposes = [...device.definition.exposes];
-  }
+  const exposes = [...(device.definition?.exposes || []), ...addProperties];
+  const isMissing = (property: string) => !exposes.some((e) => e.property === property);
 
-  // Add model-specific additional properties
-  exposes = exposes.concat(addProperties);
-
-  // Add global properties that are not in the device definition but are provided by Z2M
+  // Properties that Z2M reports for every device without exposing them
   if (!isGroup) {
-    if (!exposes.find((e) => e.property === 'last_seen')) {
+    if (isMissing('last_seen')) {
       exposes.push({
-        type: 'text',
-        name: 'last_seen',
-        property: 'last_seen',
-        access: 1,
+        type: 'text', name: 'last_seen', property: 'last_seen', access: 1,
       } as any);
     }
-    if (!exposes.find((e) => e.property === 'linkquality')) {
+    if (isMissing('linkquality')) {
       exposes.push({
-        type: 'numeric',
-        name: 'linkquality',
-        property: 'linkquality',
-        access: 1,
+        type: 'numeric', name: 'linkquality', property: 'linkquality', access: 1,
       } as any);
     }
   }
 
   // Add dynamically discovered properties missing from Z2M exposes. A group reports the state of
   // what it can be commanded to do, e.g. state when its member only exposes state_1, so it is settable.
-  for (const prop of discoveredProperties) {
-    if (!exposes.find((e) => e.property === prop)) {
-      exposes.push({
-        name: prop,
-        property: prop,
-        access: isGroup ? 7 : 1,
-      } as any);
-    }
-  }
+  discoveredProperties.forEach((prop) => {
+    if (isMissing(prop)) exposes.push({ name: prop, property: prop, access: isGroup ? 7 : 1 } as any);
+  });
 
   // Process all exposes. Those of an endpoint come last: when a device has both a main light and
   // an endpoint light that map to the same capability, such as state and state_white, the main
@@ -1218,22 +1083,27 @@ const measurementProperties: [string, string][] = [
 // device with a light expose a sensor with a status light, not a light.
 const LIGHT_MEASUREMENTS = ['measure_power', 'measure_voltage', 'measure_current', 'measure_linkquality', 'measure_battery', 'measure_temperature.device'];
 
-function measuresSomething(device: Z2MDevice) {
+export function measuresSomething(device: Z2MDevice) {
   return Object.values(mapCapabilities(device)).some((mapping) => mapping.homeyCapabilities
     .some((cap) => cap.startsWith('measure_') && !LIGHT_MEASUREMENTS.includes(cap)));
 }
 
-// The class from the exposes alone: what the device can be controlled as, else what it senses
-function classFromExposes(device: Z2MDevice): ClassIcon | null {
-  const exposes = device.definition?.exposes || [];
-  const types = new Set(exposes.map((expose) => expose.type));
+// The properties of the exposes and of their direct features
+export function exposedProperties(device: Z2MDevice): Set<string> {
   const properties = new Set<string>();
-  exposes.forEach((expose) => {
+  device.definition?.exposes?.forEach((expose) => {
     if (expose.property) properties.add(expose.property);
     expose.features?.forEach((feature) => {
       if (feature.property) properties.add(feature.property);
     });
   });
+  return properties;
+}
+
+// The class from the exposes alone: what the device can be controlled as, else what it senses
+function classFromExposes(device: Z2MDevice): ClassIcon | null {
+  const types = new Set((device.definition?.exposes || []).map((expose) => expose.type));
+  const properties = exposedProperties(device);
   const withIcon = (homeyClass: string): ClassIcon => [homeyClass, classIcons[homeyClass]];
 
   if (types.has('lock') || properties.has('lock_state')) return withIcon('lock');

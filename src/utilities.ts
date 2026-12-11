@@ -21,8 +21,21 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 'use strict';
 
 import util from 'util';
+import { Z2MDevice, Z2MGroup } from './types';
 
 export const setTimeoutPromise = util.promisify(setTimeout);
+
+/**
+ * The supported members of a group, sorted on ieee_address. The capability mapping is derived from
+ * the first member, so it must not depend on the order in which Zigbee2MQTT lists the devices:
+ * re-pairing a member or a rebuilt Z2M database would otherwise silently remap the whole group.
+ */
+export function groupMembers(group: Z2MGroup, devices: Z2MDevice[]): Z2MDevice[] {
+  const members = (group.members || []).map((member) => member.ieee_address);
+  return devices
+    .filter((dev) => dev.definition?.exposes && members.includes(dev.ieee_address))
+    .sort((a, b) => a.ieee_address.localeCompare(b.ieee_address));
+}
 
 interface CapabilityHost {
   hasCapability(capability: string): boolean;
@@ -149,6 +162,7 @@ export async function syncCapabilities(
 
 interface RestartableDevice {
   restarting: boolean;
+  deleted?: boolean;
   destroyListeners(): void | Promise<void>;
   onInit(): Promise<void>;
   log: (...args: any[]) => void;
@@ -157,14 +171,15 @@ interface RestartableDevice {
 
 /**
  * Tears the device down and runs onInit again after a delay. A restart that is already pending
- * wins: onInit clears the flag when it is done.
+ * wins: onInit clears the flag when it is done. A device deleted in the meantime stays down.
  */
 export async function restartDevice(device: RestartableDevice, delay = 5000) {
-  if (device.restarting) return;
+  if (device.restarting || device.deleted) return;
   device.restarting = true;
   await device.destroyListeners();
   device.log(`Device will restart in ${delay / 1000} seconds`);
   await setTimeoutPromise(delay);
+  if (device.deleted) return;
   await device.onInit().catch((error) => device.error(error));
 }
 

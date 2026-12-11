@@ -27,7 +27,7 @@ import crypto from 'crypto';
 import {
   mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature, mapClassAndIcon,
   flowEnums, isGenericMapping, FlowEnum, isExposed, deviceEnumValues, EnumValue, standardUnit,
-  flowValues, FlowValue,
+  flowValues, FlowValue, humanize,
 } from '../capabilitymap';
 import legacyClassAndIcon from '../legacyclass';
 import {
@@ -37,7 +37,7 @@ import {
 import {
   restartDevice, setDeviceCapability, setDeviceSetting, setTimeoutPromise, StaleReportFilter, syncCapabilities,
 } from '../utilities';
-import Zigbee2MQTTBridge from './bridge/device';
+import Zigbee2MQTTBridge, { DeviceMessageHandler } from './bridge/device';
 
 // Store version - increment when CapabilityMappings format changes.
 // Exported so the drivers write it when they store the mappings during pairing: without it the
@@ -53,6 +53,20 @@ const DURATION_CAPABILITIES = ['onoff'];
 
 // Capabilities whose Homey value is the Z2M value itself, so they can take the range of the device
 const RANGE_CAPABILITIES = ['target_temperature', 'measure_temperature', 'measure_humidity'];
+
+// A JSON object, else an empty one
+function parseObject(text: string): object {
+  try {
+    const parsed = JSON.parse(text);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+// The capability options the app sets, to tell whether they changed
+const significantOptions = (options: CapabilityOptions) => JSON.stringify([options.units?.en, options.title?.en,
+  options.duration, options.min, options.max, options.step, options.values]);
 
 function supportsDurationOption(homeyCapability: string): boolean {
   return DURATION_CAPABILITIES.includes(homeyCapability)
@@ -77,6 +91,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   bridge: Zigbee2MQTTBridge;
   deviceTopic: string;
   restarting: boolean;
+  deleted = false;
   availability: DeviceAvailability['availability'];
   // 'Device' or 'Group', used in the log and in the messages shown on the device
   abstract zigbee2MqttType: string;
@@ -117,8 +132,13 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     { type: 'device', device: Z2MDevice } |
     null;
 
-  get isConnected(): boolean {
-    return this.bridge?.client?.connected || false;
+  // The device whose definition is used: a group uses its first member
+  private static definitionOf(deviceInfo: ReturnType<Zigbee2MQTTDevice['getDeviceInfo']>): Z2MDevice | undefined {
+    return deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
+  }
+
+  private get definitionDevice(): Z2MDevice | undefined {
+    return Zigbee2MQTTDevice.definitionOf(this.getDeviceInfo());
   }
 
   // ============================================================================
@@ -139,16 +159,13 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         await this.migrate();
         await this.registerListeners();
       });
-      try {
-        await this.getStatus({ state: '' }, 'appInit');
-      } catch (err: any) {
-        this.log('getStatus during appInit failed:', err.message);
-      }
+      await this.getStatus({ state: '' }, 'appInit')
+        .catch((error) => this.log('getStatus during appInit failed:', error.message));
 
       this.restarting = false;
 
       if (this.availability === 'offline') {
-        await this.setUnavailable('Device is offline').catch(this.error);
+        await this.setUnavailable(this.homey.__('status.deviceOffline')).catch(this.error);
       } else {
         await this.setAvailable();
       }
@@ -189,6 +206,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   }
 
   async onDeleted() {
+    this.deleted = true;
     this.sessionId = null;
     this.destroyListeners();
     this.log(this.zigbee2MqttType, 'deleted', this.getName());
@@ -234,7 +252,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     }
 
     const isGroup = deviceInfo.type === 'group';
-    const device = isGroup ? deviceInfo.devices[0] : deviceInfo.device;
+    const device = Zigbee2MQTTDevice.definitionOf(deviceInfo);
     if (!device) {
       // Group without supported members, or members not interviewed yet. Keep the existing
       // store and retry on the next device/group list update.
@@ -277,8 +295,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // A class the user chose is kept. Runs once, so the user can pick the old class again later.
   async migrateClass() {
     if (this.store?.classMigrated) return;
-    const deviceInfo = this.getDeviceInfo();
-    const device = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
+    const device = this.definitionDevice;
     if (!device) return;
     const currentClass = this.getSettings().homeyclass;
     const { homeyClass } = mapClassAndIcon(device);
@@ -308,7 +325,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       // removing and re-adding capabilities that are perfectly fine
       enforceOrder: false,
       onFirstChange: () => {
-        this.setUnavailable(`${this.zigbee2MqttType} is migrating. Please wait!`).catch(this.error);
+        this.setUnavailable(this.homey.__('status.updating')).catch(this.error);
         this.log(`${this.getName()} is migrating. Please wait!`);
       },
       isSuperseded: () => this.sessionId !== sessionId,
@@ -350,8 +367,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       }
       // Manually mapped switches have their titles in the manifest
       if (expose.name && (!homeyCapability.includes('onoff') || isGenericMapping(property, expose))) {
-        const title = expose.name.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
-        capOptions.title = { en: title };
+        capOptions.title = { en: humanize(expose.name) };
       }
       // Add duration support for eligible capabilities on devices that support transition
       if (supportsTransition && supportsDurationOption(homeyCapability)) {
@@ -366,33 +382,26 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       const values = deviceEnumValues(homeyCapability, expose, this.manifestEnumValues(homeyCapability));
       if (values) capOptions.values = values;
 
-      if (Object.keys(capOptions).length > 0) {
-        // check if the options changed for this capability
-        let currentCapOptions: any = {};
-        try {
-          currentCapOptions = this.getCapabilityOptions(homeyCapability);
-        } catch {
-          this.log(`${this.getName()} has no capability options set for ${homeyCapability}`);
-        }
-        if (currentCapOptions.units?.en !== capOptions.units?.en
-          || currentCapOptions.title?.en !== capOptions.title?.en
-          || currentCapOptions.duration !== capOptions.duration
-          || currentCapOptions.min !== capOptions.min
-          || currentCapOptions.max !== capOptions.max
-          || currentCapOptions.step !== capOptions.step
-          || JSON.stringify(currentCapOptions.values) !== JSON.stringify(capOptions.values)) {
-          if (!optionsChanged) {
-            // Only show migrating message on first change
-            this.setUnavailable(`${this.zigbee2MqttType} is migrating. Please wait!`).catch(this.error);
-          }
-          optionsChanged = true;
-          this.log('Migrating capability options for', homeyCapability, JSON.stringify(capOptions));
-          await this.setCapabilityOptions(homeyCapability, capOptions).catch(this.error);
-          await setTimeoutPromise(2 * 1000).catch((error) => this.log(error));
-        }
+      if (Object.keys(capOptions).length > 0
+        && significantOptions(this.ownCapabilityOptions(homeyCapability)) !== significantOptions(capOptions)) {
+        // Only show migrating message on first change
+        if (!optionsChanged) this.setUnavailable(this.homey.__('status.updating')).catch(this.error);
+        optionsChanged = true;
+        this.log('Migrating capability options for', homeyCapability, JSON.stringify(capOptions));
+        await this.setCapabilityOptions(homeyCapability, capOptions).catch(this.error);
+        await setTimeoutPromise(2 * 1000);
       }
     }
     if (optionsChanged) this.restartDevice(1000).catch((error) => this.error(error));
+  }
+
+  // Homey throws for a capability without options of its own
+  private ownCapabilityOptions(capability: string): CapabilityOptions {
+    try {
+      return this.getCapabilityOptions(capability) as CapabilityOptions;
+    } catch {
+      return {};
+    }
   }
 
   private manifestEnumValues(capability: string): EnumValue[] {
@@ -403,13 +412,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
    * The values of an enum capability as this device shows them: its own, or else the manifest's.
    */
   enumCapabilityValues(capability: string): EnumValue[] {
-    try {
-      const { values } = this.getCapabilityOptions(capability) as { values?: EnumValue[] };
-      if (values) return values;
-    } catch {
-      // no options of its own
-    }
-    return this.manifestEnumValues(capability);
+    return this.ownCapabilityOptions(capability).values ?? this.manifestEnumValues(capability);
   }
 
   async setCapability(capability: string, value: any) {
@@ -421,10 +424,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // ============================================================================
 
   private deviceSupportsTransition(): boolean {
-    const deviceInfo = this.getDeviceInfo();
-    if (!deviceInfo) return false;
-    const device = deviceInfo.type === 'group' ? deviceInfo.devices[0] : deviceInfo.device;
-    return device?.definition?.options?.some((opt) => opt.name === 'transition') ?? false;
+    return this.definitionDevice?.definition?.options?.some((opt) => opt.name === 'transition') ?? false;
   }
 
   private static durationToTransition(durationMs: unknown): number | undefined {
@@ -444,51 +444,44 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // Command Methods
   // ============================================================================
 
-  async getStatus(payload: any, source: string) {
-    if (!this.isConnected) throw new Error('Bridge is not connected');
-
-    const deviceInfo = this.getDeviceInfo();
-
-    // skip battery devices
-    if (deviceInfo?.type === 'device' && deviceInfo.device.power_source === 'Battery') return;
-
-    const pl = payload || { state: '' };
-    await this.bridge.client.publishAsync(`${this.deviceTopic}/get`, JSON.stringify(pl));
-    this.log(`${JSON.stringify(pl)} sent by ${source}`);
+  private notSettable(name: string) {
+    return Error(this.homey.__('errors.notSettable', { name }));
   }
 
-  async setCommand(payload: any, source: string) {
-    if (!this.isConnected) throw Error('Bridge is not connected');
-    if (!this.isStoreUpToDate()) throw Error('Store outdated');
-    if (!payload) throw Error('setCommand started without payload');
-
-    // get the capability mapping for this command
-    const [payLoadArray] = Object.entries(payload);
-    const z2mProperty = payLoadArray[0] as string;
-    const mapping = this.store.capabilityMappings[z2mProperty];
-    if (!mapping) throw Error(`${z2mProperty} capability not supported`);
-
-    const { expose } = mapping;
-
-    // check if command is settable
-    const mask = 0b00010;
-    const settable = (expose.access & mask) === mask;
-    if (!settable) throw Error(`${z2mProperty} capability is not settable`);
-
-    // check if ENUM command is supported by this device
-    if (expose.type === 'enum' && expose.values && !expose.values.includes(payLoadArray[1] as string)) {
-      throw Error(`${payLoadArray[1]} command not supported`);
+  // Publishes to the device and remembers which properties a command was sent for
+  private async publish(payload: Record<string, unknown> | string, source: string, subtopic = 'set') {
+    if (!this.bridge) throw Error(this.homey.__('errors.notConnected'));
+    const message = typeof payload === 'string' ? payload : JSON.stringify(payload);
+    await this.bridge.publish(`${this.deviceTopic}/${subtopic}`, message);
+    if (subtopic === 'set') {
+      this.staleReportFilter.commandSent(Object.keys(typeof payload === 'string' ? parseObject(payload) : payload));
     }
+    this.log(`${message} sent by ${source}`);
+  }
 
-    await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, JSON.stringify(payload));
-    this.staleReportFilter.commandSent(Object.keys(payload));
-    this.log(`${JSON.stringify(payload)} sent by ${source}`);
+  async getStatus(payload: any, source: string) {
+    // skip battery devices
+    const deviceInfo = this.getDeviceInfo();
+    if (deviceInfo?.type === 'device' && deviceInfo.device.power_source === 'Battery') return;
+    await this.publish(payload || { state: '' }, source, 'get');
+  }
+
+  async setCommand(payload: Record<string, unknown>, source: string) {
+    if (!this.isStoreUpToDate()) throw Error(this.homey.__('errors.notReady'));
+
+    // the first property is the command, a transition can follow it
+    const [z2mProperty, value] = Object.entries(payload)[0];
+    const expose = this.store.capabilityMappings[z2mProperty]?.expose;
+    if (!expose || !(expose.access & 2)) throw this.notSettable(z2mProperty);
+    if (expose.type === 'enum' && expose.values && !expose.values.includes(value as string)) {
+      throw Error(this.homey.__('errors.notSupported', { value: String(value) }));
+    }
+    await this.publish(payload, source);
   }
 
   // The enums of this device for the generic flow cards. Groups use their first member.
   flowEnums(): FlowEnum[] {
-    const deviceInfo = this.getDeviceInfo();
-    const device = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
+    const device = this.definitionDevice;
     if (!device) return [];
     if (this.flowEnumCache?.device !== device) this.flowEnumCache = { device, enums: flowEnums(device) };
     return this.flowEnumCache.enums;
@@ -499,14 +492,10 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   }
 
   async setEnumCommand(property: string, value: string | number, source: string) {
-    if (!this.isConnected) throw Error('Bridge is not connected');
     const flowEnum = this.flowEnums().find((e) => e.property === property);
-    if (!flowEnum?.settable) throw Error(`${property} is not settable`);
-    if (!flowEnum.values.includes(value)) throw Error(`${value} command not supported`);
-    const payload = { [property]: value };
-    await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, JSON.stringify(payload));
-    this.staleReportFilter.commandSent([property]);
-    this.log(`${JSON.stringify(payload)} sent by ${source}`);
+    if (!flowEnum?.settable) throw this.notSettable(property);
+    if (!flowEnum.values.includes(value)) throw Error(this.homey.__('errors.notSupported', { value: String(value) }));
+    await this.publish({ [property]: value }, source);
   }
 
   // Fires the generic enum trigger on a change. The first report after a start only sets the baseline.
@@ -522,8 +511,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
   // The numbers, on/offs and texts of this device for the generic flow cards. Groups use their first member.
   flowValues(): FlowValue[] {
-    const deviceInfo = this.getDeviceInfo();
-    const device = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
+    const device = this.definitionDevice;
     if (!device) return [];
     if (this.flowValueCache?.device !== device) this.flowValueCache = { device, values: flowValues(device) };
     return this.flowValueCache.values;
@@ -534,19 +522,15 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   }
 
   async setFlowValue(property: string, value: unknown, source: string) {
-    if (!this.isConnected) throw Error('Bridge is not connected');
     const flowValue = this.flowValues().find((v) => v.property === property);
-    if (!flowValue?.settable) throw Error(`${property} is not settable`);
+    if (!flowValue?.settable) throw this.notSettable(property);
     if (flowValue.type === 'numeric') {
       const { min, max, unit } = flowValue;
       if ((min !== undefined && (value as number) < min) || (max !== undefined && (value as number) > max)) {
         throw Error(this.homey.__('errors.outOfRange', { min, max, unit: unit || '' }).trim());
       }
     }
-    const payload = { [property]: value };
-    await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, JSON.stringify(payload));
-    this.staleReportFilter.commandSent([property]);
-    this.log(`${JSON.stringify(payload)} sent by ${source}`);
+    await this.publish({ [property]: value }, source);
   }
 
   // Fires the generic value triggers on a change. The first report after a start only sets the baseline.
@@ -570,18 +554,15 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
   // Set command by Homey capability name (used by flow action cards)
   async setCapabilityCommand(homeyCapability: string, value: any, source: string) {
-    if (!this.isStoreUpToDate()) throw Error('Store outdated');
+    if (!this.isStoreUpToDate()) throw Error(this.homey.__('errors.notReady'));
 
     // Find the Z2M property for this Homey capability
     const entry = Object.entries(this.store.capabilityMappings).find(
       ([, m]) => m.homeyCapabilities.includes(homeyCapability),
     );
 
-    if (!entry) throw Error(`${homeyCapability} capability not mapped`);
-    const [foundZ2mProperty, { expose: foundExpose }] = entry;
-
-    const converters = getCapabilityConverters(foundZ2mProperty, foundExpose);
-    if (!converters?.homeyToZ2m) throw Error(`${homeyCapability} is not settable`);
+    const converters = entry && getCapabilityConverters(entry[0], entry[1].expose);
+    if (!converters?.homeyToZ2m) throw this.notSettable(homeyCapability);
 
     const command = converters.homeyToZ2m(
       { [homeyCapability]: value },
@@ -604,103 +585,48 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     }
   }
 
-  async setCustomPayload(payload: any, source: string) {
-    if (!this.isConnected) throw Error('Bridge is not connected');
-    if (!this.isStoreUpToDate()) throw Error('Store outdated');
-    if (!payload) throw Error('setCommand started without payload');
-
-    await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, payload);
-    try {
-      const parsed = JSON.parse(payload);
-      if (parsed && typeof parsed === 'object') this.staleReportFilter.commandSent(Object.keys(parsed));
-    } catch {
-      // not JSON: nothing to track
-    }
-    this.log(`${payload} sent by ${source}`);
+  async setCustomPayload(payload: string, source: string) {
+    if (!payload) throw Error(this.homey.__('errors.noPayload'));
+    await this.publish(payload, source);
   }
 
   // ============================================================================
   // Bridge Connection and Message Handling Methods
   // ============================================================================
 
-  private handleBridgeMessage: ((topic: string, message: any) => void) | null = null;
-  private subscribeBridgeTopics: (() => void) | null = null;
+  private readonly onBridgeMessage: DeviceMessageHandler = (kind, info) => {
+    this.handleBridgeMessage(kind, info).catch((error) => this.error(error));
+  };
 
   async connectBridge() {
-    if (this.bridge) this.removeBridgeListeners();
+    this.removeBridgeListeners();
 
     const bridgeDriver = this.homey.drivers.getDriver('bridge');
     await bridgeDriver.ready();
-    if (bridgeDriver.getDevices().length < 1) throw Error('The source bridge device is missing in Homey.');
-
-    const bridge = bridgeDriver.getDevice({ id: this.settings.bridge_uid }) as Zigbee2MQTTBridge;
-    if (!bridge) throw Error('The source bridge device is missing in Homey.');
+    const bridge = bridgeDriver.getDevices()
+      .find((device) => device.getData().id === this.settings.bridge_uid) as Zigbee2MQTTBridge | undefined;
+    if (!bridge) throw Error(this.homey.__('errors.bridgeMissing'));
     await bridge.ready();
-    if (!bridge.client) throw Error('Cannot connect to source bridge device in Homey.');
 
     this.bridge = bridge;
     this.deviceTopic = `${bridge.settings.topic}/${this.settings.friendly_name}`;
-
-    this.handleBridgeMessage = (topic: string, message: any) => {
-      (async () => {
-        try {
-          if (message.toString() !== '' && topic.startsWith(this.deviceTopic)) {
-            let info: any = {};
-            try {
-              info = JSON.parse(message);
-            } catch {
-              // fallback for plain text availability payloads
-              if (topic === `${this.deviceTopic}/availability`) {
-                info = { state: message.toString() };
-              }
-            }
-
-            if (topic === this.deviceTopic) {
-              const state = info as Z2MState;
-              if (this.isStoreUpToDate()) {
-                await this.handleDeviceStateMessage(state);
-              }
-            }
-
-            if (this.zigbee2MqttType !== 'Group' && topic === `${this.deviceTopic}/availability`) {
-              this.availability = info && info.state;
-              if (this.availability === 'online') this.setAvailable().catch(this.error);
-              else if (this.availability === 'offline') this.setUnavailable('Device is offline').catch(this.error);
-            }
-          }
-        } catch (error) {
-          this.error(error);
-        }
-      })().catch((error) => this.error(error));
-    };
-
-    this.subscribeBridgeTopics = () => {
-      (async () => {
-        try {
-          this.log(`Subscribing to ${this.deviceTopic}`);
-          await this.bridge.client.subscribeAsync([`${this.deviceTopic}`]); // device state updates
-          await this.bridge.client.subscribeAsync([`${this.deviceTopic}/availability`]); // device availability updates
-          this.log(`${this.getName()} mqtt subscriptions ok`);
-        } catch (error) {
-          this.error(error);
-        }
-      })().catch((error) => this.error(error));
-    };
-
-    this.log('connecting to Bridge MQTT');
-    this.bridge.client
-      .on('connect', this.subscribeBridgeTopics)
-      .on('message', this.handleBridgeMessage);
-
-    if (this.bridge.client.connected) {
-      await this.subscribeBridgeTopics();
-    }
+    this.log(`Subscribing to ${this.deviceTopic}`);
+    bridge.subscribeDevice(this.deviceTopic, this.onBridgeMessage);
   }
 
   private removeBridgeListeners() {
-    if (!this.bridge?.client) return;
-    if (this.subscribeBridgeTopics) this.bridge.client.removeListener('connect', this.subscribeBridgeTopics);
-    if (this.handleBridgeMessage) this.bridge.client.removeListener('message', this.handleBridgeMessage);
+    this.bridge?.unsubscribeDevice(this.deviceTopic, this.onBridgeMessage);
+  }
+
+  private async handleBridgeMessage(kind: 'state' | 'availability', info: any) {
+    if (kind === 'state') {
+      if (this.isStoreUpToDate()) await this.handleDeviceStateMessage(info as Z2MState);
+      return;
+    }
+    if (this.zigbee2MqttType === 'Group') return;
+    this.availability = info.state;
+    if (this.availability === 'online') this.setAvailable().catch(this.error);
+    else if (this.availability === 'offline') this.setUnavailable(this.homey.__('status.deviceOffline')).catch(this.error);
   }
 
   private async handleDeviceStateMessage(z2mState: Z2MState) {
@@ -709,17 +635,13 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
     // First pass: check for newly discovered properties missing from Z2M exposes. An exposed
     // property without a mapping was left out on purpose, such as a setting.
-    const deviceInfo = this.getDeviceInfo();
-    const definitionDevice = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
-    for (const [z2mProperty] of Object.entries(z2mState)) {
-      const mapping = this.store.capabilityMappings?.[z2mProperty];
-      if (!mapping) {
-        if (!discoveredProperties.includes(z2mProperty) && isPropertySupported(z2mProperty)
-          && !(definitionDevice && isExposed(definitionDevice, z2mProperty))) {
-          this.log(`Discovered supported property '${z2mProperty}' in status report. Adding to capabilities.`);
-          discoveredProperties.push(z2mProperty);
-          requiresMigration = true;
-        }
+    const { definitionDevice } = this;
+    for (const z2mProperty of Object.keys(z2mState)) {
+      if (!this.store.capabilityMappings?.[z2mProperty] && !discoveredProperties.includes(z2mProperty)
+        && isPropertySupported(z2mProperty) && !(definitionDevice && isExposed(definitionDevice, z2mProperty))) {
+        this.log(`Discovered supported property '${z2mProperty}' in status report. Adding to capabilities.`);
+        discoveredProperties.push(z2mProperty);
+        requiresMigration = true;
       }
     }
 
@@ -764,7 +686,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
         // Add extra triggers for ACTION
         if (capName === 'action') {
-          if (capVal !== null && capVal !== '') {
+          if (capVal !== '') {
             const tokens = { action: capVal };
             const state = { event: capVal };
             this.homey.flow
@@ -803,7 +725,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
       // Device or group was deleted in Zigbee2MQTT
       this.error(this.zigbee2MqttType, 'was deleted in Zigbee2MQTT', this.settings.friendly_name);
-      this.setUnavailable(`${this.zigbee2MqttType} went missing in Zigbee2MQTT`).catch(this.error);
+      this.setUnavailable(this.homey.__('status.missing')).catch(this.error);
       this.availability = 'offline';
     } else {
       // A Zigbee2MQTT upgrade can change what a device exposes while the app stays on the same
@@ -842,7 +764,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     }
     this.eventListenerBridgeOffline = (offline: boolean) => {
       if (offline) {
-        this.setUnavailable('Bridge is offline').catch(this.error);
+        this.setUnavailable(this.homey.__('status.bridgeOffline')).catch(this.error);
         this.bridgeOffline = true;
       } else if (this.bridgeOffline) {
         this.bridgeOffline = false;
@@ -939,7 +861,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       this.homey.removeListener('bridgeoffline', this.eventListenerBridgeOffline);
       this.eventListenerBridgeOffline = null;
     }
-    this.removeBridgeListeners(); // returns early when there is no bridge client
+    this.removeBridgeListeners();
   }
 
 }
