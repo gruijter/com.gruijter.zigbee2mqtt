@@ -140,7 +140,7 @@
       {
         "id": "homeyclass",
         "type": "dropdown",
-        "value": "en",
+        "value": "other",
         "label": {
           "en": "Device Class",
           "nl": "Apparaatklasse",
@@ -177,17 +177,89 @@
             "label": {
               "en": "Other",
               "nl": "Overig",
+              "da": "Andet",
               "de": "Andere",
+              "es": "Otro",
               "fr": "Autre",
               "it": "Altro",
-              "sv": "Övrigt",
               "no": "Annet",
-              "es": "Otro",
-              "da": "Andet",
-              "ru": "Другое",
+              "sv": "Övrigt",
               "pl": "Inne",
+              "ru": "Другое",
               "ko": "기타",
               "ar": "أخرى"
+            }
+          },
+          {
+            "id": "airconditioning",
+            "label": {
+              "en": "Air Conditioner",
+              "nl": "Airconditioner",
+              "da": "Klimaanlæg",
+              "de": "Klimaanlage",
+              "es": "Equipo de aire acondicionado",
+              "fr": "Climatiseur",
+              "it": "Climatizzatore",
+              "no": "Klimaanlegg",
+              "sv": "Luftkonditionerare",
+              "pl": "Klimatyzacja",
+              "ru": "Кондиционер",
+              "ko": "에어컨",
+              "ar": "مكيف هواء"
+            }
+          },
+          {
+            "id": "airfryer",
+            "label": {
+              "en": "Air Fryer",
+              "nl": "Airfryer",
+              "da": "Airfryer",
+              "de": "Heißluftfritteuse",
+              "es": "Freidora de aire",
+              "fr": "Friteuse à air",
+              "it": "Friggitrice ad aria",
+              "no": "Airfryer",
+              "sv": "Luftfritös",
+              "pl": "Frytkownica beztłuszczowa",
+              "ru": "Аэрогриль",
+              "ko": "에어프라이어",
+              "ar": "مقلاة هوائية"
+            }
+          },
+          {
+            "id": "airpurifier",
+            "label": {
+              "en": "Air Purifier",
+              "nl": "Luchtreiniger",
+              "da": "Luftrenser",
+              "de": "Luftreiniger",
+              "es": "Purificador de aire",
+              "fr": "Purificateur d'air",
+              "it": "Purificatore d'aria",
+              "no": "Luftrenser",
+              "sv": "Luftrenare",
+              "pl": "Oczyszczacz powietrza",
+              "ru": "Очиститель воздуха",
+              "ko": "공기청정기",
+              "ar": "جهاز تنقية الهواء"
+            }
+          },
+          {
+            "id": "airtreatment",
+            "label": {
+              "en": "Air Treatment",
+              "nl": "Luchtbehandeling",
+              "da": "Luftbehandling",
+              "de": "Luftbehandlung",
+              "es": "Tratamiento del aire",
+              "fr": "Traitement de l'air",
+              "it": "Trattamento dell'aria",
+              "no": "Luftbehandling",
+              "sv": "Luftbehandling",
+              "pl": "Oczyszczanie powietrza",
+              "ru": "Обработка воздуха",
+              "ko": "공기 관리",
+              "ar": "معالجة الهواء"
             }
           },
           {
@@ -195,35 +267,107 @@
             "label": {
               "en": "Amplifier",
               "nl": "Versterker",
+              "da": "Forstærker",
               "de": "Verstärker",
+              "es": "Amplificador",
               "fr": "Amplificateur",
               "it": "Amplificatore",
-              "sv": "Förstärkare",
               "no": "Forsterker",
-              "es": "Amplificador",
-              "da": "Forstærker",
-              "ru": "Усилитель",
+              "sv": "Förstärkare",
               "pl": "Wzmacniacz",
+              "ru": "Усилитель",
               "ko": "앰프",
               "ar": "مضخم صوت"
+            }
+          },
+          {
+            "id": "battery",
+            "label": {
+              "en": "Battery",
+              "nl": "Batterij",
+              "da": "Batteri",
+              "de": "Batterie",
+              "es": "Batería",
+              "fr": "Batterie",
+              "it": "Batteria",
+              "no": "Batteri",
+              "sv": "Batteri",
+              "pl": "Bateria",
+              "ru": "Аккумулятор",
+              "ko": "배터리",
+              "ar": "بطارية"
+            }
+          },
+          {
+            "id": "bicycle",
+            "label": {
+              "en": "Bicycle",
+              "nl": "Fiets",
+              "da": "Cykel",
+              "de": "Fahrrad",
+              "es": "Bicicleta",
+              "fr": "Vélo",
+              "it": "Bicicletta",
+              "no": "Sykkel",
+              "sv": "Cykel",
+              "pl": "Rower",
+              "ru": "Велосипед",
+              "ko": "자전거",
+              "ar": "دراجة هوائية"
             }
           },
           {
             "id": "blinds",
             "label": {
               "en": "Blinds",
-              "nl": "Jaloezieën",
-              "de": "Jalousien",
-              "fr": "Stores",
-              "it": "Tende",
-              "sv": "Persienner",
-              "no": "Persienner",
-              "es": "Persianas",
+              "nl": "Jaloezieën & Lamellen",
               "da": "Persienner",
+              "de": "Rolladen",
+              "es": "Persianas",
+              "fr": "Stores",
+              "it": "Tapparelle",
+              "no": "Persienner",
+              "sv": "Persienner",
+              "pl": "Rolety",
               "ru": "Жалюзи",
-              "pl": "Żaluzje",
               "ko": "블라인드",
-              "ar": "ستائر"
+              "ar": "ستائر دوارة"
+            }
+          },
+          {
+            "id": "boiler",
+            "label": {
+              "en": "Boiler",
+              "nl": "Boiler",
+              "da": "Kedel",
+              "de": "Heizkessel",
+              "es": "Caldera",
+              "fr": "Chaudière",
+              "it": "Caldaia",
+              "no": "Varmtvannsbereder",
+              "sv": "Värmepanna",
+              "pl": "Boiler",
+              "ru": "Котел",
+              "ko": "보일러",
+              "ar": "سخان مياه"
+            }
+          },
+          {
+            "id": "bridge",
+            "label": {
+              "en": "Bridge",
+              "nl": "Bridge",
+              "da": "Bridge",
+              "de": "Bridge",
+              "es": "Bridge",
+              "fr": "Pont",
+              "it": "Bridge",
+              "no": "Bro",
+              "sv": "Brygga",
+              "pl": "Most",
+              "ru": "Bridge",
+              "ko": "브릿지",
+              "ar": "جسر"
             }
           },
           {
@@ -231,15 +375,15 @@
             "label": {
               "en": "Button",
               "nl": "Knop",
+              "da": "Knap",
               "de": "Taste",
+              "es": "Botón",
               "fr": "Bouton",
               "it": "Pulsante",
-              "sv": "Knapp",
               "no": "Knapp",
-              "es": "Botón",
-              "da": "Knap",
-              "ru": "Кнопка",
+              "sv": "Knapp",
               "pl": "Przycisk",
+              "ru": "Кнопка",
               "ko": "버튼",
               "ar": "زر"
             }
@@ -249,53 +393,197 @@
             "label": {
               "en": "Camera",
               "nl": "Camera",
+              "da": "Kamera",
               "de": "Kamera",
+              "es": "Cámara",
               "fr": "Caméra",
               "it": "Telecamera",
-              "sv": "Kamera",
               "no": "Kamera",
-              "es": "Cámara",
-              "da": "Kamera",
-              "ru": "Камера",
+              "sv": "Kamera",
               "pl": "Kamera",
+              "ru": "Камера",
               "ko": "카메라",
               "ar": "كاميرا"
+            }
+          },
+          {
+            "id": "car",
+            "label": {
+              "en": "Car",
+              "nl": "Auto",
+              "da": "Bil",
+              "de": "Auto",
+              "es": "Coche",
+              "fr": "Voiture",
+              "it": "Automobile",
+              "no": "Bil",
+              "sv": "Bil",
+              "pl": "Samochód",
+              "ru": "Автомобиль",
+              "ko": "자동차",
+              "ar": "سيارة"
             }
           },
           {
             "id": "coffeemachine",
             "label": {
               "en": "Coffee Machine",
-              "nl": "Koffiezetapparaat",
-              "de": "Kaffeemaschine",
-              "fr": "Machine à café",
-              "it": "Macchina da caffè",
-              "sv": "Kaffemaskin",
-              "no": "Kaffemaskin",
-              "es": "Cafetera",
+              "nl": "Koffiemachine",
               "da": "Kaffemaskine",
-              "ru": "Кофемашина",
+              "de": "Kaffemaschine",
+              "es": "Máquina de café",
+              "fr": "Machine à café",
+              "it": "Macchina per il caffè",
+              "no": "Kaffemaskin",
+              "sv": "Kaffemaskin",
               "pl": "Ekspres do kawy",
-              "ko": "커피 머신",
-              "ar": "آلة القهوة"
+              "ru": "Кофемашина",
+              "ko": "커피머신",
+              "ar": "آلة تحضير القهوة"
+            }
+          },
+          {
+            "id": "cooktop",
+            "label": {
+              "en": "Cooktop",
+              "nl": "Kookplaat",
+              "da": "Kogeplade",
+              "de": "Kochfeld",
+              "es": "Placa de cocción",
+              "fr": "Table de cuisson",
+              "it": "Piano cottura",
+              "no": "Koketopp",
+              "sv": "Spishäll",
+              "pl": "Płyta grzewcza",
+              "ru": "Варочная панель",
+              "ko": "쿡탑",
+              "ar": "موقد"
             }
           },
           {
             "id": "curtain",
             "label": {
-              "en": "Curtain",
-              "nl": "Gordijn",
-              "de": "Vorhang",
-              "fr": "Rideau",
-              "it": "Tenda",
-              "sv": "Gardin",
-              "no": "Gardin",
-              "es": "Cortina",
-              "da": "Gardin",
-              "ru": "Штора",
-              "pl": "Zasłona",
+              "en": "Curtains",
+              "nl": "Gordijnen",
+              "da": "Gardiner",
+              "de": "Vorhänge",
+              "es": "Cortinas",
+              "fr": "Rideaux",
+              "it": "Tende",
+              "no": "Gardiner",
+              "sv": "Gardiner",
+              "pl": "Zasłony",
+              "ru": "Шторы",
               "ko": "커튼",
-              "ar": "ستارة"
+              "ar": "ستائر"
+            }
+          },
+          {
+            "id": "dehumidifier",
+            "label": {
+              "en": "Dehumidifier",
+              "nl": "Luchtontvochtiger",
+              "da": "Affugter",
+              "de": "Luftentfeuchter",
+              "es": "Deshumidificador",
+              "fr": "Déshumidificateur",
+              "it": "Deumidificatore",
+              "no": "Luftavfukter",
+              "sv": "Avfuktare",
+              "pl": "Osuszacz powietrza",
+              "ru": "Осушитель воздуха",
+              "ko": "제습기",
+              "ar": "مزيل الرطوبة"
+            }
+          },
+          {
+            "id": "diffuser",
+            "label": {
+              "en": "Diffuser",
+              "nl": "Diffuser",
+              "da": "Aromalampe",
+              "de": "Zerstäuber",
+              "es": "Difusor",
+              "fr": "Diffuseur",
+              "it": "Diffusore",
+              "no": "Duftspreder",
+              "sv": "Diffusör",
+              "pl": "Dyfuzor",
+              "ru": "Диффузор",
+              "ko": "디퓨저",
+              "ar": "ناشر رائحة"
+            }
+          },
+          {
+            "id": "dishwasher",
+            "label": {
+              "en": "Dishwasher",
+              "nl": "Vaatwasser",
+              "da": "Opvaskemaskine",
+              "de": "Geschirrspüler",
+              "es": "Lavavajillas",
+              "fr": "Lave-vaisselle",
+              "it": "Lavastoviglie",
+              "no": "Oppvaskmaskin",
+              "sv": "Diskmaskin",
+              "pl": "Zmywarka",
+              "ru": "Посудомоечная машина",
+              "ko": "식기세척기",
+              "ar": "غسالة أطباق"
+            }
+          },
+          {
+            "id": "doorbell",
+            "label": {
+              "en": "Doorbell",
+              "nl": "Deurbel",
+              "da": "Dørklokke",
+              "de": "Türklingel",
+              "es": "Timbre",
+              "fr": "Sonnette",
+              "it": "Campanello",
+              "no": "Dørklokke",
+              "sv": "Dörrklocka",
+              "pl": "Dzwonek do drzwi",
+              "ru": "Дверной звонок",
+              "ko": "도어벨",
+              "ar": "جرس الباب"
+            }
+          },
+          {
+            "id": "dryer",
+            "label": {
+              "en": "Dryer",
+              "nl": "Droger",
+              "da": "Tørretumbler",
+              "de": "Trockner",
+              "es": "Secadora",
+              "fr": "Sèche-linge",
+              "it": "Asciugatrice",
+              "no": "Tørketrommel",
+              "sv": "Torktumlare",
+              "pl": "Suszarka",
+              "ru": "Сушилка",
+              "ko": "건조기",
+              "ar": "مجفف"
+            }
+          },
+          {
+            "id": "evcharger",
+            "label": {
+              "en": "EV Charger",
+              "nl": "EV-lader",
+              "da": "Ladestationer til elbiler",
+              "de": "E-Auto-Ladegerät",
+              "es": "Cargador de vehículo eléctrico",
+              "fr": "Chargeur EV",
+              "it": "Caricatore di veicoli elettrici",
+              "no": "Elbillader",
+              "sv": "Laddare för elfordon",
+              "pl": "Ładowarka pojazdów elektrycznych",
+              "ru": "Зарядное устройство для электромобилей",
+              "ko": "전기차 충전기",
+              "ar": "شاحن سيارة كهربائية"
             }
           },
           {
@@ -303,53 +591,269 @@
             "label": {
               "en": "Fan",
               "nl": "Ventilator",
+              "da": "Ventilator",
               "de": "Ventilator",
+              "es": "Ventilador",
               "fr": "Ventilateur",
               "it": "Ventilatore",
-              "sv": "Fläkt",
               "no": "Vifte",
-              "es": "Ventilador",
-              "da": "Ventilator",
-              "ru": "Вентилятор",
+              "sv": "Fläkt",
               "pl": "Wentylator",
-              "ko": "선풍기",
+              "ru": "Вентилятор",
+              "ko": "팬",
               "ar": "مروحة"
+            }
+          },
+          {
+            "id": "faucet",
+            "label": {
+              "en": "Faucet",
+              "nl": "Kraan",
+              "da": "Vandhane",
+              "de": "Wasserhahn",
+              "es": "Grifo",
+              "fr": "Robinet",
+              "it": "Rubinetto",
+              "no": "Kran",
+              "sv": "Kran",
+              "pl": "Kran",
+              "ru": "Смеситель",
+              "ko": "수전",
+              "ar": "صنبور"
+            }
+          },
+          {
+            "id": "fireplace",
+            "label": {
+              "en": "Fireplace",
+              "nl": "Open haard",
+              "da": "Ildsted",
+              "de": "Kamin",
+              "es": "Chimenea",
+              "fr": "Cheminée",
+              "it": "Camino",
+              "no": "Peis",
+              "sv": "Öppen spis",
+              "pl": "Kominek",
+              "ru": "Камин",
+              "ko": "난로",
+              "ar": "مدفأة"
+            }
+          },
+          {
+            "id": "freezer",
+            "label": {
+              "en": "Freezer",
+              "nl": "Diepvries",
+              "da": "Fryser",
+              "de": "Gefrierschrank",
+              "es": "Congelador",
+              "fr": "Congélateur",
+              "it": "Congelatore",
+              "no": "Fryser",
+              "sv": "Frys",
+              "pl": "Zamrażarka",
+              "ru": "Морозильная камера",
+              "ko": "냉동고",
+              "ar": "مجمد"
+            }
+          },
+          {
+            "id": "fridge",
+            "label": {
+              "en": "Fridge",
+              "nl": "Koelkast",
+              "da": "Køleskab",
+              "de": "Kühlschrank",
+              "es": "Frigorífico",
+              "fr": "Réfrigérateur",
+              "it": "Frigorifero",
+              "no": "Kjøleskap",
+              "sv": "Kylskåp",
+              "pl": "Lodówka",
+              "ru": "Холодильник",
+              "ko": "냉장고",
+              "ar": "ثلاجة"
+            }
+          },
+          {
+            "id": "fridge_and_freezer",
+            "label": {
+              "en": "Fridge & Freezer",
+              "nl": "Koelkast & vriezer",
+              "da": "Køleskab og fryser",
+              "de": "Kühl- und Gefrierschrank",
+              "es": "Frigorífico con congelador",
+              "fr": "Réfrigérateur et congélateur",
+              "it": "Frigorifero e congelatore",
+              "no": "Kjøleskap og fryser",
+              "sv": "Kyl och frys",
+              "pl": "Lodówka i zamrażarka",
+              "ru": "Холодильник и морозильная камера",
+              "ko": "냉장고 겸 냉동고",
+              "ar": "ثلاجة ومجمد"
+            }
+          },
+          {
+            "id": "fryer",
+            "label": {
+              "en": "Fryer",
+              "nl": "Friteuse",
+              "da": "Frituregryde",
+              "de": "Fritteuse",
+              "es": "Freidora",
+              "fr": "Friteuse",
+              "it": "Friggitrice",
+              "no": "Frityrkoker",
+              "sv": "Fritös",
+              "pl": "Frytkownica",
+              "ru": "Фритюрница",
+              "ko": "프라이어",
+              "ar": "مقلاة"
+            }
+          },
+          {
+            "id": "gameconsole",
+            "label": {
+              "en": "Game Console",
+              "nl": "Spelcomputer",
+              "da": "Spilkonsol",
+              "de": "Spielkonsole",
+              "es": "Consola de videojuegos",
+              "fr": "Console de jeux",
+              "it": "Console per videogiochi",
+              "no": "Spillkonsoll",
+              "sv": "Spelkonsol",
+              "pl": "Konsola do gier",
+              "ru": "Игровая консоль",
+              "ko": "게임 콘솔",
+              "ar": "وحدة تحكم ألعاب"
+            }
+          },
+          {
+            "id": "garagedoor",
+            "label": {
+              "en": "Garage Door",
+              "nl": "Garagedeur",
+              "da": "Garageport",
+              "de": "Garagentor",
+              "es": "Puerta de garaje",
+              "fr": "Porte de garage",
+              "it": "Porta del garage",
+              "no": "Garasjeport",
+              "sv": "Garagedörr",
+              "pl": "Brama garażowa",
+              "ru": "Дверь гаража",
+              "ko": "차고 문",
+              "ar": "باب المرآب"
+            }
+          },
+          {
+            "id": "grill",
+            "label": {
+              "en": "Grill",
+              "nl": "Grill",
+              "da": "Grill",
+              "de": "Grill",
+              "es": "Parrilla",
+              "fr": "Gril",
+              "it": "Griglia",
+              "no": "Grill",
+              "sv": "Grill",
+              "pl": "Grill",
+              "ru": "Гриль",
+              "ko": "그릴",
+              "ar": "شواية"
             }
           },
           {
             "id": "heater",
             "label": {
               "en": "Heater",
-              "nl": "Kachel",
+              "nl": "Heater",
+              "da": "Varmeapparat",
               "de": "Heizung",
-              "fr": "Chauffage",
-              "it": "Riscaldatore",
-              "sv": "Värmare",
-              "no": "Varmeapparat",
-              "es": "Calentador",
-              "da": "Varmelegeme",
-              "ru": "Обогреватель",
+              "es": "Calefactor",
+              "fr": "Radiateur",
+              "it": "Termosifone",
+              "no": "Varmeelement",
+              "sv": "Element",
               "pl": "Grzejnik",
+              "ru": "Обогреватель",
               "ko": "히터",
-              "ar": "سخان"
+              "ar": "مدفأة"
+            }
+          },
+          {
+            "id": "heatpump",
+            "label": {
+              "en": "Heat Pump",
+              "nl": "Warmtepomp",
+              "da": "Varmepumpe",
+              "de": "Wärmepumpe",
+              "es": "Bomba de calor",
+              "fr": "Pompe à chaleur",
+              "it": "Pompa di calore",
+              "no": "Varmepumpe",
+              "sv": "Värmepump",
+              "pl": "Pompa ciepła",
+              "ru": "Тепловой насос",
+              "ko": "히트펌프",
+              "ar": "مضخة حرارية"
             }
           },
           {
             "id": "homealarm",
             "label": {
-              "en": "Home Alarm",
-              "nl": "Huisalarm",
-              "de": "Hausalarm",
-              "fr": "Alarme domestique",
-              "it": "Allarme di casa",
-              "sv": "Hemlarm",
-              "no": "Hjemmealarm",
-              "es": "Alarma para el hogar",
-              "da": "Hjemmealarm",
-              "ru": "Домашняя сигнализация",
-              "pl": "Alarm domowy",
-              "ko": "홈 알람",
-              "ar": "إنذار المنزل"
+              "en": "Home Security",
+              "nl": "Huisbeveiliging",
+              "da": "Hjemmesikkerhed",
+              "de": "Heim-Sicherheit",
+              "es": "Seguridad de la casa",
+              "fr": "Sécurité de la maison",
+              "it": "Sicurezza della casa",
+              "no": "Hjemmesikkerhet",
+              "sv": "Hemsäkerhet",
+              "pl": "Bezpieczeństwo domowe",
+              "ru": "Домашняя безопасность",
+              "ko": "홈 시큐리티",
+              "ar": "أمن المنزل"
+            }
+          },
+          {
+            "id": "hood",
+            "label": {
+              "en": "Hood",
+              "nl": "Afzuigkap",
+              "da": "Emhætte",
+              "de": "Abzugshaube",
+              "es": "Campana extractora",
+              "fr": "Hotte",
+              "it": "Cappa",
+              "no": "Vifte",
+              "sv": "Fläkt",
+              "pl": "Okap",
+              "ru": "Вытяжка",
+              "ko": "후드",
+              "ar": "شفاط"
+            }
+          },
+          {
+            "id": "humidifier",
+            "label": {
+              "en": "Humidifier",
+              "nl": "Luchtbevochtiger",
+              "da": "Luftfugter",
+              "de": "Luftbefeuchter",
+              "es": "Humidificador",
+              "fr": "Humidificateur",
+              "it": "Umidificatore",
+              "no": "Luftfukter",
+              "sv": "Luftfuktare",
+              "pl": "Nawilżacz",
+              "ru": "Увлажнитель воздуха",
+              "ko": "가습기",
+              "ar": "مرطب هواء"
             }
           },
           {
@@ -357,17 +861,35 @@
             "label": {
               "en": "Kettle",
               "nl": "Waterkoker",
+              "da": "Elkedel",
               "de": "Wasserkocher",
+              "es": "Hervidor",
               "fr": "Bouilloire",
               "it": "Bollitore",
-              "sv": "Vattenkokare",
               "no": "Vannkoker",
-              "es": "Hervidor",
-              "da": "Kedel",
-              "ru": "Чайник",
+              "sv": "Vattenkokare",
               "pl": "Czajnik",
+              "ru": "Чайник",
               "ko": "주전자",
               "ar": "غلاية"
+            }
+          },
+          {
+            "id": "lawnmower",
+            "label": {
+              "en": "Lawn Mower",
+              "nl": "Grasmaaier",
+              "da": "Plæneklipper",
+              "de": "Rasenmäher",
+              "es": "Cortacésped",
+              "fr": "Tondeuse à gazon",
+              "it": "Tagliaerba",
+              "no": "Gressklipper",
+              "sv": "Gräsklippare",
+              "pl": "Kosiarka",
+              "ru": "Газонокосилка",
+              "ko": "잔디깎이",
+              "ar": "جزازة العشب"
             }
           },
           {
@@ -375,15 +897,15 @@
             "label": {
               "en": "Light",
               "nl": "Lamp",
-              "de": "Lampe",
-              "fr": "Lumière",
-              "it": "Luce",
-              "sv": "Lampa",
-              "no": "Lys",
-              "es": "Luz",
               "da": "Lys",
-              "ru": "Свет",
-              "pl": "Światło",
+              "de": "Lampe",
+              "es": "Lámpara",
+              "fr": "Lampe",
+              "it": "Lampada",
+              "no": "Lampe",
+              "sv": "Lampa",
+              "pl": "Oświetlenie",
+              "ru": "Лампа",
               "ko": "조명",
               "ar": "ضوء"
             }
@@ -393,17 +915,35 @@
             "label": {
               "en": "Lock",
               "nl": "Slot",
-              "de": "Schloss",
-              "fr": "Serrure",
-              "it": "Serratura",
-              "sv": "Lås",
-              "no": "Lås",
-              "es": "Cerradura",
               "da": "Lås",
-              "ru": "Замок",
+              "de": "Schloss",
+              "es": "Cerradura",
+              "fr": "Verrou",
+              "it": "Serratura",
+              "no": "Lås",
+              "sv": "Lås",
               "pl": "Zamek",
-              "ko": "잠금장치",
+              "ru": "Замок",
+              "ko": "잠금 장치",
               "ar": "قفل"
+            }
+          },
+          {
+            "id": "mediaplayer",
+            "label": {
+              "en": "Media Player",
+              "nl": "Mediaspeler",
+              "da": "Medieafspiller",
+              "de": "Medienabspielgerät",
+              "es": "Reproductor multimedia",
+              "fr": "Lecteur multimédia",
+              "it": "Lettore multimediale",
+              "no": "Mediespiller",
+              "sv": "Mediaspelare",
+              "pl": "Odtwarzacz multimedialny",
+              "ru": "Медиаплеер",
+              "ko": "미디어 플레이어",
+              "ar": "مشغل وسائط"
             }
           },
           {
@@ -411,17 +951,161 @@
             "label": {
               "en": "Microwave",
               "nl": "Magnetron",
+              "da": "Mikrobølgeovn",
               "de": "Mikrowelle",
+              "es": "Microondas",
               "fr": "Micro-ondes",
               "it": "Microonde",
-              "sv": "Mikrovågsugn",
               "no": "Mikrobølgeovn",
-              "es": "Microondas",
-              "da": "Mikrobølgeovn",
+              "sv": "Mikrovågsugn",
+              "pl": "Mikrofalówka",
               "ru": "Микроволновая печь",
-              "pl": "Kuchenka mikrofalowa",
               "ko": "전자레인지",
               "ar": "ميكروويف"
+            }
+          },
+          {
+            "id": "mop",
+            "label": {
+              "en": "Mop",
+              "nl": "Mop",
+              "da": "Moppe",
+              "de": "Mopp",
+              "es": "Limpiasuelos",
+              "fr": "Balai à franges",
+              "it": "Lavapavimenti",
+              "no": "Mopp",
+              "sv": "Mopp",
+              "pl": "Mop",
+              "ru": "Швабра",
+              "ko": "물걸레 청소기",
+              "ar": "ممسحة"
+            }
+          },
+          {
+            "id": "multicooker",
+            "label": {
+              "en": "Multicooker",
+              "nl": "Multicooker",
+              "da": "Multicooker",
+              "de": "Multikocher",
+              "es": "Robot de cocina",
+              "fr": "Multicuiseur",
+              "it": "Multicooker",
+              "no": "Multikoker",
+              "sv": "Multikokare",
+              "pl": "Multicooker",
+              "ru": "Мультиварка",
+              "ko": "멀티쿠커",
+              "ar": "جهاز طهي متعدد"
+            }
+          },
+          {
+            "id": "networkrouter",
+            "label": {
+              "en": "Network Router",
+              "nl": "Netwerkrouter",
+              "da": "Netværksrouter",
+              "de": "Netzwerk-Router",
+              "es": "Router",
+              "fr": "Routeur de réseau",
+              "it": "Router di rete",
+              "no": "Nettverksruter",
+              "sv": "Nätverksrouter",
+              "pl": "Router sieciowy",
+              "ru": "Сетевой маршрутизатор",
+              "ko": "네트워크 라우터",
+              "ar": "جهاز توجيه الشبكة"
+            }
+          },
+          {
+            "id": "oven",
+            "label": {
+              "en": "Oven",
+              "nl": "Oven",
+              "da": "Ovn",
+              "de": "Backofen",
+              "es": "Horno",
+              "fr": "Four",
+              "it": "Forno",
+              "no": "Stekeovn",
+              "sv": "Ugn",
+              "pl": "Piekarnik",
+              "ru": "Духовой шкаф",
+              "ko": "오븐",
+              "ar": "فرن"
+            }
+          },
+          {
+            "id": "oven_and_microwave",
+            "label": {
+              "en": "Combi Microwave Oven",
+              "nl": "Combimagnetron",
+              "da": "Kombimikrobølgeovn",
+              "de": "Kombi-Mikrowellenherd",
+              "es": "Horno-microondas",
+              "fr": "Four à micro-ondes combiné",
+              "it": "Forno a microonde combinato",
+              "no": "Kombi-mikrobølgeovn",
+              "sv": "Kombimikrovågsugn",
+              "pl": "Kuchenka mikrofalowa combi",
+              "ru": "Комбинированная микроволновая печь",
+              "ko": "전자레인지 겸 오븐",
+              "ar": "فرن ميكروويف مدمج"
+            }
+          },
+          {
+            "id": "petfeeder",
+            "label": {
+              "en": "Pet Feeder",
+              "nl": "Voerbak",
+              "da": "Foderautomat til kæledyr",
+              "de": "Futterspender",
+              "es": "Comedero para mascotas",
+              "fr": "Mangeoire pour animaux",
+              "it": "Distributore di cibo per animali domestici",
+              "no": "Kjæledyrmater",
+              "sv": "Foderautomat till husdjur",
+              "pl": "Karmnik dla zwierząt",
+              "ru": "Кормушка для животных",
+              "ko": "펫 급식기",
+              "ar": "مغذية حيوانات أليفة"
+            }
+          },
+          {
+            "id": "pump",
+            "label": {
+              "en": "Pump",
+              "nl": "Pompen",
+              "da": "Pumpe",
+              "de": "Pumpe",
+              "es": "Bomba",
+              "fr": "Pompe",
+              "it": "Pompa",
+              "no": "Pumpe",
+              "sv": "Pump",
+              "pl": "Pompa",
+              "ru": "Насос",
+              "ko": "펌프",
+              "ar": "المضخة"
+            }
+          },
+          {
+            "id": "radiator",
+            "label": {
+              "en": "Radiator",
+              "nl": "Radiator",
+              "da": "Radiator",
+              "de": "Heizkörper",
+              "es": "Radiador",
+              "fr": "Radiateur",
+              "it": "Radiatore",
+              "no": "Radiator",
+              "sv": "Element",
+              "pl": "Grzejnik",
+              "ru": "Обогреватель",
+              "ko": "라디에이터",
+              "ar": "رادياتير"
             }
           },
           {
@@ -429,17 +1113,35 @@
             "label": {
               "en": "Remote",
               "nl": "Afstandsbediening",
+              "da": "Fjernbetjening",
               "de": "Fernbedienung",
+              "es": "Mando a distancia",
               "fr": "Télécommande",
               "it": "Telecomando",
-              "sv": "Fjärrkontroll",
               "no": "Fjernkontroll",
-              "es": "Mando a distancia",
-              "da": "Fjernbetjening",
-              "ru": "Пульт ДУ",
+              "sv": "Fjärrkontroll",
               "pl": "Pilot",
+              "ru": "Пульт",
               "ko": "리모컨",
-              "ar": "ريموت"
+              "ar": "جهاز تحكم عن بعد"
+            }
+          },
+          {
+            "id": "scooter",
+            "label": {
+              "en": "Scooter",
+              "nl": "Scooter",
+              "da": "Scooter",
+              "de": "Motorroller",
+              "es": "Scooter",
+              "fr": "Trottinette",
+              "it": "Scooter",
+              "no": "Scooter",
+              "sv": "Skoter",
+              "pl": "Skuter",
+              "ru": "Самокат",
+              "ko": "스쿠터",
+              "ar": "سكوتر"
             }
           },
           {
@@ -447,17 +1149,89 @@
             "label": {
               "en": "Sensor",
               "nl": "Sensor",
+              "da": "Sensor",
               "de": "Sensor",
+              "es": "Sensor",
               "fr": "Capteur",
               "it": "Sensore",
-              "sv": "Sensor",
               "no": "Sensor",
-              "es": "Sensor",
-              "da": "Sensor",
-              "ru": "Датчик",
+              "sv": "Sensor",
               "pl": "Czujnik",
+              "ru": "Датчик",
               "ko": "센서",
-              "ar": "حساس"
+              "ar": "مستشعر"
+            }
+          },
+          {
+            "id": "service",
+            "label": {
+              "en": "Service",
+              "nl": "Service",
+              "da": "Tjeneste",
+              "de": "Dienst",
+              "es": "Servicio",
+              "fr": "Service",
+              "it": "Servizio",
+              "no": "Tjeneste",
+              "sv": "Service",
+              "pl": "Usługa",
+              "ru": "Сервис",
+              "ko": "서비스",
+              "ar": "خدمة"
+            }
+          },
+          {
+            "id": "settopbox",
+            "label": {
+              "en": "Set-top Box",
+              "nl": "Settopbox",
+              "da": "Tv-modtagerboks",
+              "de": "Set-Top-Box",
+              "es": "Descodificador",
+              "fr": "Décodeur",
+              "it": "Set-top box",
+              "no": "TV-mottaker",
+              "sv": "Digitalbox",
+              "pl": "Dekoder",
+              "ru": "Ресивер",
+              "ko": "셋톱박스",
+              "ar": "جهاز استقبال"
+            }
+          },
+          {
+            "id": "shutterblinds",
+            "label": {
+              "en": "Shutter Blinds",
+              "nl": "Jaloezieën",
+              "da": "Persienner",
+              "de": "Jalousien",
+              "es": "Persianas",
+              "fr": "Volets roulants",
+              "it": "Tapparelle",
+              "no": "Persienner",
+              "sv": "Persienner",
+              "pl": "Żaluzje",
+              "ru": "Жалюзи",
+              "ko": "셔터 블라인드",
+              "ar": "ستائر متحركة"
+            }
+          },
+          {
+            "id": "siren",
+            "label": {
+              "en": "Siren",
+              "nl": "Sirene",
+              "da": "Sirene",
+              "de": "Sirene",
+              "es": "Alarma",
+              "fr": "Sirène",
+              "it": "Allarme",
+              "no": "Sirene",
+              "sv": "Siren",
+              "pl": "Syrena",
+              "ru": "Сирена",
+              "ko": "사이렌",
+              "ar": "صفارة إنذار"
             }
           },
           {
@@ -465,53 +1239,89 @@
             "label": {
               "en": "Smoke Alarm",
               "nl": "Rookmelder",
+              "da": "Røgalarm",
               "de": "Rauchmelder",
+              "es": "Detector de humo",
               "fr": "Détecteur de fumée",
               "it": "Rilevatore di fumo",
-              "sv": "Brandvarnare",
               "no": "Røykvarsler",
-              "es": "Detector de humo",
-              "da": "Røgalarm",
-              "ru": "Дымовая сигнализация",
+              "sv": "Rökalarm",
               "pl": "Alarm przeciwdymny",
-              "ko": "화재 경보기",
+              "ru": "Датчик дыма",
+              "ko": "연기 감지기",
               "ar": "إنذار الدخان"
             }
           },
           {
             "id": "socket",
             "label": {
-              "en": "Socket",
-              "nl": "Stopcontact",
-              "de": "Steckdose",
-              "fr": "Prise",
-              "it": "Presa",
-              "sv": "Uttag",
-              "no": "Stikkontakt",
-              "es": "Enchufe",
+              "en": "Wall Plug",
+              "nl": "Schakeldoos",
               "da": "Stikkontakt",
-              "ru": "Розетка",
-              "pl": "Gniazdo",
-              "ko": "소켓",
-              "ar": "مقبس"
+              "de": "Steckdose",
+              "es": "Enchufe de pared",
+              "fr": "Prise murale",
+              "it": "Presa a muro",
+              "no": "Veggkontakt",
+              "sv": "Väggkontakt",
+              "pl": "Wtyczka",
+              "ru": "Настенная розетка",
+              "ko": "벽면 콘센트",
+              "ar": "قابس الحائط"
+            }
+          },
+          {
+            "id": "solarpanel",
+            "label": {
+              "en": "Solar Panel",
+              "nl": "Zonnepaneel",
+              "da": "Solpanel",
+              "de": "Solarpanel",
+              "es": "Panel solar",
+              "fr": "Panneau solaire",
+              "it": "Pannello solare",
+              "no": "Solpanel",
+              "sv": "Solpanel",
+              "pl": "Panel fotowoltaiczny",
+              "ru": "Солнечная панель",
+              "ko": "태양광 패널",
+              "ar": "لوحة شمسية"
             }
           },
           {
             "id": "speaker",
             "label": {
               "en": "Speaker",
-              "nl": "Luidspreker",
+              "nl": "Speaker",
+              "da": "Højttaler",
               "de": "Lautsprecher",
+              "es": "Altavoz",
               "fr": "Haut-parleur",
               "it": "Altoparlante",
-              "sv": "Högtalare",
               "no": "Høyttaler",
-              "es": "Altavoz",
-              "da": "Højttaler",
-              "ru": "Динамик",
+              "sv": "Högtalare",
               "pl": "Głośnik",
+              "ru": "Колонка",
               "ko": "스피커",
-              "ar": "مكبر صوت"
+              "ar": "سماعة"
+            }
+          },
+          {
+            "id": "sprinkler",
+            "label": {
+              "en": "Sprinkler",
+              "nl": "Sprinkler",
+              "da": "Sprinkler",
+              "de": "Sprinkleranlage",
+              "es": "Aspersor",
+              "fr": "Arrosage",
+              "it": "Irrigatore",
+              "no": "Sprinkler",
+              "sv": "Sprinkler",
+              "pl": "Zraszacz",
+              "ru": "Спринклер",
+              "ko": "스프링클러",
+              "ar": "رشاش"
             }
           },
           {
@@ -519,16 +1329,16 @@
             "label": {
               "en": "Sunshade",
               "nl": "Zonnescherm",
-              "de": "Sonnenschutz",
-              "fr": "Pare-soleil",
-              "it": "Tenda da sole",
-              "sv": "Solskydd",
-              "no": "Solskjerming",
+              "da": "Markise",
+              "de": "Sonnenschirm",
               "es": "Toldo",
-              "da": "Solafskærmning",
-              "ru": "Навес от солнца",
+              "fr": "Auvent",
+              "it": "Parasole",
+              "no": "Markise",
+              "sv": "Markis",
               "pl": "Markiza",
-              "ko": "차양",
+              "ru": "Навес",
+              "ko": "햇빛 가리개",
               "ar": "مظلة شمسية"
             }
           },
@@ -537,33 +1347,33 @@
             "label": {
               "en": "Thermostat",
               "nl": "Thermostaat",
+              "da": "Termostat",
               "de": "Thermostat",
+              "es": "Termostato",
               "fr": "Thermostat",
               "it": "Termostato",
-              "sv": "Termostat",
               "no": "Termostat",
-              "es": "Termostato",
-              "da": "Termostat",
-              "ru": "Термостат",
+              "sv": "Termostat",
               "pl": "Termostat",
-              "ko": "온도 조절기",
-              "ar": "ترموستات"
+              "ru": "Термостат",
+              "ko": "온도 조절 장치",
+              "ar": "ثرموستات"
             }
           },
           {
             "id": "tv",
             "label": {
               "en": "TV",
-              "nl": "Tv",
+              "nl": "TV",
+              "da": "TV",
               "de": "TV",
+              "es": "TV",
               "fr": "TV",
               "it": "TV",
-              "sv": "TV",
               "no": "TV",
-              "es": "TV",
-              "da": "TV",
-              "ru": "ТВ",
-              "pl": "TV",
+              "sv": "TV",
+              "pl": "Telewizor",
+              "ru": "Телевизор",
               "ko": "TV",
               "ar": "تلفزيون"
             }
@@ -573,17 +1383,71 @@
             "label": {
               "en": "Vacuum Cleaner",
               "nl": "Stofzuiger",
+              "da": "Støvsuger",
               "de": "Staubsauger",
+              "es": "Aspiradora",
               "fr": "Aspirateur",
               "it": "Aspirapolvere",
-              "sv": "Dammsugare",
               "no": "Støvsuger",
-              "es": "Aspiradora",
-              "da": "Støvsuger",
-              "ru": "Пылесос",
+              "sv": "Dammsugare",
               "pl": "Odkurzacz",
-              "ko": "진공 청소기",
+              "ru": "Пылесос",
+              "ko": "진공청소기",
               "ar": "مكنسة كهربائية"
+            }
+          },
+          {
+            "id": "vehicle",
+            "label": {
+              "en": "Vehicle",
+              "nl": "Voertuig",
+              "da": "Køretøj",
+              "de": "Fahrzeug",
+              "es": "Vehículo",
+              "fr": "Véhicule",
+              "it": "Veicolo",
+              "no": "Kjøretøy",
+              "sv": "Fordon",
+              "pl": "Pojazd",
+              "ru": "Транспортное средство",
+              "ko": "차량",
+              "ar": "مركبة"
+            }
+          },
+          {
+            "id": "washer",
+            "label": {
+              "en": "Washing Machine",
+              "nl": "Wasmachine",
+              "da": "Vaskemaskine",
+              "de": "Waschmaschine",
+              "es": "Lavadora",
+              "fr": "Lave-linge",
+              "it": "Lavatrice",
+              "no": "Vaskemaskin",
+              "sv": "Tvättmaskin",
+              "pl": "Pralka",
+              "ru": "Стиральная машина",
+              "ko": "세탁기",
+              "ar": "غسالة"
+            }
+          },
+          {
+            "id": "washer_and_dryer",
+            "label": {
+              "en": "Washer & Dryer",
+              "nl": "Wasmachine & droger",
+              "da": "Vaskemaskine og tørretumbler",
+              "de": "Waschmaschine mit Trockner",
+              "es": "Lavadora-secadora",
+              "fr": "Lave-linge et sèche-linge",
+              "it": "Lavatrice e asciugatrice",
+              "no": "Vaskemaskin og tørketrommel",
+              "sv": "Tvättmaskin och torktumlare",
+              "pl": "Pralko-suszarka",
+              "ru": "Стиральная машина и сушилка",
+              "ko": "세탁기 겸 건조기",
+              "ar": "غسالة ومجفف"
             }
           },
           {
@@ -591,17 +1455,53 @@
             "label": {
               "en": "Water Heater",
               "nl": "Boiler",
+              "da": "Vandvarmer",
               "de": "Warmwasserbereiter",
+              "es": "Calentador de agua",
               "fr": "Chauffe-eau",
               "it": "Scaldabagno",
-              "sv": "Varmvattenberedare",
               "no": "Varmtvannsbereder",
-              "es": "Calentador de agua",
-              "da": "Vandvarmer",
-              "ru": "Водонагреватель",
+              "sv": "Varmvattenberedare",
               "pl": "Podgrzewacz wody",
+              "ru": "Водонагреватель",
               "ko": "온수기",
               "ar": "سخان مياه"
+            }
+          },
+          {
+            "id": "waterpurifier",
+            "label": {
+              "en": "Water Purifier",
+              "nl": "Waterzuiveraar",
+              "da": "Vandrensningsanlæg",
+              "de": "Wasseraufbereiter",
+              "es": "Purificador de agua",
+              "fr": "Purificateur d'eau",
+              "it": "Depuratore d'acqua",
+              "no": "Vannrenser",
+              "sv": "Vattenrenare",
+              "pl": "Oczyszczacz wody",
+              "ru": "Очиститель воды",
+              "ko": "정수기",
+              "ar": "جهاز تنقية المياه"
+            }
+          },
+          {
+            "id": "watervalve",
+            "label": {
+              "en": "Water Valve",
+              "nl": "Waterklep",
+              "da": "Vandventil",
+              "de": "Wasserventil",
+              "es": "Válvula de agua",
+              "fr": "Robinet d'adduction d'eau",
+              "it": "Valvola idraulica",
+              "no": "Vannventil",
+              "sv": "Vattenventil",
+              "pl": "Zawór wodny",
+              "ru": "Водяной клапан",
+              "ko": "워터 밸브",
+              "ar": "صمام مياه"
             }
           },
           {
@@ -609,16 +1509,16 @@
             "label": {
               "en": "Window Coverings",
               "nl": "Raambekleding",
-              "de": "Fensterabdeckungen",
-              "fr": "Couvre-fenêtres",
-              "it": "Tende",
-              "sv": "Fönsterbeklädnad",
-              "no": "Vindusdekking",
-              "es": "Revestimientos de ventanas",
-              "da": "Vinduesbeklædning",
-              "ru": "Оконные покрытия",
+              "da": "Vinduesdække",
+              "de": "Fenster-Abdeckungen",
+              "es": "Cobertores de ventanas",
+              "fr": "Couverture de fenêtre",
+              "it": "Rivestimenti per finestre",
+              "no": "Vindusskjerming",
+              "sv": "Fönsterskydd",
               "pl": "Osłony okienne",
-              "ko": "창문 덮개",
+              "ru": "Оконные навесы",
+              "ko": "창문 커버",
               "ar": "أغطية النوافذ"
             }
           }

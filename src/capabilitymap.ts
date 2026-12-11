@@ -566,78 +566,107 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
   return mappings;
 }
 
-// Map Z2M device description to Homey class and icon. First hit is chosen.
-// Format: '(part of) description': ['homeyClass', 'iconName']
-const classIconMap: { [key: string]: [string, string] } = {
-  'door sensor': ['sensor', 'contact.svg'],
-  'contact sensor': ['sensor', 'contact.svg'],
-  'radiator valve': ['thermostat', 'radiator_valve.svg'],
-  thermostat: ['thermostat', 'thermostat.svg'],
-  w100: ['thermostat', 'thermostat.svg'],
-  'soil sensor': ['sensor', 'soil_sensor.svg'],
-  'soil moisture': ['sensor', 'soil_sensor.svg'],
-  'vibration sensor': ['sensor', 'vibration_sensor.svg'],
-  'pressure sensor': ['sensor', 'vibration_sensor.svg'],
-  'wireless switch': ['sensor', 'wireless_switch.svg'],
-  'dimmer switch': ['sensor', 'wireless_switch.svg'],
-  'on/off switch': ['sensor', 'wireless_switch.svg'],
-  motion: ['sensor', 'motion.svg'],
-  presence: ['sensor', 'motion.svg'],
-  occupancy: ['sensor', 'motion.svg'],
-  'human breathe': ['sensor', 'motion.svg'],
-  'wall switch module': ['button', 'wireless_switch.svg'],
-  'smart button': ['button', 'wireless_switch.svg'],
-  // Model specific keys must stay above the generic keys below, or they get shadowed
-  // (e.g. RODRET is described as a 'wireless dimmer/power switch' and would match 'dimmer')
-  'tradfri shortcut': ['button', 'wireless_switch.svg'],
-  rodret: ['button', 'wireless_switch.svg'],
-  somrig: ['button', 'wireless_switch.svg'],
-  '2 gang switch module': ['socket', '2gangswitch.svg'],
-  '2 channel dimmer': ['light', '2gangdimmer.svg'],
-  plug: ['socket', 'socket.svg'],
-  bulb: ['light', 'light.svg'],
-  gu10: ['light', 'light.svg'],
-  e27: ['light', 'light.svg'],
-  dimmer: ['light', 'light.svg'],
-  bloom: ['light', 'light.svg'],
-  lightstrip: ['light', 'light.svg'],
-  'led controller': ['light', 'light.svg'],
-  led: ['light', 'light.svg'],
-  'hue go': ['light', 'light.svg'],
-  'mec driver': ['light', 'light.svg'],
-  fyrtur: ['windowcoverings', 'window_coverings.svg'],
-  kadrilj: ['windowcoverings', 'window_coverings.svg'],
-  praktlysing: ['windowcoverings', 'window_coverings.svg'],
-  tredansen: ['windowcoverings', 'window_coverings.svg'],
-  'cover mode': ['windowcoverings', 'window_coverings.svg'],
-  curtain: ['windowcoverings', 'curtains.svg'],
-  parasol: ['sensor', 'contact.svg'],
-  twinguard: ['smokealarm', 'smoke_detector.svg'],
-  smoke: ['smokealarm', 'smoke_detector.svg'],
-  'air quality': ['sensor', 'smoke_detector.svg'],
-  // Guards: these devices are named '... remote ...' but are not remotes. Keep above the 'remote' key
-  outlet: ['socket', 'socket.svg'],
-  'power switch': ['socket', 'socket.svg'],
-  'pci e card': ['socket', 'socket.svg'],
-  'gas lock': ['other', 'icon.svg'],
-  // YOKIS MFP-UP is a wired pilot wire heating module: 'Remote module for pilot wire heating system'
-  'pilot wire': ['heater', 'thermostat.svg'],
-  'temperature probe': ['sensor', 'icon.svg'],
-  'toggle switch': ['sensor', 'wireless_switch.svg'],
-  keypad: ['button', 'wireless_switch.svg'],
-  remote: ['remote', 'remote_control.svg'],
-  'weather station': ['sensor', 'weather_station.svg'],
+// Homey class and icon of a device. The exposes say what a device does, so they decide; the
+// description is free text and only refines the result. In every list the first hit wins.
+type ClassIcon = [string, string];
+
+// Description keywords that refine the class the exposes gave
+const descriptionRefinements: { [homeyClass: string]: [string, ClassIcon][] } = {
+  windowcoverings: [
+    ['garage', ['garagedoor', 'garage_door.svg']],
+    ['curtain', ['curtain', 'curtains.svg']],
+    ['awning', ['sunshade', 'sunshade.svg']],
+    ['sunshade', ['sunshade', 'sunshade.svg']],
+    ['shutter', ['shutterblinds', 'blinds.svg']],
+    ['blind', ['blinds', 'blinds.svg']],
+    ['roller', ['blinds', 'blinds.svg']],
+    ['shade', ['blinds', 'blinds.svg']],
+  ],
+  thermostat: [
+    ['valve', ['thermostat', 'radiator_valve.svg']],
+    ['trv', ['thermostat', 'radiator_valve.svg']],
+    ['thermostat', ['thermostat', 'thermostat.svg']],
+    ['heater', ['heater', 'heater.svg']],
+    ['radiator', ['heater', 'heater.svg']],
+    ['pilot wire', ['heater', 'heater.svg']],
+  ],
+  fan: [
+    ['purifier', ['airpurifier', 'fan.svg']],
+  ],
+  light: [
+    ['2 channel dimmer', ['light', '2gangdimmer.svg']],
+    ['strip', ['light', 'led_strip.svg']],
+  ],
+  socket: [
+    ['siren', ['siren', 'siren.svg']],
+    ['garage', ['garagedoor', 'garage_door.svg']],
+    ['gas', ['other', 'icon.svg']],
+    ['valve', ['watervalve', 'water_valve.svg']],
+    ['pilot wire', ['heater', 'heater.svg']],
+    ['heater', ['heater', 'heater.svg']],
+    ['radiator', ['heater', 'heater.svg']],
+    ['thermostat', ['thermostat', 'thermostat.svg']],
+    ['power strip', ['socket', 'power_strip.svg']],
+    ['plug', ['socket', 'socket.svg']],
+    ['outlet', ['socket', 'socket.svg']],
+    ['socket', ['socket', 'socket.svg']],
+    ['2 gang', ['socket', '2gangswitch.svg']],
+  ],
+  sensor: [
+    ['pilot wire', ['heater', 'heater.svg']],
+    ['keypad', ['button', 'wireless_switch.svg']],
+  ],
+  remote: [
+    ['vibration', ['sensor', 'vibration_sensor.svg']],
+    ['doorbell', ['doorbell', 'doorbell.svg']],
+    ['remote', ['remote', 'remote_control.svg']],
+  ],
 };
 
-// Fallback map used when the description matches nothing in classIconMap above.
-// Maps an exposed Z2M property to a Homey class and icon. First hit is chosen.
-// Format: 'z2m property': ['homeyClass', 'iconName']
-const propertyClassIconMap: { [key: string]: [string, string] } = {
-  contact: ['sensor', 'contact.svg'],
-  occupancy: ['sensor', 'motion.svg'],
-  presence: ['sensor', 'motion.svg'],
-  lock_state: ['lock', 'lock.svg'],
+// Description keywords for a device whose exposes say nothing about what it is
+const descriptionFallback: [string, ClassIcon][] = [
+  ['smoke', ['smokealarm', 'smoke_detector.svg']],
+  ['contact', ['sensor', 'contact.svg']],
+  ['door sensor', ['sensor', 'contact.svg']],
+  ['motion', ['sensor', 'motion.svg']],
+];
+
+// Default icon per class the exposes give
+const classIcons: { [homeyClass: string]: string } = {
+  lock: 'lock.svg',
+  thermostat: 'thermostat.svg',
+  windowcoverings: 'window_coverings.svg',
+  fan: 'fan.svg',
+  smokealarm: 'smoke_detector.svg',
+  siren: 'siren.svg',
+  light: 'light.svg',
+  socket: 'switch_module.svg',
+  remote: 'wireless_switch.svg',
 };
+
+// Exposed properties that make a device without anything to control a sensor, with their icon.
+// Detections come before the action of a button, measurements after it: a button can also measure
+// the temperature.
+const detectionProperties: [string, string][] = [
+  ['water_leak', 'water_leak.svg'],
+  ['contact', 'contact.svg'],
+  ['occupancy', 'motion.svg'],
+  ['presence', 'motion.svg'],
+  ['vibration', 'vibration_sensor.svg'],
+  ['soil_moisture', 'soil_sensor.svg'],
+  ['wind_speed', 'weather_station.svg'],
+  ['co2', 'air_quality.svg'],
+  ['voc', 'air_quality.svg'],
+  ['pm25', 'air_quality.svg'],
+  ['formaldehyd', 'air_quality.svg'],
+];
+const measurementProperties: [string, string][] = [
+  ['temperature', 'temperature_sensor.svg'],
+  ['humidity', 'temperature_sensor.svg'],
+  ['illuminance', 'light_sensor.svg'],
+  ['energy', 'energy_meter.svg'],
+  ['power', 'energy_meter.svg'],
+];
 
 // Measurements a light itself can report. Any other measurement, such as CO2 or PM2.5, makes a
 // device with a light expose a sensor with a status light, not a light.
@@ -648,47 +677,51 @@ function measuresSomething(device: Z2MDevice) {
     .some((cap) => cap.startsWith('measure_') && !LIGHT_MEASUREMENTS.includes(cap)));
 }
 
-export function mapClassAndIcon(device: Z2MDevice) {
-  let icon = 'icon.svg';
-  let homeyClass = 'other';
-  // Whether a description keyword matched at all. This cannot be derived from homeyClass, because
-  // a guard entry may deliberately map to 'other' ('gas lock') and must then still suppress the
-  // property fallback below, instead of being overwritten by it.
-  let descriptionMatched = false;
-  if (device.definition?.description) {
-    const d = device.definition.description.toLowerCase();
-    // Iterate in reverse order so that more specific matches (earlier in the map) take precedence
-    Object.entries(classIconMap).reverse().forEach(([key, value]) => {
-      if (d.includes(key.toLowerCase())) {
-        icon = value[1];
-        homeyClass = value[0];
-        descriptionMatched = true;
-      }
+// The class from the exposes alone: what the device can be controlled as, else what it senses
+function classFromExposes(device: Z2MDevice): ClassIcon | null {
+  const exposes = device.definition?.exposes || [];
+  const types = new Set(exposes.map((expose) => expose.type));
+  const properties = new Set<string>();
+  exposes.forEach((expose) => {
+    if (expose.property) properties.add(expose.property);
+    expose.features?.forEach((feature) => {
+      if (feature.property) properties.add(feature.property);
     });
+  });
+  const withIcon = (homeyClass: string): ClassIcon => [homeyClass, classIcons[homeyClass]];
+
+  if (types.has('lock') || properties.has('lock_state')) return withIcon('lock');
+  if (types.has('climate')) return withIcon('thermostat');
+  if (types.has('cover')) return withIcon('windowcoverings');
+  if (types.has('fan')) return withIcon('fan');
+  if (['smoke', 'smoke_state', 'smoke_sensor_state', 'smoke_alarm_1'].some((property) => properties.has(property))) return withIcon('smokealarm');
+  if (properties.has('warning')) return withIcon('siren');
+  if (types.has('light') && !measuresSomething(device)) return withIcon('light');
+  if (types.has('switch')) return withIcon('socket');
+  const detection = detectionProperties.find(([property]) => properties.has(property));
+  if (detection) return ['sensor', detection[1]];
+  if (properties.has('action')) return withIcon('remote');
+  const measurement = measurementProperties.find(([property]) => properties.has(property));
+  if (measurement) return ['sensor', measurement[1]];
+  return null;
+}
+
+export function mapClassAndIcon(device: Z2MDevice): { homeyClass: string, icon: string } {
+  const description = (device.definition?.description || '').toLowerCase();
+  if (/range extender|repeater/.test(description)) return { homeyClass: 'other', icon: 'range_extender.svg' };
+
+  const fromExposes = classFromExposes(device);
+  if (!fromExposes) {
+    const fallback = descriptionFallback.find(([keyword]) => description.includes(keyword));
+    const [homeyClass, icon] = fallback ? fallback[1] : ['other', 'icon.svg'];
+    return { homeyClass, icon };
   }
-  // The description is free text and does not always contain a known keyword. The SONOFF
-  // SNZB-04 is described as 'Contact sensor' and the ZY-M100-S_2 as 'Mini human breathe
-  // sensor', so keyword-only matching leaves such devices as a class-less 'other' device.
-  // Fall back to the exposed properties in that case.
-  if (!descriptionMatched && device.definition?.exposes?.some((expose) => expose.type === 'light')
-    && !measuresSomething(device)) {
-    return { homeyClass: 'light', icon: 'light.svg' };
-  }
-  if (!descriptionMatched && device.definition?.exposes) {
-    const properties = new Set<string>();
-    device.definition.exposes.forEach((expose) => {
-      if (expose.property) properties.add(expose.property);
-      expose.features?.forEach((feature) => {
-        if (feature.property) properties.add(feature.property);
-      });
-    });
-    const match = Object.entries(propertyClassIconMap)
-      .find(([property]) => properties.has(property));
-    if (match) {
-      homeyClass = match[1][0];
-      icon = match[1][1];
-    }
-  }
+
+  const refinement = (descriptionRefinements[fromExposes[0]] || [])
+    .find(([keyword]) => description.includes(keyword));
+  const [homeyClass, icon] = refinement ? refinement[1] : fromExposes;
+  // A remote that is not described as one is a set of buttons
+  if (homeyClass === 'remote' && !refinement) return { homeyClass: 'button', icon };
   return { homeyClass, icon };
 }
 

@@ -25,8 +25,9 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 import Homey from 'homey';
 import crypto from 'crypto';
 import {
-  mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature,
+  mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature, mapClassAndIcon,
 } from '../capabilitymap';
+import legacyClassAndIcon from '../legacyclass';
 import {
   CapabilityMapping, CapabilityMappings, DeviceAvailability, Z2MDevice, Z2MGroup, DeviceSettings, CapabilityOptions, Z2MState,
 } from '../types';
@@ -59,6 +60,8 @@ export type DeviceStore = {
   // Signature of capabilityMappings as stored, so comparing against a freshly mapped definition
   // does not have to re-serialize the stored mapping on every device list update
   mappingsSignature?: string;
+  // Set once the class of app version 3.4 was checked against the current class mapping
+  classMigrated?: boolean;
 };
 
 export default abstract class Zigbee2MQTTDevice extends Homey.Device {
@@ -120,6 +123,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       await this.migrateStore();
       await this.registerHomeyEventListeners();
       await this.checkChangedOrDeleted();
+      await this.migrateClass();
       await this.runExclusive(async () => {
         await this.migrate();
         await this.registerListeners();
@@ -193,7 +197,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
     // Remove unexpected store values
     if (this.store) {
-      const keysToKeep = ['capabilityMappings', 'storeVersion', 'discoveredProperties', 'mappingsSignature'];
+      const keysToKeep = ['capabilityMappings', 'storeVersion', 'discoveredProperties', 'mappingsSignature', 'classMigrated'];
       for (const key of Object.keys(this.store)) {
         if (!keysToKeep.includes(key)) {
           this.log(`Removing deprecated ${key} from store for ${this.getName()}`);
@@ -256,6 +260,25 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     }
 
     return finish();
+  }
+
+  // Moves a device that still has the class app version 3.4 gave it to the current class mapping.
+  // A class the user chose is kept. Runs once, so the user can pick the old class again later.
+  async migrateClass() {
+    if (this.store?.classMigrated) return;
+    const deviceInfo = this.getDeviceInfo();
+    const device = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
+    if (!device) return;
+    const currentClass = this.getSettings().homeyclass;
+    const { homeyClass } = mapClassAndIcon(device);
+    if (currentClass === legacyClassAndIcon(device).homeyClass && currentClass !== homeyClass) {
+      this.log(`migrating class of ${this.getName()} from ${currentClass} to ${homeyClass}`);
+      await this.setSettings({ homeyclass: homeyClass });
+      this.settings = this.getSettings() as DeviceSettings;
+      await this.setClass(homeyClass);
+    }
+    await this.setStoreValue('classMigrated', true);
+    this.store = this.getStore() as DeviceStore;
   }
 
   async migrate() {
