@@ -381,7 +381,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         capOptions.max = expose.value_max;
         if (expose.value_step) capOptions.step = expose.value_step;
       }
-      const values = deviceEnumValues(homeyCapability, expose, this.manifestEnumValues(homeyCapability));
+      const values = this.isAppEnum(homeyCapability)
+        && deviceEnumValues(homeyCapability, expose, this.manifestEnumValues(homeyCapability));
       if (values) capOptions.values = values;
 
       if (Object.keys(capOptions).length > 0
@@ -408,6 +409,11 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
 
   private manifestTitle(capability: string): unknown {
     return (this.driver.manifest as any).capabilitiesOptions?.[capability]?.title;
+  }
+
+  // An enum capability of this app: a text or boolean capability has no picker
+  private isAppEnum(capability: string): boolean {
+    return (this.homey.manifest as any).capabilities?.[capability.split('.')[0]]?.type === 'enum';
   }
 
   private manifestEnumValues(capability: string): EnumValue[] {

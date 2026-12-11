@@ -337,6 +337,9 @@ test('preset and system_mode pickers get the device\'s own values', () => {
   assert.deepEqual(values[1].title, { en: 'Temporary manual' });
   assert.equal(deviceEnumValues('system_mode', enumExpose('system_mode', ['off', 'heat'], 7)).length, 2);
   assert.equal(deviceEnumValues('temperature_unit', enumExpose('temperature_unit', ['celsius'], 7)), undefined);
+  // TO-Q-SY1-JZT: values the manifest does not have, which Homey would refuse
+  const indicator = deviceEnumValues('indicator_mode', enumExpose('indicator_mode', ['off', 'on_off', 'off_on'], 7));
+  assert.deepEqual(indicator.map((v) => v.id), ['off', 'on_off', 'off_on']);
 });
 
 test('every device-valued enum capability passes the Z2M value through unchanged', () => {
