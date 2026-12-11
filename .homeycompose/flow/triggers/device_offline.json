@@ -1,0 +1,66 @@
+{
+  "title": {
+    "en": "A device went offline",
+    "nl": "Een apparaat ging offline",
+    "da": "En enhed gik offline",
+    "de": "Ein Gerät ging offline",
+    "es": "Un dispositivo se desconectó",
+    "fr": "Un appareil est passé hors ligne",
+    "it": "Un dispositivo è andato offline",
+    "no": "En enhet gikk offline",
+    "sv": "En enhet gick offline",
+    "pl": "Urządzenie przeszło w tryb offline",
+    "ru": "Устройство отключилось",
+    "ko": "장치가 오프라인 상태가 됨",
+    "ar": "أصبح جهاز غير متصل"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=bridge"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device_name",
+      "type": "string",
+      "title": {
+        "en": "Device name",
+        "nl": "Apparaatnaam",
+        "da": "Enhedsnavn",
+        "de": "Gerätename",
+        "es": "Nombre del dispositivo",
+        "fr": "Nom de l'appareil",
+        "it": "Nome del dispositivo",
+        "no": "Enhetsnavn",
+        "sv": "Enhetsnamn",
+        "pl": "Nazwa urządzenia",
+        "ru": "Имя устройства",
+        "ko": "장치 이름",
+        "ar": "اسم الجهاز"
+      },
+      "example": "Kitchen light"
+    },
+    {
+      "name": "ieee_address",
+      "type": "string",
+      "title": {
+        "en": "Zigbee ID",
+        "nl": "Zigbee-ID",
+        "da": "Zigbee-ID",
+        "de": "Zigbee-ID",
+        "es": "ID de Zigbee",
+        "fr": "ID Zigbee",
+        "it": "ID Zigbee",
+        "no": "Zigbee-ID",
+        "sv": "Zigbee-ID",
+        "pl": "Identyfikator Zigbee",
+        "ru": "Zigbee ID",
+        "ko": "Zigbee ID",
+        "ar": "معرّف Zigbee"
+      },
+      "example": "0x00158d0001a2b3c4"
+    }
+  ]
+}

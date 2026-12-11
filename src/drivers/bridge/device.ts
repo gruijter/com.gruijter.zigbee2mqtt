@@ -239,10 +239,18 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
 
           // check for devices online/offline
           if (topic.includes('availability')) {
-            const deviceName = topic.split('/').slice(-2, -1)[0];
+            const deviceName = topic.slice(this.baseTopic.length + 1, -'/availability'.length);
             const idx = this.devices.findIndex((dev) => dev.friendly_name === deviceName);
-            if (idx !== -1) this.devices[idx].availability = info && info.state;
-            // console.log(this.devices[idx]);
+            if (idx !== -1) {
+              const previous = this.devices[idx].availability;
+              const state = info && info.state;
+              this.devices[idx].availability = state;
+              if (previous && previous !== state && (state === 'offline' || state === 'online')) {
+                this.homey.flow.getDeviceTriggerCard(`device_${state}`)
+                  .trigger(this, { device_name: deviceName, ieee_address: this.devices[idx].ieee_address })
+                  .catch(this.error);
+              }
+            }
             const unavailables = this.devices.filter((dev) => dev.availability === 'offline');
             await this.setCapability('meter_offline_devices', unavailables.length);
           }
