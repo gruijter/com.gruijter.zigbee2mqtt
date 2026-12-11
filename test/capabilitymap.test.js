@@ -355,6 +355,53 @@ test('energy values are converted to the unit of the Homey capability', () => {
   assert.deepEqual(toHomey('active_power', 'mWt', 1500), { measure_power: 1.5 });
   assert.deepEqual(toHomey('current', 'mA', 250), { measure_current: 0.25 });
   assert.deepEqual(toHomey('energy', undefined, 5), { meter_power: 5 });
-  assert.deepEqual(standardUnit('meter_power.tier1', 'Wh'), { unit: 'kWh', scale: 0.001 });
-  assert.equal(standardUnit('measure_temperature', '°C'), undefined);
+  assert.equal(standardUnit('meter_power.tier1', 'Wh').unit, 'kWh');
+  assert.deepEqual(toHomey('pressure', 'kPa', 101.3), { measure_pressure: 1013 });
+  assert.equal(standardUnit('measure_temperature', '°F').convert(212), 100);
+  assert.equal(standardUnit('measure_humidity', '%'), undefined);
+});
+
+test('read only values without a manual mapping get a capability by type and unit', () => {
+  const mappings = mapCapabilities(withExposes([
+    numeric('energy_a', { unit: 'Wh' }),
+    numeric('water_pressure', { unit: 'bar' }),
+    numeric('action_user'),
+    binary('water_leak_alarm_1', { access: 1, value_on: true, value_off: false }),
+    binary('charging', { access: 1, value_on: true, value_off: false }),
+    { type: 'text', name: 'tariff', property: 'tariff', access: 1 },
+  ]));
+  assert.deepEqual(mappings.energy_a.homeyCapabilities, ['meter_power.energy_a']);
+  assert.deepEqual(mappings.water_pressure.homeyCapabilities, ['measure_pressure.water_pressure']);
+  assert.deepEqual(mappings.action_user.homeyCapabilities, ['measure_value.action_user']);
+  assert.deepEqual(mappings.water_leak_alarm_1.homeyCapabilities, ['alarm_generic.water_leak_alarm_1']);
+  assert.deepEqual(mappings.charging.homeyCapabilities, ['binary_state.charging']);
+  assert.deepEqual(mappings.tariff.homeyCapabilities, ['text_state.tariff']);
+  assert.deepEqual(getCapabilityConverters('energy_a', numeric('energy_a', { unit: 'Wh' })).z2mToHomey(1500), { 'meter_power.energy_a': 1.5 });
+  assert.deepEqual(getCapabilityConverters('water_pressure', numeric('water_pressure', { unit: 'bar' })).z2mToHomey(1.5), { 'measure_pressure.water_pressure': 1500 });
+});
+
+test('settable values, settings and diagnostics get no generic capability, but settable ones get flow cards', () => {
+  const { flowValues } = require('../.homeybuild/capabilitymap');
+  const device = withExposes([
+    numeric('countdown', { access: 7, value_min: 0, value_max: 43200 }),
+    numeric('power_outage_count', { category: 'diagnostic' }),
+    binary('led_enable', { category: 'config' }),
+  ]);
+  const mappings = mapCapabilities(device);
+  ['countdown', 'power_outage_count', 'led_enable'].forEach((property) => assert.equal(mappings[property], undefined, property));
+  assert.deepEqual(flowValues(device).map((v) => [v.property, v.settable]), [['countdown', true]]);
+});
+
+test('a state a group reports is settable, also when its member only exposes state_1', () => {
+  const member = withExposes([{ type: 'switch', features: [binary('state_1')] }]);
+  const mappings = mapCapabilities(member, { isGroup: true, discoveredProperties: ['state'] });
+  assert.deepEqual(mappings.state.homeyCapabilities, ['onoff']);
+  assert.equal(mappings.state.expose.access & 2, 2);
+  assert.equal(mapCapabilities(member, { discoveredProperties: ['state'] }).state.expose.access & 2, 0);
+});
+
+test('values on the generic skip list get no capability', () => {
+  const text = (property) => ({ type: 'text', name: property, property, access: 1 });
+  const mappings = mapCapabilities(withExposes([text('schedule_monday'), text('pmtsd_from_w100_data'), text('tariff')]));
+  assert.deepEqual(Object.keys(mappings).filter((p) => p !== 'linkquality' && p !== 'last_seen'), ['tariff']);
 });

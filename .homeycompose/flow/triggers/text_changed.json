@@ -1,0 +1,80 @@
+{
+  "title": {
+    "en": "A text changed",
+    "nl": "Een tekst is gewijzigd",
+    "da": "En tekst er ændret",
+    "de": "Ein Text hat sich geändert",
+    "es": "Ha cambiado un texto",
+    "fr": "Un texte a changé",
+    "it": "Un testo è cambiato",
+    "no": "En tekst er endret",
+    "sv": "En text har ändrats",
+    "pl": "Tekst się zmienił",
+    "ru": "Текст изменился",
+    "ko": "텍스트가 변경됨",
+    "ar": "تغير نص"
+  },
+  "titleFormatted": {
+    "en": "[[property]] changed",
+    "nl": "[[property]] is gewijzigd",
+    "da": "[[property]] er ændret",
+    "de": "[[property]] hat sich geändert",
+    "es": "[[property]] ha cambiado",
+    "fr": "[[property]] a changé",
+    "it": "[[property]] è cambiato",
+    "no": "[[property]] er endret",
+    "sv": "[[property]] har ändrats",
+    "pl": "Zmiana: [[property]]",
+    "ru": "Изменение: [[property]]",
+    "ko": "[[property]] 변경됨",
+    "ar": "تغير [[property]]"
+  },
+  "tokens": [
+    {
+      "type": "string",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "example": "HC.."
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    }
+  ]
+}

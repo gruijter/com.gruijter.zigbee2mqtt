@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Value",
+    "nl": "Waarde",
+    "da": "Værdi",
+    "de": "Wert",
+    "es": "Valor",
+    "fr": "Valeur",
+    "it": "Valore",
+    "no": "Verdi",
+    "sv": "Värde",
+    "pl": "Wartość",
+    "ru": "Значение",
+    "ko": "값",
+    "ar": "القيمة"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "./assets/measure_value.svg"
+}

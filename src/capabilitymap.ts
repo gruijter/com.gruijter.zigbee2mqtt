@@ -88,6 +88,7 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   internalTemperature: ['measure_temperature.internal', (v) => Number(v)],
   external_temperature: ['measure_temperature.external', (v) => Number(v), (v) => ({ external_temperature: Number(v) })],
   co: ['measure_co', (v) => Number(v)],
+  carbon_monoxide_value: ['measure_co', (v) => Number(v)], // e.g. Nous E12
   co2: ['measure_co2', (v) => Number(v)],
   smoke_concentration: ['measure_pm1', (v) => Number(v)],
   pm10: ['measure_pm10', (v) => Number(v)],
@@ -607,6 +608,123 @@ function manualEntryApplies(z2mProperty: string, expose: zigbeeHerdsmanConverter
   return !!entry && (typeof entry !== 'function' || !!entry(expose));
 }
 
+// The Homey capability for a measurement in this Z2M unit
+const unitCapabilities: { [unit: string]: string } = {
+  mW: 'measure_power',
+  mWt: 'measure_power',
+  W: 'measure_power',
+  kW: 'measure_power',
+  Wh: 'meter_power',
+  kWh: 'meter_power',
+  MWh: 'meter_power',
+  mV: 'measure_voltage',
+  V: 'measure_voltage',
+  volt: 'measure_voltage',
+  Volt: 'measure_voltage',
+  kV: 'measure_voltage',
+  mA: 'measure_current',
+  A: 'measure_current',
+  VA: 'measure_apparent_power',
+  kVA: 'measure_apparent_power',
+  '°C': 'measure_temperature',
+  '℃': 'measure_temperature',
+  '°F': 'measure_temperature',
+  Hz: 'measure_frequency',
+  lx: 'measure_luminance',
+  Lx: 'measure_luminance',
+  dB: 'measure_noise',
+  dBA: 'measure_noise',
+  Pa: 'measure_pressure',
+  hPa: 'measure_pressure',
+  mbar: 'measure_pressure',
+  kPa: 'measure_pressure',
+  bar: 'measure_pressure',
+  psi: 'measure_pressure',
+  mm: 'measure_distance',
+  cm: 'measure_distance',
+  m: 'measure_distance',
+  km: 'measure_distance',
+  pH: 'measure_ph',
+};
+
+// A read only on/off with one of these words in its name is an alarm, any other one a status
+const alarmWords = /alarm|fault|error|leak|gas|smoke|tamper|fire|overload|warning/;
+
+// A value the generic mapping and flow cards can use: no setting or diagnostic (Z2M category), not
+// the action of a button (it has its own cards) and not inside a composite, so its value is a top
+// level property of the state
+function isFlowValue(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): boolean {
+  const exp = expose as any;
+  return ['numeric', 'binary', 'text'].includes(exp.type) && !!exp.property && !exp.category
+    && exp.property !== 'action' && parentType !== 'composite' && parentType !== 'list';
+}
+
+const capabilitySuffix = (property: string) => property.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+
+// Read only values that are no use as a capability, so the generic mapping skips them
+const genericSkipList: RegExp[] = [
+  /^schedule_/, // the weekly schedule of a thermostat, one text per day, e.g. the TV02
+  /^pmtsd_from_w100_data$/, // raw data of the Aqara W100
+];
+
+// Read only values without a manual mapping. A setting is settable, so it only gets the flow cards.
+function genericValueEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): CapabilityMapEntry | null {
+  if (!isFlowValue(expose, parentType) || !(expose.access & 1) || (expose.access & 2)) return null;
+  if (genericSkipList.some((pattern) => pattern.test(expose.property))) return null;
+  const exp = expose as any;
+  const suffix = capabilitySuffix(exp.property);
+  if (exp.type === 'numeric') {
+    const capability = unitCapabilities[exp.unit] ?? 'measure_value';
+    return [`${capability}.${suffix}`, (v) => (v === undefined || v === null ? null : Number(v))];
+  }
+  if (exp.type === 'binary') {
+    const capability = alarmWords.test(exp.property) ? 'alarm_generic' : 'binary_state';
+    return [`${capability}.${suffix}`, (v) => (v === undefined || v === null ? null : v === exp.value_on)];
+  }
+  return [`text_state.${suffix}`, (v) => (v === undefined || v === null ? null : String(v))];
+}
+
+export interface FlowValue {
+  property: string;
+  label: string;
+  type: 'numeric' | 'binary' | 'text';
+  unit?: string;
+  min?: number;
+  max?: number;
+  valueOn?: unknown;
+  valueOff?: unknown;
+  readable: boolean;
+  settable: boolean;
+}
+
+/**
+ * The numbers, on/offs and texts of a device for the generic flow cards, manually mapped ones included.
+ */
+export function flowValues(device: Z2MDevice): FlowValue[] {
+  const values: FlowValue[] = [];
+  const add = (expose: zigbeeHerdsmanConverter.Expose, parentType?: string) => {
+    if (expose.type !== 'composite' && expose.type !== 'list') {
+      expose.features?.forEach((feature) => add(feature, expose.type));
+    }
+    if (!isFlowValue(expose, parentType) || values.some((v) => v.property === expose.property)) return;
+    const exp = expose as any;
+    values.push({
+      property: exp.property,
+      label: exp.label || exp.name.replace(/_/g, ' ').replace(/^./, (c: string) => c.toUpperCase()),
+      type: exp.type,
+      unit: exp.unit,
+      min: exp.value_min,
+      max: exp.value_max,
+      valueOn: exp.value_on,
+      valueOff: exp.value_off,
+      readable: (exp.access & 1) === 1,
+      settable: (exp.access & 2) === 2,
+    });
+  };
+  device.definition?.exposes?.forEach((expose) => add(expose));
+  return values;
+}
+
 // A manual mapping always wins over the generic one
 function findCapabilityEntry(
   z2mProperty: string,
@@ -615,7 +733,7 @@ function findCapabilityEntry(
 ): CapabilityMapEntry | null {
   return manualEntryApplies(z2mProperty, expose)
     ? capabilityMap[z2mProperty]
-    : genericEnumEntry(expose, parentType);
+    : genericEnumEntry(expose, parentType) ?? genericValueEntry(expose, parentType);
 }
 
 /**
@@ -641,7 +759,7 @@ function getDeviceModel(device: Z2MDevice): string {
   return '';
 }
 
-// Homey's energy capabilities have a fixed unit. A Z2M value in another unit is converted to it.
+// Homey capabilities with a fixed unit. A Z2M value in another unit is converted to it.
 interface StandardUnit {
   unit: string;
   scales: { [unit: string]: number };
@@ -656,18 +774,43 @@ const standardUnits: { [capability: string]: StandardUnit } = {
     },
   },
   measure_current: { unit: 'A', scales: { mA: 0.001, A: 1 } },
-  measure_voltage: { unit: 'V', scales: { mV: 0.001, V: 1, kV: 1000 } },
+  measure_voltage: {
+    unit: 'V',
+    scales: {
+      mV: 0.001, V: 1, volt: 1, Volt: 1, kV: 1000,
+    },
+  },
   measure_apparent_power: { unit: 'VA', scales: { VA: 1, kVA: 1000 } },
+  measure_pressure: {
+    unit: 'mbar',
+    scales: {
+      Pa: 0.01, hPa: 1, mbar: 1, kPa: 10, bar: 1000, psi: 68.9476,
+    },
+  },
+  measure_distance: {
+    unit: 'm',
+    scales: {
+      mm: 0.001, cm: 0.01, m: 1, km: 1000,
+    },
+  },
+  measure_temperature: { unit: '°C', scales: { '°C': 1, '℃': 1 } },
 };
 
+// °F is the one unit that needs an offset as well
+const fahrenheit = (v: number) => ((v - 32) * 5) / 9;
+
 /**
- * The Homey unit of a capability with a fixed unit, and the factor from the Z2M unit to it.
+ * The Homey unit of a capability with a fixed unit, and the conversion from the Z2M unit to it.
  * Undefined when the capability has no fixed unit or the Z2M unit is unknown.
  */
-export function standardUnit(capability: string, z2mUnit?: string): { unit: string, scale: number } | undefined {
+export function standardUnit(capability: string, z2mUnit?: string): { unit: string, convert: (v: number) => number } | undefined {
   const standard = standardUnits[capability.split('.')[0]];
-  const scale = z2mUnit ? standard?.scales[z2mUnit] : undefined;
-  return standard && scale !== undefined ? { unit: standard.unit, scale } : undefined;
+  if (!standard || !z2mUnit) return undefined;
+  if (standard.unit === '°C' && z2mUnit === '°F') return { unit: '°C', convert: fahrenheit };
+  const scale = standard.scales[z2mUnit];
+  if (scale === undefined) return undefined;
+  // toPrecision drops the float noise of the conversion, e.g. 1234 Wh to 1.234 kWh
+  return { unit: standard.unit, convert: (v) => (scale === 1 ? v : Number((v * scale).toPrecision(12))) };
 }
 
 function resolveCapabilityEntry(
@@ -681,14 +824,13 @@ function resolveCapabilityEntry(
   if (Array.isArray(tuple)) {
     // Normalize single-cap tuple to multi-cap format
     const [cap, z2mToHomey, homeyToZ2m] = tuple as SingleCapabilityMap;
-    const scale = standardUnit(cap, (expose as zigbeeHerdsmanConverter.Numeric).unit)?.scale ?? 1;
+    const convert = standardUnit(cap, (expose as zigbeeHerdsmanConverter.Numeric).unit)?.convert;
     return {
       caps: [cap],
       z2mToHomey: (z2mVal, z2mState, device) => {
         const result = z2mToHomey(z2mVal, z2mState, device);
         if (result === null) return null;
-        // toPrecision drops the float noise of the conversion, e.g. 1234 Wh to 1.234 kWh
-        if (scale !== 1 && typeof result === 'number') return { [cap]: Number((result * scale).toPrecision(12)) };
+        if (convert && typeof result === 'number') return { [cap]: convert(result) };
         return { [cap]: result };
       },
       homeyToZ2m: homeyToZ2m ? (vals, getCapValue) => homeyToZ2m(vals[cap], getCapValue) : undefined,
@@ -889,13 +1031,14 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
     }
   }
 
-  // Add dynamically discovered properties missing from Z2M exposes
+  // Add dynamically discovered properties missing from Z2M exposes. A group reports the state of
+  // what it can be commanded to do, e.g. state when its member only exposes state_1, so it is settable.
   for (const prop of discoveredProperties) {
     if (!exposes.find((e) => e.property === prop)) {
       exposes.push({
         name: prop,
         property: prop,
-        access: 1,
+        access: isGroup ? 7 : 1,
       } as any);
     }
   }

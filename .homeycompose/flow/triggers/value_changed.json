@@ -1,0 +1,80 @@
+{
+  "title": {
+    "en": "A value changed",
+    "nl": "Een waarde is gewijzigd",
+    "da": "En værdi er ændret",
+    "de": "Ein Wert hat sich geändert",
+    "es": "Ha cambiado un valor",
+    "fr": "Une valeur a changé",
+    "it": "Un valore è cambiato",
+    "no": "En verdi er endret",
+    "sv": "Ett värde har ändrats",
+    "pl": "Wartość się zmieniła",
+    "ru": "Значение изменилось",
+    "ko": "값이 변경됨",
+    "ar": "تغيرت قيمة"
+  },
+  "titleFormatted": {
+    "en": "[[property]] changed",
+    "nl": "[[property]] is gewijzigd",
+    "da": "[[property]] er ændret",
+    "de": "[[property]] hat sich geändert",
+    "es": "[[property]] ha cambiado",
+    "fr": "[[property]] a changé",
+    "it": "[[property]] è cambiato",
+    "no": "[[property]] er endret",
+    "sv": "[[property]] har ändrats",
+    "pl": "Zmiana: [[property]]",
+    "ru": "Изменение: [[property]]",
+    "ko": "[[property]] 변경됨",
+    "ar": "تغير [[property]]"
+  },
+  "tokens": [
+    {
+      "type": "number",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "example": 21.5
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    }
+  ]
+}

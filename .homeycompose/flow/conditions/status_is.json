@@ -1,0 +1,58 @@
+{
+  "title": {
+    "en": "A status is on",
+    "nl": "Een status is aan",
+    "da": "En status er til",
+    "de": "Ein Status ist ein",
+    "es": "Un estado está activado",
+    "fr": "Un état est activé",
+    "it": "Uno stato è attivo",
+    "no": "En status er på",
+    "sv": "En status är på",
+    "pl": "Stan jest włączony",
+    "ru": "Состояние включено",
+    "ko": "상태가 켜져 있음",
+    "ar": "حالة مفعلة"
+  },
+  "titleFormatted": {
+    "en": "[[property]] !{{is|is not}} on",
+    "nl": "[[property]] !{{is|is niet}} aan",
+    "da": "[[property]] !{{er|er ikke}} til",
+    "de": "[[property]] !{{ist|ist nicht}} ein",
+    "es": "[[property]] !{{está|no está}} activado",
+    "fr": "[[property]] !{{est|n'est pas}} activé",
+    "it": "[[property]] !{{è|non è}} attivo",
+    "no": "[[property]] !{{er|er ikke}} på",
+    "sv": "[[property]] !{{är|är inte}} på",
+    "pl": "[[property]] !{{jest|nie jest}} włączony",
+    "ru": "[[property]] !{{включено|не включено}}",
+    "ko": "[[property]] !{{켜져 있음|켜져 있지 않음}}",
+    "ar": "[[property]] !{{مفعل|غير مفعل}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    }
+  ]
+}

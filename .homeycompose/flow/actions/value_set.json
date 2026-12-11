@@ -1,0 +1,92 @@
+{
+  "title": {
+    "en": "Set a value",
+    "nl": "Een waarde instellen",
+    "da": "Indstil en værdi",
+    "de": "Einen Wert einstellen",
+    "es": "Establecer un valor",
+    "fr": "Définir une valeur",
+    "it": "Imposta un valore",
+    "no": "Angi en verdi",
+    "sv": "Ställ in ett värde",
+    "pl": "Ustaw wartość",
+    "ru": "Установить значение",
+    "ko": "값 설정",
+    "ar": "تعيين قيمة"
+  },
+  "titleFormatted": {
+    "en": "Set [[property]] to [[value]]",
+    "nl": "Zet [[property]] op [[value]]",
+    "da": "Indstil [[property]] til [[value]]",
+    "de": "[[property]] auf [[value]] einstellen",
+    "es": "Establecer [[property]] en [[value]]",
+    "fr": "Définir [[property]] sur [[value]]",
+    "it": "Imposta [[property]] su [[value]]",
+    "no": "Angi [[property]] til [[value]]",
+    "sv": "Ställ in [[property]] till [[value]]",
+    "pl": "Ustaw [[property]] na [[value]]",
+    "ru": "Установить [[property]] на [[value]]",
+    "ko": "[[property]]을(를) [[value]](으)로 설정",
+    "ar": "تعيين [[property]] إلى [[value]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    },
+    {
+      "type": "number",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "placeholder": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}

@@ -22,6 +22,7 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 import sourceMapSupport from 'source-map-support';
 import Homey from 'homey';
 import Zigbee2MQTTDevice from './drivers/Zigbee2MQTTDevice';
+import { FlowValue } from './capabilitymap';
 
 sourceMapSupport.install();
 
@@ -38,10 +39,10 @@ interface ManifestFlowCondition {
 }
 
 // Action cards that are registered with their own listener instead of the generic capability one
-const CUSTOM_ACTIONS = ['custom_payload_set', 'enum_set'];
+const CUSTOM_ACTIONS = ['custom_payload_set', 'enum_set', 'value_set', 'status_set'];
 
 // Condition cards that are registered with their own listener
-const CUSTOM_CONDITIONS = ['enum_is'];
+const CUSTOM_CONDITIONS = ['enum_is', 'value_compare', 'status_is', 'text_is'];
 
 const matches = (query: string, ...texts: string[]) => texts
   .some((text) => text.toLowerCase().includes(query.toLowerCase()));
@@ -126,6 +127,7 @@ module.exports = class MyApp extends Homey.App {
     // Register condition cards
     this.registerFlowConditions();
     this.registerEnumCards();
+    this.registerValueCards();
   }
 
   // Generic cards for the enums of a device, with the values the device itself knows
@@ -164,6 +166,58 @@ module.exports = class MyApp extends Homey.App {
       .registerArgumentAutocompleteListener('value', values)
       .registerRunListener(async (args, state) => args.property.id === state.property
         && String(args.value.id) === String(state.value));
+  }
+
+  // Generic cards for the numbers, on/offs and texts of a device
+  registerValueCards() {
+    const properties = (type: FlowValue['type'], kind: 'readable' | 'settable') => async (query: string, args: any) => {
+      const device = args.device as Zigbee2MQTTDevice;
+      return device.flowValues()
+        .filter((v) => v.type === type && v[kind] && matches(query, v.label, v.property))
+        .map((v) => ({ name: v.label, description: v.unit ? `${v.property} (${v.unit})` : v.property, id: v.property }));
+    };
+    const current = (args: any) => (args.device as Zigbee2MQTTDevice).getFlowValue(args.property.id);
+
+    this.homey.flow.getDeviceTriggerCard('value_changed')
+      .registerArgumentAutocompleteListener('property', properties('numeric', 'readable'))
+      .registerRunListener(async (args, state) => args.property.id === state.property);
+    this.homey.flow.getDeviceTriggerCard('status_changed')
+      .registerArgumentAutocompleteListener('property', properties('binary', 'readable'))
+      .registerRunListener(async (args, state) => args.property.id === state.property && args.state === state.state);
+    this.homey.flow.getDeviceTriggerCard('text_changed')
+      .registerArgumentAutocompleteListener('property', properties('text', 'readable'))
+      .registerRunListener(async (args, state) => args.property.id === state.property);
+
+    this.homey.flow.getConditionCard('value_compare')
+      .registerArgumentAutocompleteListener('property', properties('numeric', 'readable'))
+      .registerRunListener(async (args) => {
+        const value = current(args);
+        if (value === undefined || value === null) return false;
+        return args.comparison === 'greater' ? Number(value) > args.value : Number(value) < args.value;
+      });
+    this.homey.flow.getConditionCard('status_is')
+      .registerArgumentAutocompleteListener('property', properties('binary', 'readable'))
+      .registerRunListener(async (args) => {
+        const flowValue = (args.device as Zigbee2MQTTDevice).flowValues().find((v) => v.property === args.property.id);
+        return flowValue !== undefined && current(args) === flowValue.valueOn;
+      });
+    this.homey.flow.getConditionCard('text_is')
+      .registerArgumentAutocompleteListener('property', properties('text', 'readable'))
+      .registerRunListener(async (args) => String(current(args) ?? '') === args.value);
+
+    this.homey.flow.getActionCard('value_set')
+      .registerArgumentAutocompleteListener('property', properties('numeric', 'settable'))
+      .registerRunListener(async (args) => {
+        await (args.device as Zigbee2MQTTDevice).setFlowValue(args.property.id, args.value, 'flow');
+      });
+    this.homey.flow.getActionCard('status_set')
+      .registerArgumentAutocompleteListener('property', properties('binary', 'settable'))
+      .registerRunListener(async (args) => {
+        const device = args.device as Zigbee2MQTTDevice;
+        const flowValue = device.flowValues().find((v) => v.property === args.property.id);
+        if (!flowValue) throw Error(`${args.property.id} is not settable`);
+        await device.setFlowValue(args.property.id, args.state === 'on' ? flowValue.valueOn : flowValue.valueOff, 'flow');
+      });
   }
 
   registerFlowConditions() {

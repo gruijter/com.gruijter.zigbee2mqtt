@@ -1,0 +1,149 @@
+{
+  "title": {
+    "en": "A value is greater or less than",
+    "nl": "Een waarde is groter of kleiner dan",
+    "da": "En værdi er større eller mindre end",
+    "de": "Ein Wert ist größer oder kleiner als",
+    "es": "Un valor es mayor o menor que",
+    "fr": "Une valeur est supérieure ou inférieure à",
+    "it": "Un valore è maggiore o minore di",
+    "no": "En verdi er større eller mindre enn",
+    "sv": "Ett värde är större eller mindre än",
+    "pl": "Wartość jest większa lub mniejsza niż",
+    "ru": "Значение больше или меньше",
+    "ko": "값이 크거나 작음",
+    "ar": "قيمة أكبر أو أصغر من"
+  },
+  "titleFormatted": {
+    "en": "[[property]] is [[comparison]] [[value]]",
+    "nl": "[[property]] is [[comparison]] [[value]]",
+    "da": "[[property]] er [[comparison]] [[value]]",
+    "de": "[[property]] ist [[comparison]] [[value]]",
+    "es": "[[property]] es [[comparison]] [[value]]",
+    "fr": "[[property]] est [[comparison]] [[value]]",
+    "it": "[[property]] è [[comparison]] [[value]]",
+    "no": "[[property]] er [[comparison]] [[value]]",
+    "sv": "[[property]] är [[comparison]] [[value]]",
+    "pl": "[[property]] jest [[comparison]] [[value]]",
+    "ru": "[[property]] [[comparison]] [[value]]",
+    "ko": "[[property]]: [[value]] [[comparison]]",
+    "ar": "[[property]] [[comparison]] [[value]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "comparison",
+      "title": {
+        "en": "Comparison",
+        "nl": "Vergelijking",
+        "da": "Sammenligning",
+        "de": "Vergleich",
+        "es": "Comparación",
+        "fr": "Comparaison",
+        "it": "Confronto",
+        "no": "Sammenligning",
+        "sv": "Jämförelse",
+        "pl": "Porównanie",
+        "ru": "Сравнение",
+        "ko": "비교",
+        "ar": "المقارنة"
+      },
+      "values": [
+        {
+          "id": "greater",
+          "title": {
+            "en": "greater than",
+            "nl": "groter dan",
+            "da": "større end",
+            "de": "größer als",
+            "es": "mayor que",
+            "fr": "supérieure à",
+            "it": "maggiore di",
+            "no": "større enn",
+            "sv": "större än",
+            "pl": "większa niż",
+            "ru": "больше",
+            "ko": "보다 큼",
+            "ar": "أكبر من"
+          }
+        },
+        {
+          "id": "less",
+          "title": {
+            "en": "less than",
+            "nl": "kleiner dan",
+            "da": "mindre end",
+            "de": "kleiner als",
+            "es": "menor que",
+            "fr": "inférieure à",
+            "it": "minore di",
+            "no": "mindre enn",
+            "sv": "mindre än",
+            "pl": "mniejsza niż",
+            "ru": "меньше",
+            "ko": "보다 작음",
+            "ar": "أصغر من"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "placeholder": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}

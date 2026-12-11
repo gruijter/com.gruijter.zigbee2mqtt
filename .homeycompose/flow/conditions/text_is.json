@@ -1,0 +1,92 @@
+{
+  "title": {
+    "en": "A text is",
+    "nl": "Een tekst is",
+    "da": "En tekst er",
+    "de": "Ein Text ist",
+    "es": "Un texto es",
+    "fr": "Un texte est",
+    "it": "Un testo è",
+    "no": "En tekst er",
+    "sv": "En text är",
+    "pl": "Tekst jest",
+    "ru": "Текст равен",
+    "ko": "텍스트가 다음과 같음",
+    "ar": "نص يساوي"
+  },
+  "titleFormatted": {
+    "en": "[[property]] !{{is|is not}} [[value]]",
+    "nl": "[[property]] !{{is|is niet}} [[value]]",
+    "da": "[[property]] !{{er|er ikke}} [[value]]",
+    "de": "[[property]] !{{ist|ist nicht}} [[value]]",
+    "es": "[[property]] !{{es|no es}} [[value]]",
+    "fr": "[[property]] !{{est|n'est pas}} [[value]]",
+    "it": "[[property]] !{{è|non è}} [[value]]",
+    "no": "[[property]] !{{er|er ikke}} [[value]]",
+    "sv": "[[property]] !{{är|är inte}} [[value]]",
+    "pl": "[[property]] !{{jest|nie jest}} [[value]]",
+    "ru": "[[property]] !{{равно|не равно}} [[value]]",
+    "ko": "[[property]] = [[value]] !{{입니다|이(가) 아닙니다}}",
+    "ar": "[[property]] !{{يساوي|لا يساوي}} [[value]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    },
+    {
+      "type": "text",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "placeholder": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}

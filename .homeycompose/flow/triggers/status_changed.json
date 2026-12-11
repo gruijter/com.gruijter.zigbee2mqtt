@@ -1,0 +1,115 @@
+{
+  "title": {
+    "en": "A status turned on or off",
+    "nl": "Een status is aan of uit gegaan",
+    "da": "En status blev slået til eller fra",
+    "de": "Ein Status wurde ein- oder ausgeschaltet",
+    "es": "Un estado se activó o desactivó",
+    "fr": "Un état s'est activé ou désactivé",
+    "it": "Uno stato si è attivato o disattivato",
+    "no": "En status ble slått på eller av",
+    "sv": "En status slogs på eller av",
+    "pl": "Stan został włączony lub wyłączony",
+    "ru": "Состояние включилось или выключилось",
+    "ko": "상태가 켜지거나 꺼짐",
+    "ar": "تم تشغيل حالة أو إيقافها"
+  },
+  "titleFormatted": {
+    "en": "[[property]] turned [[state]]",
+    "nl": "[[property]] is nu [[state]]",
+    "da": "[[property]] er nu [[state]]",
+    "de": "[[property]] ist jetzt [[state]]",
+    "es": "[[property]] ahora está [[state]]",
+    "fr": "[[property]] est maintenant [[state]]",
+    "it": "[[property]] ora è [[state]]",
+    "no": "[[property]] er nå [[state]]",
+    "sv": "[[property]] är nu [[state]]",
+    "pl": "[[property]] jest teraz [[state]]",
+    "ru": "[[property]] теперь [[state]]",
+    "ko": "[[property]] 상태: [[state]]",
+    "ar": "أصبح [[property]] [[state]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Stand",
+        "da": "Tilstand",
+        "de": "Zustand",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Tilstand",
+        "sv": "Läge",
+        "pl": "Stan",
+        "ru": "Состояние",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "on",
+            "nl": "aan",
+            "da": "til",
+            "de": "ein",
+            "es": "activado",
+            "fr": "activé",
+            "it": "attivo",
+            "no": "på",
+            "sv": "på",
+            "pl": "włączony",
+            "ru": "вкл",
+            "ko": "켜짐",
+            "ar": "مفعل"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "off",
+            "nl": "uit",
+            "da": "fra",
+            "de": "aus",
+            "es": "desactivado",
+            "fr": "désactivé",
+            "it": "disattivo",
+            "no": "av",
+            "sv": "av",
+            "pl": "wyłączony",
+            "ru": "выкл",
+            "ko": "꺼짐",
+            "ar": "معطل"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@ import crypto from 'crypto';
 import {
   mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature, mapClassAndIcon,
   flowEnums, isGenericMapping, FlowEnum, isExposed, deviceEnumValues, EnumValue, standardUnit,
+  flowValues, FlowValue,
 } from '../capabilitymap';
 import legacyClassAndIcon from '../legacyclass';
 import {
@@ -93,6 +94,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   // Last reported value of each flow enum, for the generic enum cards
   private enumValues = new Map<string, unknown>();
   private flowEnumCache: { device: Z2MDevice, enums: FlowEnum[] } | null = null;
+  private lastValues = new Map<string, unknown>();
+  private flowValueCache: { device: Z2MDevice, values: FlowValue[] } | null = null;
   // Identifies this onInit run, so slow work can detect that a restart superseded it
   sessionId: string | null;
   // Migrations are triggered both by the device list update and by a property discovered in a
@@ -517,6 +520,54 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       .catch(this.error);
   }
 
+  // The numbers, on/offs and texts of this device for the generic flow cards. Groups use their first member.
+  flowValues(): FlowValue[] {
+    const deviceInfo = this.getDeviceInfo();
+    const device = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
+    if (!device) return [];
+    if (this.flowValueCache?.device !== device) this.flowValueCache = { device, values: flowValues(device) };
+    return this.flowValueCache.values;
+  }
+
+  getFlowValue(property: string): unknown {
+    return this.lastValues.get(property);
+  }
+
+  async setFlowValue(property: string, value: unknown, source: string) {
+    if (!this.isConnected) throw Error('Bridge is not connected');
+    const flowValue = this.flowValues().find((v) => v.property === property);
+    if (!flowValue?.settable) throw Error(`${property} is not settable`);
+    if (flowValue.type === 'numeric') {
+      const { min, max, unit } = flowValue;
+      if ((min !== undefined && (value as number) < min) || (max !== undefined && (value as number) > max)) {
+        throw Error(this.homey.__('errors.outOfRange', { min, max, unit: unit || '' }).trim());
+      }
+    }
+    const payload = { [property]: value };
+    await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, JSON.stringify(payload));
+    this.staleReportFilter.commandSent([property]);
+    this.log(`${JSON.stringify(payload)} sent by ${source}`);
+  }
+
+  // Fires the generic value triggers on a change. The first report after a start only sets the baseline.
+  private trackFlowValue(property: string, value: unknown) {
+    const previous = this.lastValues.get(property);
+    this.lastValues.set(property, value);
+    if (previous === undefined || previous === value || value === null || value === undefined) return;
+    const flowValue = this.flowValues().find((v) => v.property === property && v.readable);
+    if (!flowValue) return;
+    let trigger: Promise<unknown>;
+    if (flowValue.type === 'numeric') {
+      trigger = this.homey.flow.getDeviceTriggerCard('value_changed').trigger(this, { value: Number(value) }, { property });
+    } else if (flowValue.type === 'binary') {
+      const state = value === flowValue.valueOn ? 'on' : 'off';
+      trigger = this.homey.flow.getDeviceTriggerCard('status_changed').trigger(this, {}, { property, state });
+    } else {
+      trigger = this.homey.flow.getDeviceTriggerCard('text_changed').trigger(this, { value: String(value) }, { property });
+    }
+    trigger.catch(this.error);
+  }
+
   // Set command by Homey capability name (used by flow action cards)
   async setCapabilityCommand(homeyCapability: string, value: any, source: string) {
     if (!this.isStoreUpToDate()) throw Error('Store outdated');
@@ -689,6 +740,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         continue;
       }
       this.trackEnumValue(z2mProperty, z2mValue);
+      this.trackFlowValue(z2mProperty, z2mValue);
       const mapping = this.store.capabilityMappings?.[z2mProperty];
       if (!mapping) {
         if (!this.unmappedLogged.has(z2mProperty) && !isPropertySupported(z2mProperty)) {

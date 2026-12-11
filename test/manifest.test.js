@@ -26,6 +26,7 @@ mappedCaps.delete('x'); // from the color feature check, not a capability
 mappedCaps.add('measure_voltage'); // both come from the dynamic voltage entry
 mappedCaps.add('measure_voltage_mv');
 mappedCaps.add('enum_state'); // from the generic enum mapping
+['measure_value', 'binary_state', 'text_state'].forEach((cap) => mappedCaps.add(cap)); // from the generic value mapping
 // Capabilities of binaryEntry() calls; settable unless the call passes false
 const binaryCalls = [...mapBody.matchAll(/binaryEntry\('([A-Za-z0-9_.]+)'(, false)?\)/g)];
 binaryCalls.forEach((m) => mappedCaps.add(m[1]));
@@ -44,6 +45,7 @@ const NO_TRIGGER_BY_DESIGN = new Set([
   'sensor', // configuration only: which temperature sensor a thermostat uses
   'measure_voltage_mv', // plain custom capability, its base has no sub capabilities
   'enum_state', // the generic enum_changed card covers it
+  'measure_value', 'binary_state', 'text_state', // the generic value cards cover them
 ]);
 
 const cardCapability = (card) => {

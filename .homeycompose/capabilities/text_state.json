@@ -1,0 +1,23 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Text",
+    "nl": "Tekst",
+    "da": "Tekst",
+    "de": "Text",
+    "es": "Texto",
+    "fr": "Texte",
+    "it": "Testo",
+    "no": "Tekst",
+    "sv": "Text",
+    "pl": "Tekst",
+    "ru": "Текст",
+    "ko": "텍스트",
+    "ar": "النص"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "./assets/text_state.svg"
+}
