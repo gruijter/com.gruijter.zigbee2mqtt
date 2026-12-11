@@ -1,0 +1,99 @@
+{
+  "title": {
+    "en": "A mode changed",
+    "nl": "Een modus is veranderd",
+    "da": "En tilstand er ændret",
+    "de": "Ein Modus hat sich geändert",
+    "es": "Un modo cambió",
+    "fr": "Un mode a changé",
+    "it": "Una modalità è cambiata",
+    "no": "En modus er endret",
+    "sv": "Ett läge har ändrats",
+    "pl": "Tryb się zmienił",
+    "ru": "Режим изменился",
+    "ko": "모드가 변경됨",
+    "ar": "تغيّر الوضع"
+  },
+  "titleFormatted": {
+    "en": "[[property]] changed to [[value]]",
+    "nl": "[[property]] is veranderd in [[value]]",
+    "da": "[[property]] er ændret til [[value]]",
+    "de": "[[property]] hat sich auf [[value]] geändert",
+    "es": "[[property]] cambió a [[value]]",
+    "fr": "[[property]] est passé à [[value]]",
+    "it": "[[property]] è cambiato in [[value]]",
+    "no": "[[property]] er endret til [[value]]",
+    "sv": "[[property]] har ändrats till [[value]]",
+    "pl": "[[property]] zmienił się na [[value]]",
+    "ru": "[[property]] изменилось на [[value]]",
+    "ko": "[[property]]이(가) [[value]](으)로 변경됨",
+    "ar": "تغيّر [[property]] إلى [[value]]"
+  },
+  "tokens": [
+    {
+      "type": "string",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "example": "heat"
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}

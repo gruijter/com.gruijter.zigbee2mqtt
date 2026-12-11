@@ -1263,6 +1263,106 @@
       },
       {
         "title": {
+          "en": "A mode changed",
+          "nl": "Een modus is veranderd",
+          "da": "En tilstand er ændret",
+          "de": "Ein Modus hat sich geändert",
+          "es": "Un modo cambió",
+          "fr": "Un mode a changé",
+          "it": "Una modalità è cambiata",
+          "no": "En modus er endret",
+          "sv": "Ett läge har ändrats",
+          "pl": "Tryb się zmienił",
+          "ru": "Режим изменился",
+          "ko": "모드가 변경됨",
+          "ar": "تغيّر الوضع"
+        },
+        "titleFormatted": {
+          "en": "[[property]] changed to [[value]]",
+          "nl": "[[property]] is veranderd in [[value]]",
+          "da": "[[property]] er ændret til [[value]]",
+          "de": "[[property]] hat sich auf [[value]] geändert",
+          "es": "[[property]] cambió a [[value]]",
+          "fr": "[[property]] est passé à [[value]]",
+          "it": "[[property]] è cambiato in [[value]]",
+          "no": "[[property]] er endret til [[value]]",
+          "sv": "[[property]] har ändrats till [[value]]",
+          "pl": "[[property]] zmienił się na [[value]]",
+          "ru": "[[property]] изменилось на [[value]]",
+          "ko": "[[property]]이(가) [[value]](으)로 변경됨",
+          "ar": "تغيّر [[property]] إلى [[value]]"
+        },
+        "tokens": [
+          {
+            "type": "string",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            },
+            "example": "heat"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group"
+          },
+          {
+            "type": "autocomplete",
+            "name": "property",
+            "title": {
+              "en": "Property",
+              "nl": "Eigenschap",
+              "da": "Egenskab",
+              "de": "Eigenschaft",
+              "es": "Propiedad",
+              "fr": "Propriété",
+              "it": "Proprietà",
+              "no": "Egenskap",
+              "sv": "Egenskap",
+              "pl": "Właściwość",
+              "ru": "Свойство",
+              "ko": "속성",
+              "ar": "الخاصية"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            }
+          }
+        ],
+        "id": "enum_changed"
+      },
+      {
+        "title": {
           "en": "The fan mode changed",
           "nl": "De ventilatormodus is gewijzigd",
           "da": "Ventilatortilstand ændret",
@@ -4594,6 +4694,84 @@
     "conditions": [
       {
         "title": {
+          "en": "A mode is …",
+          "nl": "Een modus is …",
+          "da": "En tilstand er …",
+          "de": "Ein Modus ist …",
+          "es": "Un modo es …",
+          "fr": "Un mode est …",
+          "it": "Una modalità è …",
+          "no": "En modus er …",
+          "sv": "Ett läge är …",
+          "pl": "Tryb jest …",
+          "ru": "Режим …",
+          "ko": "모드가 …",
+          "ar": "الوضع هو …"
+        },
+        "titleFormatted": {
+          "en": "[[property]] !{{is|is not}} [[value]]",
+          "nl": "[[property]] !{{is|is niet}} [[value]]",
+          "da": "[[property]] !{{er|er ikke}} [[value]]",
+          "de": "[[property]] !{{ist|ist nicht}} [[value]]",
+          "es": "[[property]] !{{es|no es}} [[value]]",
+          "fr": "[[property]] !{{est|n'est pas}} [[value]]",
+          "it": "[[property]] !{{è|non è}} [[value]]",
+          "no": "[[property]] !{{er|er ikke}} [[value]]",
+          "sv": "[[property]] !{{är|är inte}} [[value]]",
+          "pl": "[[property]] !{{jest|nie jest}} [[value]]",
+          "ru": "[[property]] !{{равно|не равно}} [[value]]",
+          "ko": "[[property]]: [[value]]!{{입니다|이(가) 아닙니다}}",
+          "ar": "[[property]] !{{هو|ليس}} [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group"
+          },
+          {
+            "type": "autocomplete",
+            "name": "property",
+            "title": {
+              "en": "Property",
+              "nl": "Eigenschap",
+              "da": "Egenskab",
+              "de": "Eigenschaft",
+              "es": "Propiedad",
+              "fr": "Propriété",
+              "it": "Proprietà",
+              "no": "Egenskap",
+              "sv": "Egenskap",
+              "pl": "Właściwość",
+              "ru": "Свойство",
+              "ko": "속성",
+              "ar": "الخاصية"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            }
+          }
+        ],
+        "id": "enum_is"
+      },
+      {
+        "title": {
           "en": "Bottom is !{{on|off}}",
           "nl": "Onder is !{{aan|uit}}",
           "da": "Bund er !{{tændt|slukket}}",
@@ -5651,6 +5829,84 @@
           }
         ],
         "id": "effect.11"
+      },
+      {
+        "title": {
+          "en": "Set a mode",
+          "nl": "Stel een modus in",
+          "da": "Indstil en tilstand",
+          "de": "Einen Modus einstellen",
+          "es": "Establecer un modo",
+          "fr": "Régler un mode",
+          "it": "Imposta una modalità",
+          "no": "Angi en modus",
+          "sv": "Ställ in ett läge",
+          "pl": "Ustaw tryb",
+          "ru": "Установить режим",
+          "ko": "모드 설정",
+          "ar": "تعيين وضع"
+        },
+        "titleFormatted": {
+          "en": "Set [[property]] to [[value]]",
+          "nl": "Zet [[property]] op [[value]]",
+          "da": "Sæt [[property]] til [[value]]",
+          "de": "[[property]] auf [[value]] setzen",
+          "es": "Poner [[property]] en [[value]]",
+          "fr": "Régler [[property]] sur [[value]]",
+          "it": "Imposta [[property]] su [[value]]",
+          "no": "Sett [[property]] til [[value]]",
+          "sv": "Ställ [[property]] på [[value]]",
+          "pl": "Ustaw [[property]] na [[value]]",
+          "ru": "Установить [[property]] на [[value]]",
+          "ko": "[[property]]을(를) [[value]](으)로 설정",
+          "ar": "تعيين [[property]] إلى [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group"
+          },
+          {
+            "type": "autocomplete",
+            "name": "property",
+            "title": {
+              "en": "Property",
+              "nl": "Eigenschap",
+              "da": "Egenskab",
+              "de": "Eigenschaft",
+              "es": "Propiedad",
+              "fr": "Propriété",
+              "it": "Proprietà",
+              "no": "Egenskap",
+              "sv": "Egenskap",
+              "pl": "Właściwość",
+              "ru": "Свойство",
+              "ko": "속성",
+              "ar": "الخاصية"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            }
+          }
+        ],
+        "id": "enum_set"
       },
       {
         "title": {
@@ -14843,6 +15099,29 @@
       "getable": true,
       "setable": true,
       "insights": false
+    },
+    "enum_state": {
+      "type": "string",
+      "title": {
+        "en": "Status",
+        "nl": "Status",
+        "da": "Status",
+        "de": "Status",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "no": "Status",
+        "sv": "Status",
+        "pl": "Stan",
+        "ru": "Состояние",
+        "ko": "상태",
+        "ar": "الحالة"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": "sensor",
+      "icon": "./assets/enum_state.svg"
     },
     "fan_mode": {
       "type": "enum",

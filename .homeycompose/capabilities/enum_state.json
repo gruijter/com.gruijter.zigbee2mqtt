@@ -1,0 +1,23 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Status",
+    "nl": "Status",
+    "da": "Status",
+    "de": "Status",
+    "es": "Estado",
+    "fr": "État",
+    "it": "Stato",
+    "no": "Status",
+    "sv": "Status",
+    "pl": "Stan",
+    "ru": "Состояние",
+    "ko": "상태",
+    "ar": "الحالة"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "./assets/enum_state.svg"
+}

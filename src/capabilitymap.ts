@@ -353,6 +353,83 @@ const propertyAddMap: { [model: string]: zigbeeHerdsmanConverter.Expose[] } = {
 };
 
 /*------------------------------------------------------------------------*/
+/* Enums without a manual mapping
+/*------------------------------------------------------------------------*/
+
+export interface FlowEnum {
+  property: string;
+  label: string;
+  values: (string | number)[];
+  readable: boolean;
+  settable: boolean;
+}
+
+// An enum the generic flow cards can offer: not a setting (Z2M category 'config'), not the action
+// of a button (it has its own cards) and not inside a composite, so its value is a top level
+// property of the state
+function isFlowEnum(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): boolean {
+  const exp = expose as any;
+  return exp.type === 'enum' && !!exp.property && Array.isArray(exp.values)
+    && exp.category !== 'config' && exp.property !== 'action'
+    && parentType !== 'composite' && parentType !== 'list';
+}
+
+/**
+ * The enums of a device for the generic flow cards, manually mapped ones included.
+ */
+export function flowEnums(device: Z2MDevice): FlowEnum[] {
+  const enums: FlowEnum[] = [];
+  const add = (expose: zigbeeHerdsmanConverter.Expose, parentType?: string) => {
+    if (expose.type !== 'composite' && expose.type !== 'list') {
+      expose.features?.forEach((feature) => add(feature, expose.type));
+    }
+    if (!isFlowEnum(expose, parentType) || enums.some((e) => e.property === expose.property)) return;
+    const exp = expose as any;
+    enums.push({
+      property: exp.property,
+      label: exp.label || exp.name.replace(/_/g, ' ').replace(/^./, (c: string) => c.toUpperCase()),
+      values: exp.values,
+      readable: (exp.access & 1) === 1,
+      settable: (exp.access & 2) === 2,
+    });
+  };
+  device.definition?.exposes?.forEach((expose) => add(expose));
+  return enums;
+}
+
+// Readable enums without a manual mapping. 'off' plus one other value is a switch; any other
+// settable enum is nearly always a setting, so it only gets the flow cards. The rest is shown as text.
+function genericEnumEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): CapabilityMapEntry | null {
+  if (!isFlowEnum(expose, parentType) || !(expose.access & 1)) return null;
+  const { property, values } = expose as zigbeeHerdsmanConverter.Enum & { property: string };
+  const suffix = property.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+  if (!(expose.access & 2)) {
+    return [`enum_state.${suffix}`, (v) => (v === undefined || v === null ? null : String(v))];
+  }
+  if (values.length === 2 && values.includes('off')) {
+    const on = values.find((value) => value !== 'off');
+    return [`onoff.${suffix}`, (v) => v === on, (v) => ({ [property]: v ? on : 'off' })];
+  }
+  return null;
+}
+
+// A manual mapping always wins over the generic one
+function findCapabilityEntry(
+  z2mProperty: string,
+  expose: zigbeeHerdsmanConverter.Expose,
+  parentType?: string,
+): CapabilityMapEntry | null {
+  return capabilityMap[z2mProperty] ?? genericEnumEntry(expose, parentType);
+}
+
+/**
+ * Whether the property is mapped by the generic enum mapping instead of the capability map.
+ */
+export function isGenericMapping(z2mProperty: string): boolean {
+  return !(z2mProperty in capabilityMap);
+}
+
+/*------------------------------------------------------------------------*/
 /* Helper functions
 /*------------------------------------------------------------------------*/
 
@@ -393,7 +470,7 @@ function resolveCapabilityEntry(
 }
 
 export function getCapabilityConverters(z2mProperty: string, expose: zigbeeHerdsmanConverter.Expose): CapabilityConverters | null {
-  const entry = capabilityMap[z2mProperty];
+  const entry = findCapabilityEntry(z2mProperty, expose);
   if (!entry) return null;
 
   const resolved = resolveCapabilityEntry(entry, expose);
@@ -474,7 +551,7 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
   // Get additional exposes to add for this model
   const addProperties = propertyAddMap[modelId] || [];
 
-  const addCapability = (expose: zigbeeHerdsmanConverter.Expose) => {
+  const addCapability = (expose: zigbeeHerdsmanConverter.Expose, parentType?: string) => {
     if (!expose.property) return;
 
     // Handle windowcoverings_set/position: remove onoff capability if present
@@ -485,7 +562,7 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
       }
     }
 
-    const entry = capabilityMap[expose.property];
+    const entry = findCapabilityEntry(expose.property, expose, parentType);
     if (!entry) return;
 
     const resolved = resolveCapabilityEntry(entry, expose);
@@ -559,7 +636,7 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
   exposes.sort((a, b) => withEndpoint(a) - withEndpoint(b));
   exposes.forEach((expose) => {
     // Process nested features first (e.g., for composite capabilities like light)
-    expose.features?.forEach(addCapability);
+    expose.features?.forEach((feature) => addCapability(feature, expose.type));
     addCapability(expose);
   });
 

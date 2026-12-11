@@ -26,6 +26,7 @@ import Homey from 'homey';
 import crypto from 'crypto';
 import {
   mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature, mapClassAndIcon,
+  flowEnums, isGenericMapping, FlowEnum,
 } from '../capabilitymap';
 import legacyClassAndIcon from '../legacyclass';
 import {
@@ -85,6 +86,9 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   capabilityListeners: Record<string, string>;
   unmappedLogged: Set<string> = new Set();
   staleReportFilter = new StaleReportFilter();
+  // Last reported value of each flow enum, for the generic enum cards
+  private enumValues = new Map<string, unknown>();
+  private flowEnumCache: { device: Z2MDevice, enums: FlowEnum[] } | null = null;
   // Identifies this onInit run, so slow work can detect that a restart superseded it
   sessionId: string | null;
   // Migrations are triggered both by the device list update and by a property discovered in a
@@ -327,17 +331,18 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     const supportsTransition = this.deviceSupportsTransition();
 
     // Flatten mappings to iterate over all capabilities
-    const allMappings = Object.values(capabilityMappings).flatMap(
-      ({ homeyCapabilities, expose }) => homeyCapabilities.map((cap) => ({ cap, expose })),
+    const allMappings = Object.entries(capabilityMappings).flatMap(
+      ([property, { homeyCapabilities, expose }]) => homeyCapabilities.map((cap) => ({ cap, expose, property })),
     );
 
-    for (const { cap: homeyCapability, expose } of allMappings) {
+    for (const { cap: homeyCapability, expose, property } of allMappings) {
       const capOptions: CapabilityOptions = {};
 
       if (expose.type === 'numeric' && expose.unit) {
         capOptions.units = { en: expose.unit };
       }
-      if (expose.name && !homeyCapability.includes('onoff')) {
+      // Manually mapped switches have their titles in the manifest
+      if (expose.name && (!homeyCapability.includes('onoff') || isGenericMapping(property))) {
         const title = expose.name.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
         capOptions.title = { en: title };
       }
@@ -442,6 +447,41 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, JSON.stringify(payload));
     this.staleReportFilter.commandSent(Object.keys(payload));
     this.log(`${JSON.stringify(payload)} sent by ${source}`);
+  }
+
+  // The enums of this device for the generic flow cards. Groups use their first member.
+  flowEnums(): FlowEnum[] {
+    const deviceInfo = this.getDeviceInfo();
+    const device = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
+    if (!device) return [];
+    if (this.flowEnumCache?.device !== device) this.flowEnumCache = { device, enums: flowEnums(device) };
+    return this.flowEnumCache.enums;
+  }
+
+  getEnumValue(property: string): unknown {
+    return this.enumValues.get(property);
+  }
+
+  async setEnumCommand(property: string, value: string | number, source: string) {
+    if (!this.isConnected) throw Error('Bridge is not connected');
+    const flowEnum = this.flowEnums().find((e) => e.property === property);
+    if (!flowEnum?.settable) throw Error(`${property} is not settable`);
+    if (!flowEnum.values.includes(value)) throw Error(`${value} command not supported`);
+    const payload = { [property]: value };
+    await this.bridge.client.publishAsync(`${this.deviceTopic}/set`, JSON.stringify(payload));
+    this.staleReportFilter.commandSent([property]);
+    this.log(`${JSON.stringify(payload)} sent by ${source}`);
+  }
+
+  // Fires the generic enum trigger on a change. The first report after a start only sets the baseline.
+  private trackEnumValue(property: string, value: unknown) {
+    if (!this.flowEnums().some((e) => e.property === property && e.readable)) return;
+    const previous = this.enumValues.get(property);
+    this.enumValues.set(property, value);
+    if (previous === undefined || previous === value) return;
+    this.homey.flow.getDeviceTriggerCard('enum_changed')
+      .trigger(this, { value: String(value) }, { property, value })
+      .catch(this.error);
   }
 
   // Set command by Homey capability name (used by flow action cards)
@@ -599,6 +639,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         this.log(`Skipping stale ${z2mProperty} report`);
         continue;
       }
+      this.trackEnumValue(z2mProperty, z2mValue);
       const mapping = this.store.capabilityMappings?.[z2mProperty];
       if (!mapping) {
         if (!this.unmappedLogged.has(z2mProperty) && !isPropertySupported(z2mProperty)) {

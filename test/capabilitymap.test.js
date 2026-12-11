@@ -6,7 +6,9 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const { mapCapabilities, getCapabilityConverters, isPropertySupported } = require('../.homeybuild/capabilitymap');
+const {
+  mapCapabilities, getCapabilityConverters, isPropertySupported, flowEnums,
+} = require('../.homeybuild/capabilitymap');
 
 const numeric = (property, extra = {}) => ({
   type: 'numeric', name: property, property, access: 1, ...extra,
@@ -223,4 +225,56 @@ test('a main light keeps the main capabilities, also when an endpoint light come
   assert.deepEqual(mappings.state.homeyCapabilities, ['onoff']);
   assert.deepEqual(mappings.brightness.homeyCapabilities, ['dim']);
   assert.equal(mappings.state_white, undefined);
+});
+
+const enumExpose = (property, values, access, extra = {}) => ({
+  type: 'enum', name: property, property, values, access, ...extra,
+});
+const withExposes = (exposes) => ({ ieee_address: '0x02', definition: { model: 'X', description: 'X', exposes } });
+
+test('an unmapped read only enum is shown as text', () => {
+  const mappings = mapCapabilities(withExposes([enumExpose('motor_state', ['opening', 'closing', 'stopped'], 1)]));
+  assert.deepEqual(mappings.motor_state.homeyCapabilities, ['enum_state.motor_state']);
+  const converters = getCapabilityConverters('motor_state', mappings.motor_state.expose);
+  assert.deepEqual(converters.z2mToHomey('opening', {}), { 'enum_state.motor_state': 'opening' });
+  assert.equal(converters.homeyToZ2m, undefined);
+});
+
+test('an unmapped settable enum of off and one value is a switch', () => {
+  const expose = enumExpose('system_mode_l3', ['off', 'heat'], 7);
+  const mappings = mapCapabilities(withExposes([expose]));
+  assert.deepEqual(mappings.system_mode_l3.homeyCapabilities, ['onoff.system_mode_l3']);
+  const converters = getCapabilityConverters('system_mode_l3', expose);
+  assert.deepEqual(converters.z2mToHomey('heat', {}), { 'onoff.system_mode_l3': true });
+  assert.deepEqual(converters.homeyToZ2m({ 'onoff.system_mode_l3': false }, () => undefined), { system_mode_l3: 'off' });
+});
+
+test('other unmapped settable enums, settings and composite features get no capability', () => {
+  const mappings = mapCapabilities(withExposes([
+    enumExpose('temperature_unit', ['celsius', 'fahrenheit'], 7),
+    enumExpose('status_led', ['on', 'off'], 1, { category: 'config' }),
+    { type: 'composite', property: 'warning', features: [enumExpose('mode', ['stop', 'burglar'], 3)] },
+  ]));
+  ['temperature_unit', 'status_led', 'mode'].forEach((property) => assert.equal(mappings[property], undefined, property));
+});
+
+test('a manual mapping wins over the generic enum mapping', () => {
+  const mappings = mapCapabilities(withExposes([enumExpose('system_mode', ['off', 'heat'], 7)]));
+  assert.deepEqual(mappings.system_mode.homeyCapabilities, ['system_mode']);
+});
+
+test('flowEnums offers every enum but settings, actions and composite features', () => {
+  const enums = flowEnums(withExposes([
+    { type: 'climate', features: [enumExpose('preset', ['manual', 'schedule'], 7, { label: 'Preset' })] },
+    enumExpose('temperature_unit', ['celsius', 'fahrenheit'], 2),
+    enumExpose('battery_state', ['low', 'full'], 1),
+    enumExpose('status_led', ['on', 'off'], 3, { category: 'config' }),
+    enumExpose('action', ['single'], 1),
+    { type: 'composite', property: 'warning', features: [enumExpose('mode', ['stop'], 2)] },
+  ]));
+  assert.deepEqual(enums.map((e) => [e.property, e.label, e.readable, e.settable]), [
+    ['preset', 'Preset', true, true],
+    ['temperature_unit', 'Temperature unit', false, true],
+    ['battery_state', 'Battery state', true, false],
+  ]);
 });

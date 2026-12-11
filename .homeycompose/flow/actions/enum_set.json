@@ -1,0 +1,77 @@
+{
+  "title": {
+    "en": "Set a mode",
+    "nl": "Stel een modus in",
+    "da": "Indstil en tilstand",
+    "de": "Einen Modus einstellen",
+    "es": "Establecer un modo",
+    "fr": "Régler un mode",
+    "it": "Imposta una modalità",
+    "no": "Angi en modus",
+    "sv": "Ställ in ett läge",
+    "pl": "Ustaw tryb",
+    "ru": "Установить режим",
+    "ko": "모드 설정",
+    "ar": "تعيين وضع"
+  },
+  "titleFormatted": {
+    "en": "Set [[property]] to [[value]]",
+    "nl": "Zet [[property]] op [[value]]",
+    "da": "Sæt [[property]] til [[value]]",
+    "de": "[[property]] auf [[value]] setzen",
+    "es": "Poner [[property]] en [[value]]",
+    "fr": "Régler [[property]] sur [[value]]",
+    "it": "Imposta [[property]] su [[value]]",
+    "no": "Sett [[property]] til [[value]]",
+    "sv": "Ställ [[property]] på [[value]]",
+    "pl": "Ustaw [[property]] na [[value]]",
+    "ru": "Установить [[property]] на [[value]]",
+    "ko": "[[property]]을(를) [[value]](으)로 설정",
+    "ar": "تعيين [[property]] إلى [[value]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}

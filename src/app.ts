@@ -38,7 +38,13 @@ interface ManifestFlowCondition {
 }
 
 // Action cards that are registered with their own listener instead of the generic capability one
-const CUSTOM_ACTIONS = ['custom_payload_set'];
+const CUSTOM_ACTIONS = ['custom_payload_set', 'enum_set'];
+
+// Condition cards that are registered with their own listener
+const CUSTOM_CONDITIONS = ['enum_is'];
+
+const matches = (query: string, ...texts: string[]) => texts
+  .some((text) => text.toLowerCase().includes(query.toLowerCase()));
 
 const IS_ON_SUFFIX = '_is_on';
 
@@ -103,6 +109,45 @@ module.exports = class MyApp extends Homey.App {
 
     // Register condition cards
     this.registerFlowConditions();
+    this.registerEnumCards();
+  }
+
+  // Generic cards for the enums of a device, with the values the device itself knows
+  registerEnumCards() {
+    const properties = (kind: 'readable' | 'settable') => async (query: string, args: any) => {
+      const device = args.device as Zigbee2MQTTDevice;
+      return device.flowEnums()
+        .filter((e) => e[kind] && matches(query, e.label, e.property))
+        .map((e) => ({ name: e.label, description: e.property, id: e.property }));
+    };
+    const values = async (query: string, args: any) => {
+      const device = args.device as Zigbee2MQTTDevice;
+      const flowEnum = device.flowEnums().find((e) => e.property === args.property?.id);
+      return (flowEnum?.values || [])
+        .filter((value) => matches(query, String(value)))
+        .map((value) => ({ name: String(value), id: value }));
+    };
+
+    this.homey.flow.getActionCard('enum_set')
+      .registerArgumentAutocompleteListener('property', properties('settable'))
+      .registerArgumentAutocompleteListener('value', values)
+      .registerRunListener(async (args) => {
+        await (args.device as Zigbee2MQTTDevice).setEnumCommand(args.property.id, args.value.id, 'flow');
+      });
+
+    this.homey.flow.getConditionCard('enum_is')
+      .registerArgumentAutocompleteListener('property', properties('readable'))
+      .registerArgumentAutocompleteListener('value', values)
+      .registerRunListener(async (args) => {
+        const current = (args.device as Zigbee2MQTTDevice).getEnumValue(args.property.id);
+        return current !== undefined && String(current) === String(args.value.id);
+      });
+
+    this.homey.flow.getDeviceTriggerCard('enum_changed')
+      .registerArgumentAutocompleteListener('property', properties('readable'))
+      .registerArgumentAutocompleteListener('value', values)
+      .registerRunListener(async (args, state) => args.property.id === state.property
+        && String(args.value.id) === String(state.value));
   }
 
   registerFlowConditions() {
@@ -111,6 +156,7 @@ module.exports = class MyApp extends Homey.App {
     if (!conditionList) return;
 
     conditionList.forEach((condition) => {
+      if (CUSTOM_CONDITIONS.includes(condition.id)) return;
       // All condition cards are '<capability>_is_on' and check for a true value. A card in another
       // format needs its own listener: skip it here, so it fails loudly instead of silently
       // evaluating the wrong capability.

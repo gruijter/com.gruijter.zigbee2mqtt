@@ -25,6 +25,7 @@ const mappedCaps = new Set([...mapBody.matchAll(/\[\s*'([A-Za-z0-9_.]+)'\s*,/g)]
 mappedCaps.delete('x'); // from the color feature check, not a capability
 mappedCaps.add('measure_voltage'); // both come from the dynamic voltage entry
 mappedCaps.add('measure_voltage_mv');
+mappedCaps.add('enum_state'); // from the generic enum mapping
 
 // Capabilities the bridge declares in its driver, outside the map. They are not in the driver
 // manifest: the bridge passes them at pairing time.
@@ -39,6 +40,7 @@ const NO_TRIGGER_BY_DESIGN = new Set([
   'last_seen', // updates on every message, a trigger would spam flows
   'sensor', // configuration only: which temperature sensor a thermostat uses
   'measure_voltage_mv', // plain custom capability, its base has no sub capabilities
+  'enum_state', // the generic enum_changed card covers it
 ]);
 
 const cardCapability = (card) => {

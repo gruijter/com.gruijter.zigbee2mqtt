@@ -1,0 +1,77 @@
+{
+  "title": {
+    "en": "A mode is …",
+    "nl": "Een modus is …",
+    "da": "En tilstand er …",
+    "de": "Ein Modus ist …",
+    "es": "Un modo es …",
+    "fr": "Un mode est …",
+    "it": "Una modalità è …",
+    "no": "En modus er …",
+    "sv": "Ett läge är …",
+    "pl": "Tryb jest …",
+    "ru": "Режим …",
+    "ko": "모드가 …",
+    "ar": "الوضع هو …"
+  },
+  "titleFormatted": {
+    "en": "[[property]] !{{is|is not}} [[value]]",
+    "nl": "[[property]] !{{is|is niet}} [[value]]",
+    "da": "[[property]] !{{er|er ikke}} [[value]]",
+    "de": "[[property]] !{{ist|ist nicht}} [[value]]",
+    "es": "[[property]] !{{es|no es}} [[value]]",
+    "fr": "[[property]] !{{est|n'est pas}} [[value]]",
+    "it": "[[property]] !{{è|non è}} [[value]]",
+    "no": "[[property]] !{{er|er ikke}} [[value]]",
+    "sv": "[[property]] !{{är|är inte}} [[value]]",
+    "pl": "[[property]] !{{jest|nie jest}} [[value]]",
+    "ru": "[[property]] !{{равно|не равно}} [[value]]",
+    "ko": "[[property]]: [[value]]!{{입니다|이(가) 아닙니다}}",
+    "ar": "[[property]] !{{هو|ليس}} [[value]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group"
+    },
+    {
+      "type": "autocomplete",
+      "name": "property",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "da": "Egenskab",
+        "de": "Eigenschaft",
+        "es": "Propiedad",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "no": "Egenskap",
+        "sv": "Egenskap",
+        "pl": "Właściwość",
+        "ru": "Свойство",
+        "ko": "속성",
+        "ar": "الخاصية"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "value",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}
