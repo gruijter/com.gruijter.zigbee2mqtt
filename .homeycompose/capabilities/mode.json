@@ -1,0 +1,115 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Mode",
+    "nl": "Modus",
+    "da": "Tilstand",
+    "de": "Modus",
+    "es": "Modo",
+    "fr": "Mode",
+    "it": "Modalità",
+    "no": "Modus",
+    "sv": "Läge",
+    "pl": "Tryb",
+    "ru": "Режим",
+    "ko": "모드",
+    "ar": "الوضع"
+  },
+  "values": [
+    {
+      "id": "heat",
+      "title": {
+        "en": "Heat",
+        "nl": "Verwarming",
+        "da": "Varme",
+        "de": "Heizen",
+        "es": "Calor",
+        "fr": "Chaleur",
+        "it": "Riscaldamento",
+        "no": "Varme",
+        "sv": "Värme",
+        "pl": "Ciepło",
+        "ru": "Тепло",
+        "ko": "난방",
+        "ar": "تدفئة"
+      }
+    },
+    {
+      "id": "cool",
+      "title": {
+        "en": "Cool",
+        "nl": "Koel",
+        "da": "Kølig",
+        "de": "Kühlen",
+        "es": "Fresco",
+        "fr": "Frais",
+        "it": "Raffreddamento",
+        "no": "Kjølig",
+        "sv": "Cool",
+        "pl": "Chłodzenie",
+        "ru": "Охлаждение",
+        "ko": "냉방",
+        "ar": "تبريد"
+      }
+    },
+    {
+      "id": "auto",
+      "title": {
+        "en": "Auto",
+        "nl": "Automatisch",
+        "da": "Auto",
+        "de": "Auto",
+        "es": "Automático",
+        "fr": "Auto",
+        "it": "Auto",
+        "no": "Auto",
+        "sv": "Automatisk",
+        "pl": "Auto",
+        "ru": "Авто",
+        "ko": "자동",
+        "ar": "تلقائي"
+      }
+    },
+    {
+      "id": "dry",
+      "title": {
+        "en": "Dry",
+        "nl": "Droog",
+        "da": "Tør",
+        "de": "Trocken",
+        "es": "Seco",
+        "fr": "Sèche",
+        "it": "Asciutto",
+        "no": "Tørr",
+        "sv": "Torr",
+        "pl": "Tryb osuszania",
+        "ru": "Сухой",
+        "ko": "제습",
+        "ar": "جاف"
+      }
+    },
+    {
+      "id": "fan_only",
+      "title": {
+        "en": "Fan only",
+        "nl": "Alleen ventilator",
+        "da": "Kun ventilator",
+        "de": "Nur Lüfter",
+        "es": "Solo ventilador",
+        "fr": "Ventilateur uniquement",
+        "it": "Solo ventilatore",
+        "no": "Kun vifte",
+        "sv": "Endast fläkt",
+        "pl": "Tylko wentylator",
+        "ru": "Только вентилятор",
+        "ko": "팬만 작동",
+        "ar": "مروحة فقط"
+      }
+    }
+  ],
+  "uiComponent": "picker",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "icon": "./assets/mode.svg"
+}

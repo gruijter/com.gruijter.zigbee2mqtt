@@ -396,6 +396,19 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     return (this.homey.manifest as any).capabilities?.[capability.split('.')[0]]?.values ?? [];
   }
 
+  /**
+   * The values of an enum capability as this device shows them: its own, or else the manifest's.
+   */
+  enumCapabilityValues(capability: string): EnumValue[] {
+    try {
+      const { values } = this.getCapabilityOptions(capability) as { values?: EnumValue[] };
+      if (values) return values;
+    } catch {
+      // no options of its own
+    }
+    return this.manifestEnumValues(capability);
+  }
+
   async setCapability(capability: string, value: any) {
     return setDeviceCapability(this, capability, value);
   }

@@ -1,0 +1,74 @@
+{
+  "title": {
+    "en": "Set mode",
+    "nl": "Modus instellen",
+    "da": "Indstil tilstand",
+    "de": "Modus einstellen",
+    "es": "Establecer modo",
+    "fr": "Définir le mode",
+    "it": "Imposta modalità",
+    "no": "Angi modus",
+    "sv": "Ställ in läge",
+    "pl": "Ustaw tryb",
+    "ru": "Установить режим",
+    "ko": "모드 설정",
+    "ar": "تعيين الوضع"
+  },
+  "titleFormatted": {
+    "en": "Set mode to [[val]]",
+    "nl": "Zet modus op [[val]]",
+    "da": "Indstil tilstand til [[val]]",
+    "de": "Modus auf [[val]] einstellen",
+    "es": "Establecer modo en [[val]]",
+    "fr": "Définir le mode sur [[val]]",
+    "it": "Imposta modalità su [[val]]",
+    "no": "Angi modus til [[val]]",
+    "sv": "Ställ in läge till [[val]]",
+    "pl": "Ustaw tryb na [[val]]",
+    "ru": "Установить режим [[val]]",
+    "ko": "모드를 [[val]](으)로 설정",
+    "ar": "تعيين الوضع إلى [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=mode"
+    },
+    {
+      "type": "autocomplete",
+      "name": "val",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "placeholder": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}

@@ -97,11 +97,24 @@ module.exports = class MyApp extends Homey.App {
       // checked against the range of the device.
       const checkRange = action.args?.some((arg) => arg.type === 'number');
       this.log('setting up action listener', action.id);
-      this.homey.flow.getActionCard(action.id).registerRunListener(async (args) => {
+      const card = this.homey.flow.getActionCard(action.id);
+      card.registerRunListener(async (args) => {
         const device = args.device as Zigbee2MQTTDevice;
         if (checkRange) device.checkRange(action.id, args.val);
-        await device.setCapabilityCommand(action.id, args.val, 'flow');
+        // an autocomplete argument holds the chosen item, its id is the value
+        const value = typeof args.val === 'object' && args.val !== null ? args.val.id : args.val;
+        await device.setCapabilityCommand(action.id, value, 'flow');
       });
+      // an autocomplete argument lists the device's own values of the enum capability
+      if (action.args?.some((arg) => arg.type === 'autocomplete')) {
+        card.registerArgumentAutocompleteListener('val', async (query, args) => {
+          const device = args.device as Zigbee2MQTTDevice;
+          const language = this.homey.i18n.getLanguage();
+          return device.enumCapabilityValues(action.id)
+            .map((v) => ({ id: v.id, name: v.title[language] ?? v.title.en ?? v.id }))
+            .filter((v) => matches(query, v.name, v.id));
+        });
+      }
     });
 
     // add custom payload action

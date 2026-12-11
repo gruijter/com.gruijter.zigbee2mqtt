@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The program mode changed",
+    "nl": "De programmamodus is gewijzigd",
+    "da": "Programtilstanden blev ændret",
+    "de": "Der Programmmodus wurde geändert",
+    "es": "El modo de programa cambió",
+    "fr": "Le mode de programme a changé",
+    "it": "La modalità programma è cambiata",
+    "no": "Programmodusen ble endret",
+    "sv": "Programläget ändrades",
+    "pl": "Tryb programu został zmieniony",
+    "ru": "Режим программы изменён",
+    "ko": "프로그램 모드가 변경되었습니다",
+    "ar": "تغير وضع البرنامج"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=programming_operation_mode"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "programming_operation_mode",
+      "type": "string",
+      "title": {
+        "en": "Program mode",
+        "nl": "Programmamodus",
+        "da": "Programtilstand",
+        "de": "Programmmodus",
+        "es": "Modo de programa",
+        "fr": "Mode de programme",
+        "it": "Modalità programma",
+        "no": "Programmodus",
+        "sv": "Programläge",
+        "pl": "Tryb programu",
+        "ru": "Режим программы",
+        "ko": "프로그램 모드",
+        "ar": "وضع البرنامج"
+      },
+      "example": "schedule"
+    }
+  ]
+}

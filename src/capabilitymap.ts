@@ -392,6 +392,10 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   sensitivity: ['sensitivity', (v) => v, (v) => ({ sensitivity: v })], // [low, medium, high]
   motion_sensitivity: ['sensitivity.motion', (v) => v, (v) => ({ motion_sensitivity: v })], // [low, medium, high]
   pilot_wire_mode: ['pilot_wire_mode', (v) => v, (v) => ({ pilot_wire_mode: v })], // [comfort, eco, frost_protection, off, comfort_-1, comfort_-2]
+  // a read only one falls back to the generic status
+  mode: (expose) => (expose.access & 2 ? ['mode', (v) => v, (v) => ({ mode: v })] : null), // e.g. airco [heat, cool, auto, dry, fan_only]
+  programming_operation_mode: (expose) => (expose.access & 2
+    ? ['programming_operation_mode', (v) => v, (v) => ({ programming_operation_mode: v })] : null), // [setpoint, schedule, eco]
 };
 
 // Z2M marks settings with category 'config'. Those are set in the Zigbee2MQTT frontend and get no
@@ -613,7 +617,9 @@ export function isExposed(device: Z2MDevice, z2mProperty: string): boolean {
 }
 
 // Enum capabilities whose picker gets the device's own values. Their mapping passes the value as is.
-const deviceValueCapabilities = ['preset', 'system_mode'];
+const deviceValueCapabilities = [
+  'preset', 'system_mode', 'fan_mode', 'effect', 'sensitivity', 'sensor', 'pilot_wire_mode', 'mode', 'programming_operation_mode',
+];
 
 export interface EnumValue {
   id: string;
@@ -677,6 +683,8 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
     }
 
     if ((expose as any).category === 'config' && !configAllowList.includes(expose.property)) return;
+    // A feature of a composite or list is sent inside its parent, which a capability cannot do
+    if (parentType === 'composite' || parentType === 'list') return;
 
     const entry = findCapabilityEntry(expose.property, expose, parentType);
     if (!entry) return;

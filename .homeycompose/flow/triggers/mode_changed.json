@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "The mode changed",
+    "nl": "De modus is gewijzigd",
+    "da": "Tilstanden blev ændret",
+    "de": "Der Modus wurde geändert",
+    "es": "El modo cambió",
+    "fr": "Le mode a changé",
+    "it": "La modalità è cambiata",
+    "no": "Modusen ble endret",
+    "sv": "Läget ändrades",
+    "pl": "Tryb został zmieniony",
+    "ru": "Режим изменён",
+    "ko": "모드가 변경되었습니다",
+    "ar": "تغير الوضع"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=mode"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "mode",
+      "type": "string",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "da": "Tilstand",
+        "de": "Modus",
+        "es": "Modo",
+        "fr": "Mode",
+        "it": "Modalità",
+        "no": "Modus",
+        "sv": "Läge",
+        "pl": "Tryb",
+        "ru": "Режим",
+        "ko": "모드",
+        "ar": "الوضع"
+      },
+      "example": "heat"
+    }
+  ]
+}

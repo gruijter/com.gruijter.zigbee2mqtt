@@ -1,0 +1,97 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Program mode",
+    "nl": "Programmamodus",
+    "da": "Programtilstand",
+    "de": "Programmmodus",
+    "es": "Modo de programa",
+    "fr": "Mode de programme",
+    "it": "Modalità programma",
+    "no": "Programmodus",
+    "sv": "Programläge",
+    "pl": "Tryb programu",
+    "ru": "Режим программы",
+    "ko": "프로그램 모드",
+    "ar": "وضع البرنامج"
+  },
+  "values": [
+    {
+      "id": "setpoint",
+      "title": {
+        "en": "Setpoint",
+        "nl": "Instelpunt",
+        "da": "Setpunkt",
+        "de": "Sollwert",
+        "es": "Consigna",
+        "fr": "Consigne",
+        "it": "Setpoint",
+        "no": "Settpunkt",
+        "sv": "Börvärde",
+        "pl": "Nastawa",
+        "ru": "Уставка",
+        "ko": "설정 온도",
+        "ar": "نقطة الضبط"
+      }
+    },
+    {
+      "id": "schedule",
+      "title": {
+        "en": "Schedule",
+        "nl": "Schema",
+        "da": "Tidsplan",
+        "de": "Zeitplan",
+        "es": "Programación",
+        "fr": "Programme",
+        "it": "Programmazione",
+        "no": "Tidsplan",
+        "sv": "Schema",
+        "pl": "Harmonogram",
+        "ru": "Расписание",
+        "ko": "일정",
+        "ar": "جدول"
+      }
+    },
+    {
+      "id": "schedule_with_preheat",
+      "title": {
+        "en": "Schedule with preheat",
+        "nl": "Schema met voorverwarmen",
+        "da": "Tidsplan med forvarmning",
+        "de": "Zeitplan mit Vorheizen",
+        "es": "Programación con precalentamiento",
+        "fr": "Programme avec préchauffage",
+        "it": "Programmazione con preriscaldamento",
+        "no": "Tidsplan med forvarming",
+        "sv": "Schema med förvärmning",
+        "pl": "Harmonogram z podgrzewaniem",
+        "ru": "Расписание с преднагревом",
+        "ko": "예열 포함 일정",
+        "ar": "جدول مع تسخين مسبق"
+      }
+    },
+    {
+      "id": "eco",
+      "title": {
+        "en": "Eco",
+        "nl": "Eco",
+        "da": "Eco",
+        "de": "Eco",
+        "es": "Eco",
+        "fr": "Éco",
+        "it": "Eco",
+        "no": "Eco",
+        "sv": "Eco",
+        "pl": "Eko",
+        "ru": "Эко",
+        "ko": "에코",
+        "ar": "اقتصادي"
+      }
+    }
+  ],
+  "uiComponent": "picker",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "icon": "./assets/programming_operation_mode.svg"
+}

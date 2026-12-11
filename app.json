@@ -3487,6 +3487,54 @@
       },
       {
         "title": {
+          "en": "The mode changed",
+          "nl": "De modus is gewijzigd",
+          "da": "Tilstanden blev ændret",
+          "de": "Der Modus wurde geändert",
+          "es": "El modo cambió",
+          "fr": "Le mode a changé",
+          "it": "La modalità è cambiata",
+          "no": "Modusen ble endret",
+          "sv": "Läget ändrades",
+          "pl": "Tryb został zmieniony",
+          "ru": "Режим изменён",
+          "ko": "모드가 변경되었습니다",
+          "ar": "تغير الوضع"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=mode"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "da": "Tilstand",
+              "de": "Modus",
+              "es": "Modo",
+              "fr": "Mode",
+              "it": "Modalità",
+              "no": "Modus",
+              "sv": "Läge",
+              "pl": "Tryb",
+              "ru": "Режим",
+              "ko": "모드",
+              "ar": "الوضع"
+            },
+            "example": "heat"
+          }
+        ],
+        "id": "mode_changed"
+      },
+      {
+        "title": {
           "en": "The motion state changed",
           "nl": "De bewegingsstatus is gewijzigd",
           "da": "Bevægelsestaten ændrede sig",
@@ -5436,6 +5484,54 @@
           }
         ],
         "id": "preset_changed"
+      },
+      {
+        "title": {
+          "en": "The program mode changed",
+          "nl": "De programmamodus is gewijzigd",
+          "da": "Programtilstanden blev ændret",
+          "de": "Der Programmmodus wurde geändert",
+          "es": "El modo de programa cambió",
+          "fr": "Le mode de programme a changé",
+          "it": "La modalità programma è cambiata",
+          "no": "Programmodusen ble endret",
+          "sv": "Programläget ändrades",
+          "pl": "Tryb programu został zmieniony",
+          "ru": "Режим программы изменён",
+          "ko": "프로그램 모드가 변경되었습니다",
+          "ar": "تغير وضع البرنامج"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=programming_operation_mode"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "programming_operation_mode",
+            "type": "string",
+            "title": {
+              "en": "Program mode",
+              "nl": "Programmamodus",
+              "da": "Programtilstand",
+              "de": "Programmmodus",
+              "es": "Modo de programa",
+              "fr": "Mode de programme",
+              "it": "Modalità programma",
+              "no": "Programmodus",
+              "sv": "Programläge",
+              "pl": "Tryb programu",
+              "ru": "Режим программы",
+              "ko": "프로그램 모드",
+              "ar": "وضع البرنامج"
+            },
+            "example": "schedule"
+          }
+        ],
+        "id": "programming_operation_mode_changed"
       },
       {
         "title": {
@@ -8744,6 +8840,81 @@
       },
       {
         "title": {
+          "en": "Set mode",
+          "nl": "Modus instellen",
+          "da": "Indstil tilstand",
+          "de": "Modus einstellen",
+          "es": "Establecer modo",
+          "fr": "Définir le mode",
+          "it": "Imposta modalità",
+          "no": "Angi modus",
+          "sv": "Ställ in läge",
+          "pl": "Ustaw tryb",
+          "ru": "Установить режим",
+          "ko": "모드 설정",
+          "ar": "تعيين الوضع"
+        },
+        "titleFormatted": {
+          "en": "Set mode to [[val]]",
+          "nl": "Zet modus op [[val]]",
+          "da": "Indstil tilstand til [[val]]",
+          "de": "Modus auf [[val]] einstellen",
+          "es": "Establecer modo en [[val]]",
+          "fr": "Définir le mode sur [[val]]",
+          "it": "Imposta modalità su [[val]]",
+          "no": "Angi modus til [[val]]",
+          "sv": "Ställ in läge till [[val]]",
+          "pl": "Ustaw tryb na [[val]]",
+          "ru": "Установить режим [[val]]",
+          "ko": "모드를 [[val]](으)로 설정",
+          "ar": "تعيين الوضع إلى [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=mode"
+          },
+          {
+            "type": "autocomplete",
+            "name": "val",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            },
+            "placeholder": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            }
+          }
+        ],
+        "id": "mode"
+      },
+      {
+        "title": {
           "en": "Switch Channel 1 On or Off",
           "nl": "Zet Kanaal 1 Aan of Uit",
           "da": "Tænd eller sluk Kanal 1",
@@ -11209,6 +11380,81 @@
           }
         ],
         "id": "preset"
+      },
+      {
+        "title": {
+          "en": "Set program mode",
+          "nl": "Programmamodus instellen",
+          "da": "Indstil programtilstand",
+          "de": "Programmmodus einstellen",
+          "es": "Establecer modo de programa",
+          "fr": "Définir le mode de programme",
+          "it": "Imposta modalità programma",
+          "no": "Angi programmodus",
+          "sv": "Ställ in programläge",
+          "pl": "Ustaw tryb programu",
+          "ru": "Установить режим программы",
+          "ko": "프로그램 모드 설정",
+          "ar": "تعيين وضع البرنامج"
+        },
+        "titleFormatted": {
+          "en": "Set program mode to [[val]]",
+          "nl": "Zet programmamodus op [[val]]",
+          "da": "Indstil programtilstand til [[val]]",
+          "de": "Programmmodus auf [[val]] einstellen",
+          "es": "Establecer modo de programa en [[val]]",
+          "fr": "Définir le mode de programme sur [[val]]",
+          "it": "Imposta modalità programma su [[val]]",
+          "no": "Angi programmodus til [[val]]",
+          "sv": "Ställ in programläge till [[val]]",
+          "pl": "Ustaw tryb programu na [[val]]",
+          "ru": "Установить режим программы [[val]]",
+          "ko": "프로그램 모드를 [[val]](으)로 설정",
+          "ar": "تعيين وضع البرنامج إلى [[val]]"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=programming_operation_mode"
+          },
+          {
+            "type": "autocomplete",
+            "name": "val",
+            "title": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            },
+            "placeholder": {
+              "en": "Value",
+              "nl": "Waarde",
+              "da": "Værdi",
+              "de": "Wert",
+              "es": "Valor",
+              "fr": "Valeur",
+              "it": "Valore",
+              "no": "Verdi",
+              "sv": "Värde",
+              "pl": "Wartość",
+              "ru": "Значение",
+              "ko": "값",
+              "ar": "القيمة"
+            }
+          }
+        ],
+        "id": "programming_operation_mode"
       },
       {
         "title": {
@@ -18950,6 +19196,121 @@
       "insights": true,
       "icon": "./assets/vibrationstrength.svg"
     },
+    "mode": {
+      "type": "enum",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "da": "Tilstand",
+        "de": "Modus",
+        "es": "Modo",
+        "fr": "Mode",
+        "it": "Modalità",
+        "no": "Modus",
+        "sv": "Läge",
+        "pl": "Tryb",
+        "ru": "Режим",
+        "ko": "모드",
+        "ar": "الوضع"
+      },
+      "values": [
+        {
+          "id": "heat",
+          "title": {
+            "en": "Heat",
+            "nl": "Verwarming",
+            "da": "Varme",
+            "de": "Heizen",
+            "es": "Calor",
+            "fr": "Chaleur",
+            "it": "Riscaldamento",
+            "no": "Varme",
+            "sv": "Värme",
+            "pl": "Ciepło",
+            "ru": "Тепло",
+            "ko": "난방",
+            "ar": "تدفئة"
+          }
+        },
+        {
+          "id": "cool",
+          "title": {
+            "en": "Cool",
+            "nl": "Koel",
+            "da": "Kølig",
+            "de": "Kühlen",
+            "es": "Fresco",
+            "fr": "Frais",
+            "it": "Raffreddamento",
+            "no": "Kjølig",
+            "sv": "Cool",
+            "pl": "Chłodzenie",
+            "ru": "Охлаждение",
+            "ko": "냉방",
+            "ar": "تبريد"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "nl": "Automatisch",
+            "da": "Auto",
+            "de": "Auto",
+            "es": "Automático",
+            "fr": "Auto",
+            "it": "Auto",
+            "no": "Auto",
+            "sv": "Automatisk",
+            "pl": "Auto",
+            "ru": "Авто",
+            "ko": "자동",
+            "ar": "تلقائي"
+          }
+        },
+        {
+          "id": "dry",
+          "title": {
+            "en": "Dry",
+            "nl": "Droog",
+            "da": "Tør",
+            "de": "Trocken",
+            "es": "Seco",
+            "fr": "Sèche",
+            "it": "Asciutto",
+            "no": "Tørr",
+            "sv": "Torr",
+            "pl": "Tryb osuszania",
+            "ru": "Сухой",
+            "ko": "제습",
+            "ar": "جاف"
+          }
+        },
+        {
+          "id": "fan_only",
+          "title": {
+            "en": "Fan only",
+            "nl": "Alleen ventilator",
+            "da": "Kun ventilator",
+            "de": "Nur Lüfter",
+            "es": "Solo ventilador",
+            "fr": "Ventilateur uniquement",
+            "it": "Solo ventilatore",
+            "no": "Kun vifte",
+            "sv": "Endast fläkt",
+            "pl": "Tylko wentylator",
+            "ru": "Только вентилятор",
+            "ko": "팬만 작동",
+            "ar": "مروحة فقط"
+          }
+        }
+      ],
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "icon": "./assets/mode.svg"
+    },
     "motion_state": {
       "type": "string",
       "title": {
@@ -19444,6 +19805,103 @@
       "getable": true,
       "setable": true,
       "insights": false
+    },
+    "programming_operation_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Program mode",
+        "nl": "Programmamodus",
+        "da": "Programtilstand",
+        "de": "Programmmodus",
+        "es": "Modo de programa",
+        "fr": "Mode de programme",
+        "it": "Modalità programma",
+        "no": "Programmodus",
+        "sv": "Programläge",
+        "pl": "Tryb programu",
+        "ru": "Режим программы",
+        "ko": "프로그램 모드",
+        "ar": "وضع البرنامج"
+      },
+      "values": [
+        {
+          "id": "setpoint",
+          "title": {
+            "en": "Setpoint",
+            "nl": "Instelpunt",
+            "da": "Setpunkt",
+            "de": "Sollwert",
+            "es": "Consigna",
+            "fr": "Consigne",
+            "it": "Setpoint",
+            "no": "Settpunkt",
+            "sv": "Börvärde",
+            "pl": "Nastawa",
+            "ru": "Уставка",
+            "ko": "설정 온도",
+            "ar": "نقطة الضبط"
+          }
+        },
+        {
+          "id": "schedule",
+          "title": {
+            "en": "Schedule",
+            "nl": "Schema",
+            "da": "Tidsplan",
+            "de": "Zeitplan",
+            "es": "Programación",
+            "fr": "Programme",
+            "it": "Programmazione",
+            "no": "Tidsplan",
+            "sv": "Schema",
+            "pl": "Harmonogram",
+            "ru": "Расписание",
+            "ko": "일정",
+            "ar": "جدول"
+          }
+        },
+        {
+          "id": "schedule_with_preheat",
+          "title": {
+            "en": "Schedule with preheat",
+            "nl": "Schema met voorverwarmen",
+            "da": "Tidsplan med forvarmning",
+            "de": "Zeitplan mit Vorheizen",
+            "es": "Programación con precalentamiento",
+            "fr": "Programme avec préchauffage",
+            "it": "Programmazione con preriscaldamento",
+            "no": "Tidsplan med forvarming",
+            "sv": "Schema med förvärmning",
+            "pl": "Harmonogram z podgrzewaniem",
+            "ru": "Расписание с преднагревом",
+            "ko": "예열 포함 일정",
+            "ar": "جدول مع تسخين مسبق"
+          }
+        },
+        {
+          "id": "eco",
+          "title": {
+            "en": "Eco",
+            "nl": "Eco",
+            "da": "Eco",
+            "de": "Eco",
+            "es": "Eco",
+            "fr": "Éco",
+            "it": "Eco",
+            "no": "Eco",
+            "sv": "Eco",
+            "pl": "Eko",
+            "ru": "Эко",
+            "ko": "에코",
+            "ar": "اقتصادي"
+          }
+        }
+      ],
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "icon": "./assets/programming_operation_mode.svg"
     },
     "restart_bridge": {
       "type": "boolean",

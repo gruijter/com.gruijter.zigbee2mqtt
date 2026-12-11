@@ -1,0 +1,74 @@
+{
+  "title": {
+    "en": "Set program mode",
+    "nl": "Programmamodus instellen",
+    "da": "Indstil programtilstand",
+    "de": "Programmmodus einstellen",
+    "es": "Establecer modo de programa",
+    "fr": "Définir le mode de programme",
+    "it": "Imposta modalità programma",
+    "no": "Angi programmodus",
+    "sv": "Ställ in programläge",
+    "pl": "Ustaw tryb programu",
+    "ru": "Установить режим программы",
+    "ko": "프로그램 모드 설정",
+    "ar": "تعيين وضع البرنامج"
+  },
+  "titleFormatted": {
+    "en": "Set program mode to [[val]]",
+    "nl": "Zet programmamodus op [[val]]",
+    "da": "Indstil programtilstand til [[val]]",
+    "de": "Programmmodus auf [[val]] einstellen",
+    "es": "Establecer modo de programa en [[val]]",
+    "fr": "Définir le mode de programme sur [[val]]",
+    "it": "Imposta modalità programma su [[val]]",
+    "no": "Angi programmodus til [[val]]",
+    "sv": "Ställ in programläge till [[val]]",
+    "pl": "Ustaw tryb programu na [[val]]",
+    "ru": "Установить режим программы [[val]]",
+    "ko": "프로그램 모드를 [[val]](으)로 설정",
+    "ar": "تعيين وضع البرنامج إلى [[val]]"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=programming_operation_mode"
+    },
+    {
+      "type": "autocomplete",
+      "name": "val",
+      "title": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      },
+      "placeholder": {
+        "en": "Value",
+        "nl": "Waarde",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "no": "Verdi",
+        "sv": "Värde",
+        "pl": "Wartość",
+        "ru": "Значение",
+        "ko": "값",
+        "ar": "القيمة"
+      }
+    }
+  ]
+}
