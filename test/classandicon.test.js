@@ -45,6 +45,21 @@ test('exposed properties classify a device the description does not describe', (
   assert.deepEqual(mapClassAndIcon(lock), { homeyClass: 'lock', icon: 'lock.svg' });
 });
 
+test('a light expose classifies a device the description does not describe as a light', () => {
+  // The Aqara T1M is just 'Ceiling light T1M'
+  const t1m = device('Ceiling light T1M', [{ type: 'light', endpoint: 'white', features: [] }]);
+  assert.deepEqual(mapClassAndIcon(t1m), { homeyClass: 'light', icon: 'light.svg' });
+});
+
+test('a sensor with a status light is not classed as a light', () => {
+  // EFEKTA Netuya_CO2_Smart_Box: a CO2 monitor with an RGB indicator
+  const co2 = device('CO2 Smart Monitor, rgb indicator', [
+    { type: 'light', features: [{ type: 'binary', name: 'state', property: 'state', access: 7 }] },
+    { type: 'numeric', name: 'co2', property: 'co2', access: 1 },
+  ]);
+  assert.notEqual(mapClassAndIcon(co2).homeyClass, 'light');
+});
+
 test('a guard that maps to other still suppresses the property fallback', () => {
   // 'gas lock' exists to keep the Dawon DNS SG-V100-ZB off the generic 'remote' key. It resolves to
   // 'other', which must not be mistaken for 'nothing matched' and be overruled by the lock_state

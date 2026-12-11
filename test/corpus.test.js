@@ -4,7 +4,8 @@
 // of over hand-written fixtures. The mapping decides which Homey capabilities a device gets, and
 // syncCapabilities removes and re-adds capabilities to match it, which destroys a user's flows and
 // insight history. So the properties asserted here are the ones the whole migration rests on:
-// nothing throws, and the signature is stable for an unchanged device.
+// nothing throws, and the signature is stable for an unchanged device. The snapshot test at the
+// end shows which devices a mapping change affects.
 
 const test = require('node:test');
 const assert = require('node:assert');
@@ -176,4 +177,66 @@ test('mapClassAndIcon returns a class the driver settings actually offer', () =>
     if (!icons.includes(result.icon)) bad.push(`${device.definition.model}: icon ${result.icon} is missing`);
   }
   assert.deepEqual([...new Set(bad)].slice(0, 10), [], `${bad.length} devices map to an unusable class or icon`);
+});
+
+// Snapshot of the capabilities, class and icon of every device. A change to the mapping, or a
+// zigbee-herdsman-converters upgrade, fails this test with the devices it affects. When every change
+// is intended, update the snapshot with `UPDATE_SNAPSHOT=1 npm test` and review it with git diff.
+const snapshotFile = path.join(__dirname, 'corpus.snapshot.json');
+const herdsmanVersion = require('zigbee-herdsman-converters/package.json').version;
+
+function corpusSnapshot() {
+  const snapshot = {};
+  for (const device of corpus) {
+    const { vendor, model } = device.definition;
+    let key = `${vendor} | ${model}`;
+    for (let i = 2; key in snapshot; i += 1) key = `${vendor} | ${model} #${i}`;
+    const caps = Object.entries(mapCapabilities(device))
+      .map(([property, mapping]) => `${property}>${mapping.homeyCapabilities.join('+')}`)
+      .sort();
+    const { homeyClass, icon } = mapClassAndIcon(device);
+    snapshot[key] = { class: homeyClass, icon, caps };
+  }
+  return snapshot;
+}
+
+function writeSnapshot(devices) {
+  // One device per line, so git diff shows exactly the devices that changed
+  const lines = Object.keys(devices).sort().map((key) => `    ${JSON.stringify(key)}: ${JSON.stringify(devices[key])}`);
+  fs.writeFileSync(snapshotFile, `{\n  "herdsmanVersion": ${JSON.stringify(herdsmanVersion)},\n  "devices": {\n${lines.join(',\n')}\n  }\n}\n`);
+}
+
+test('the mapping of every device matches the snapshot', () => {
+  const current = corpusSnapshot();
+  if (process.env.UPDATE_SNAPSHOT || !fs.existsSync(snapshotFile)) {
+    writeSnapshot(current);
+    return;
+  }
+  const saved = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
+  const changes = [];
+  for (const key of new Set([...Object.keys(saved.devices), ...Object.keys(current)])) {
+    const before = saved.devices[key];
+    const after = current[key];
+    if (!after) changes.push(`removed  ${key}`);
+    else if (!before) changes.push(`added    ${key}`);
+    else if (JSON.stringify(before) !== JSON.stringify(after)) {
+      const lost = before.caps.filter((cap) => !after.caps.includes(cap));
+      const gained = after.caps.filter((cap) => !before.caps.includes(cap));
+      const parts = [];
+      if (lost.length) parts.push(`- ${lost.join(' ')}`);
+      if (gained.length) parts.push(`+ ${gained.join(' ')}`);
+      if (before.class !== after.class || before.icon !== after.icon) {
+        parts.push(`${before.class}/${before.icon} -> ${after.class}/${after.icon}`);
+      }
+      changes.push(`changed  ${key}: ${parts.join(', ')}`);
+    }
+  }
+  const herdsmanNote = saved.herdsmanVersion === herdsmanVersion ? ''
+    : ` (zigbee-herdsman-converters ${saved.herdsmanVersion} -> ${herdsmanVersion})`;
+  assert.deepEqual(
+    changes.slice(0, 50),
+    [],
+    `${changes.length} devices differ from the snapshot${herdsmanNote}. `
+    + 'If intended, run UPDATE_SNAPSHOT=1 npm test and review the diff.',
+  );
 });

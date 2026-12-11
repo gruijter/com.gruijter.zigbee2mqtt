@@ -187,3 +187,40 @@ test('the signature follows a changed enum value list', () => {
   assert.notEqual(capabilityMappingsSignature(before), capabilityMappingsSignature(after),
     'setCommand validates enum values against this list');
 });
+
+test('the white light of a white and color light maps to the main light capabilities', () => {
+  // Aqara T1M: a white panel and a separate color ring, without a main light
+  const t1m = {
+    definition: {
+      model: 'CL-L02D',
+      exposes: [
+        { type: 'light', endpoint: 'white', features: [binary('state_white', { access: 7 }), numeric('brightness_white', { access: 7 }), numeric('color_temp_white', { access: 7 })] },
+        { type: 'light', endpoint: 'rgb', features: [binary('state_rgb', { access: 7 }), numeric('brightness_rgb', { access: 7 })] },
+      ],
+    },
+  };
+  const mappings = mapCapabilities(t1m);
+  assert.deepEqual(mappings.state_white.homeyCapabilities, ['onoff']);
+  assert.deepEqual(mappings.brightness_white.homeyCapabilities, ['dim']);
+  assert.deepEqual(mappings.color_temp_white.homeyCapabilities, ['light_temperature']);
+  const onoff = getCapabilityConverters('state_white', mappings.state_white.expose);
+  assert.deepEqual(onoff.homeyToZ2m({ onoff: false }, () => undefined), { state_white: 'OFF' });
+  assert.deepEqual(onoff.z2mToHomey('ON', {}), { onoff: true });
+});
+
+test('a main light keeps the main capabilities, also when an endpoint light comes first', () => {
+  // Gledopto GL-C-007-2ID lists its rgb and white endpoints before the main light
+  const device = {
+    definition: {
+      model: 'GL-C-007-2ID',
+      exposes: [
+        { type: 'light', endpoint: 'white', features: [binary('state_white'), numeric('brightness_white', { access: 3 })] },
+        { type: 'light', features: [binary('state'), numeric('brightness', { access: 3 })] },
+      ],
+    },
+  };
+  const mappings = mapCapabilities(device);
+  assert.deepEqual(mappings.state.homeyCapabilities, ['onoff']);
+  assert.deepEqual(mappings.brightness.homeyCapabilities, ['dim']);
+  assert.equal(mappings.state_white, undefined);
+});

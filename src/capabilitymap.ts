@@ -111,6 +111,9 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   brightness_l1: ['dim.l1', (v) => Number(v) / 254, (v) => ({ brightness_l1: Number(v) * 254 })],
   brightness_l2: ['dim.l2', (v) => Number(v) / 254, (v) => ({ brightness_l2: Number(v) * 254 })],
   color_temp: ['light_temperature', (v) => (Number(v) - 153) / 347, (v) => ({ color_temp: 153 + Number(v) * 347 })],
+  // Main panel of lights with a separate white and color light, such as the Aqara T1M ceiling light
+  brightness_white: ['dim', (v) => Number(v) / 254, (v) => ({ brightness_white: Number(v) * 254 })],
+  color_temp_white: ['light_temperature', (v) => (Number(v) - 153) / 347, (v) => ({ color_temp_white: 153 + Number(v) * 347 })],
   color_temp_11: ['light_temperature.11', (v) => (Number(v) - 153) / 347, (v) => ({ color_temp_11: 153 + Number(v) * 347 })],
   color: (expose) => {
     const isColorTemp = expose.name && expose.name.includes('color_temp');
@@ -192,6 +195,7 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
     }
     return ['onoff', (v) => v === 'ON', (v) => ({ state: v ? 'ON' : 'OFF' })];
   },
+  state_white: ['onoff', (v) => v === 'ON', (v) => ({ state_white: v ? 'ON' : 'OFF' })],
   state_11: ['onoff.11', (v) => v === 'ON', (v) => ({ state_11: v ? 'ON' : 'OFF' })],
   state_l1: ['onoff.l1', (v) => v === 'ON', (v) => ({ state_l1: v ? 'ON' : 'OFF' })],
   state_l2: ['onoff.l2', (v) => v === 'ON', (v) => ({ state_l2: v ? 'ON' : 'OFF' })],
@@ -548,7 +552,11 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
     }
   }
 
-  // Process all exposes
+  // Process all exposes. Those of an endpoint come last: when a device has both a main light and
+  // an endpoint light that map to the same capability, such as state and state_white, the main
+  // light keeps it
+  const withEndpoint = (expose: zigbeeHerdsmanConverter.Expose) => ((expose as any).endpoint ? 1 : 0);
+  exposes.sort((a, b) => withEndpoint(a) - withEndpoint(b));
   exposes.forEach((expose) => {
     // Process nested features first (e.g., for composite capabilities like light)
     expose.features?.forEach(addCapability);
@@ -631,6 +639,15 @@ const propertyClassIconMap: { [key: string]: [string, string] } = {
   lock_state: ['lock', 'lock.svg'],
 };
 
+// Measurements a light itself can report. Any other measurement, such as CO2 or PM2.5, makes a
+// device with a light expose a sensor with a status light, not a light.
+const LIGHT_MEASUREMENTS = ['measure_power', 'measure_voltage', 'measure_current', 'measure_linkquality', 'measure_battery', 'measure_temperature.device'];
+
+function measuresSomething(device: Z2MDevice) {
+  return Object.values(mapCapabilities(device)).some((mapping) => mapping.homeyCapabilities
+    .some((cap) => cap.startsWith('measure_') && !LIGHT_MEASUREMENTS.includes(cap)));
+}
+
 export function mapClassAndIcon(device: Z2MDevice) {
   let icon = 'icon.svg';
   let homeyClass = 'other';
@@ -653,6 +670,10 @@ export function mapClassAndIcon(device: Z2MDevice) {
   // SNZB-04 is described as 'Contact sensor' and the ZY-M100-S_2 as 'Mini human breathe
   // sensor', so keyword-only matching leaves such devices as a class-less 'other' device.
   // Fall back to the exposed properties in that case.
+  if (!descriptionMatched && device.definition?.exposes?.some((expose) => expose.type === 'light')
+    && !measuresSomething(device)) {
+    return { homeyClass: 'light', icon: 'light.svg' };
+  }
   if (!descriptionMatched && device.definition?.exposes) {
     const properties = new Set<string>();
     device.definition.exposes.forEach((expose) => {
