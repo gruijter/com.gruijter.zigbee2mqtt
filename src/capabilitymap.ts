@@ -392,6 +392,14 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   pilot_wire_mode: ['pilot_wire_mode', (v) => v, (v) => ({ pilot_wire_mode: v })], // [comfort, eco, frost_protection, off, comfort_-1, comfort_-2]
 };
 
+// Z2M marks settings with category 'config'. Those are set in the Zigbee2MQTT frontend and get no
+// capability, except the properties listed here.
+const configAllowList: string[] = [
+  'child_lock', // useful in flows
+  'state', // some devices mark their main switch as a setting, e.g. the _TZE204_3regm3h6 heater
+  'effect', // Aqara T1M RGB effect (#95)
+];
+
 // Define the skip map for specific device models (model name -> capabilities to skip)
 const propertySkipMap: { [model: string]: string[] } = {
   DJT11LM: ['sensitivity'],
@@ -593,6 +601,15 @@ export function capabilityMappingsSignature(mappings: CapabilityMappings): strin
   return JSON.stringify(significant);
 }
 
+/**
+ * Whether the device definition exposes the property, also as a feature.
+ */
+export function isExposed(device: Z2MDevice, z2mProperty: string): boolean {
+  const has = (expose: zigbeeHerdsmanConverter.Expose): boolean => expose.property === z2mProperty
+    || !!expose.features?.some(has);
+  return !!device.definition?.exposes?.some(has);
+}
+
 export function isPropertySupported(z2mProperty: string): boolean {
   return z2mProperty in capabilityMap;
 }
@@ -628,6 +645,8 @@ export function mapCapabilities(device: Z2MDevice, options: MapCapabilitiesOptio
         delete mappings.state;
       }
     }
+
+    if ((expose as any).category === 'config' && !configAllowList.includes(expose.property)) return;
 
     const entry = findCapabilityEntry(expose.property, expose, parentType);
     if (!entry) return;

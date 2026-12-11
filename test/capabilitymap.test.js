@@ -304,3 +304,22 @@ test('a read only enum a manual entry does not map still gets the generic mappin
   const mappings = mapCapabilities(withExposes([enumExpose('state_1', ['Manual', 'Auto'], 1)]));
   assert.deepEqual(mappings.state_1.homeyCapabilities, ['enum_state.state_1']);
 });
+
+test('settings get no capability, except the properties on the allow list', () => {
+  const mappings = mapCapabilities(withExposes([
+    enumExpose('power_on_behavior', ['off', 'on'], 7, { category: 'config' }),
+    binary('child_lock', { value_on: 'LOCK', value_off: 'UNLOCK', category: 'config' }),
+    { type: 'switch', features: [binary('state', { category: 'config' })] },
+  ]));
+  assert.equal(mappings.power_on_behavior, undefined);
+  assert.deepEqual(mappings.child_lock.homeyCapabilities, ['locked.child']);
+  assert.deepEqual(mappings.state.homeyCapabilities, ['onoff']);
+});
+
+test('a setting is exposed, so it is never picked up as a discovered property', () => {
+  const { isExposed } = require('../.homeybuild/capabilitymap');
+  const device = withExposes([{ type: 'light', features: [binary('state')] }, enumExpose('power_on_behavior', ['on'], 7, { category: 'config' })]);
+  assert.ok(isExposed(device, 'power_on_behavior'));
+  assert.ok(isExposed(device, 'state'));
+  assert.ok(!isExposed(device, 'battery'));
+});

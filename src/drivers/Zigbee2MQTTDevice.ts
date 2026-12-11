@@ -26,7 +26,7 @@ import Homey from 'homey';
 import crypto from 'crypto';
 import {
   mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature, mapClassAndIcon,
-  flowEnums, isGenericMapping, FlowEnum,
+  flowEnums, isGenericMapping, FlowEnum, isExposed,
 } from '../capabilitymap';
 import legacyClassAndIcon from '../legacyclass';
 import {
@@ -636,11 +636,15 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     let requiresMigration = false;
     const discoveredProperties: string[] = this.store.discoveredProperties || [];
 
-    // First pass: check for newly discovered properties missing from Z2M exposes
+    // First pass: check for newly discovered properties missing from Z2M exposes. An exposed
+    // property without a mapping was left out on purpose, such as a setting.
+    const deviceInfo = this.getDeviceInfo();
+    const definitionDevice = deviceInfo?.type === 'group' ? deviceInfo.devices[0] : deviceInfo?.device;
     for (const [z2mProperty] of Object.entries(z2mState)) {
       const mapping = this.store.capabilityMappings?.[z2mProperty];
       if (!mapping) {
-        if (!discoveredProperties.includes(z2mProperty) && isPropertySupported(z2mProperty)) {
+        if (!discoveredProperties.includes(z2mProperty) && isPropertySupported(z2mProperty)
+          && !(definitionDevice && isExposed(definitionDevice, z2mProperty))) {
           this.log(`Discovered supported property '${z2mProperty}' in status report. Adding to capabilities.`);
           discoveredProperties.push(z2mProperty);
           requiresMigration = true;
