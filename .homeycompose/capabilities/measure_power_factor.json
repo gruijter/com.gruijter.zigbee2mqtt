@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Power factor",
+    "nl": "Arbeidsfactor",
+    "da": "Effektfaktor",
+    "de": "Leistungsfaktor",
+    "es": "Factor de potencia",
+    "fr": "Facteur de puissance",
+    "it": "Fattore di potenza",
+    "no": "Effektfaktor",
+    "sv": "Effektfaktor",
+    "pl": "Współczynnik mocy",
+    "ru": "Коэффициент мощности",
+    "ko": "역률",
+    "ar": "معامل القدرة"
+  },
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "./assets/measure_power_factor.svg"
+}

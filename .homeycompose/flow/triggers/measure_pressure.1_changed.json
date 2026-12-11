@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Pressure 1 changed",
+    "nl": "Druk 1 is gewijzigd",
+    "da": "Tryk 1 er ændret",
+    "de": "Druck 1 hat sich geändert",
+    "es": "Ha cambiado: Presión 1",
+    "fr": "A changé : Pression 1",
+    "it": "Variazione: Pressione 1",
+    "no": "Trykk 1 er endret",
+    "sv": "Tryck 1 har ändrats",
+    "pl": "Zmiana: Ciśnienie 1",
+    "ru": "Изменение: Давление 1",
+    "ko": "압력 1 변경됨",
+    "ar": "تغيير: الضغط 1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_pressure.1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_pressure.1",
+      "type": "number",
+      "title": {
+        "en": "Pressure 1",
+        "nl": "Druk 1",
+        "da": "Tryk 1",
+        "de": "Druck 1",
+        "es": "Presión 1",
+        "fr": "Pression 1",
+        "it": "Pressione 1",
+        "no": "Trykk 1",
+        "sv": "Tryck 1",
+        "pl": "Ciśnienie 1",
+        "ru": "Давление 1",
+        "ko": "압력 1",
+        "ar": "الضغط 1"
+      },
+      "example": 1
+    }
+  ]
+}

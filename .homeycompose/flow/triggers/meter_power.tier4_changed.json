@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 4 changed",
+    "nl": "Energie tarief 4 is gewijzigd",
+    "da": "Energi tarif 4 er ændret",
+    "de": "Energie Tarif 4 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 4",
+    "fr": "A changé : Énergie tarif 4",
+    "it": "Variazione: Energia tariffa 4",
+    "no": "Energi tariff 4 er endret",
+    "sv": "Energi tariff 4 har ändrats",
+    "pl": "Zmiana: Energia taryfa 4",
+    "ru": "Изменение: Энергия тариф 4",
+    "ko": "에너지 요금제 4 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 4"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier4"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier4",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 4",
+        "nl": "Energie tarief 4",
+        "da": "Energi tarif 4",
+        "de": "Energie Tarif 4",
+        "es": "Energía tarifa 4",
+        "fr": "Énergie tarif 4",
+        "it": "Energia tariffa 4",
+        "no": "Energi tariff 4",
+        "sv": "Energi tariff 4",
+        "pl": "Energia taryfa 4",
+        "ru": "Энергия тариф 4",
+        "ko": "에너지 요금제 4",
+        "ar": "الطاقة التعريفة 4"
+      },
+      "example": 1
+    }
+  ]
+}

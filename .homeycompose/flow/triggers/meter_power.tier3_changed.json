@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 3 changed",
+    "nl": "Energie tarief 3 is gewijzigd",
+    "da": "Energi tarif 3 er ændret",
+    "de": "Energie Tarif 3 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 3",
+    "fr": "A changé : Énergie tarif 3",
+    "it": "Variazione: Energia tariffa 3",
+    "no": "Energi tariff 3 er endret",
+    "sv": "Energi tariff 3 har ändrats",
+    "pl": "Zmiana: Energia taryfa 3",
+    "ru": "Изменение: Энергия тариф 3",
+    "ko": "에너지 요금제 3 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 3"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier3"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier3",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 3",
+        "nl": "Energie tarief 3",
+        "da": "Energi tarif 3",
+        "de": "Energie Tarif 3",
+        "es": "Energía tarifa 3",
+        "fr": "Énergie tarif 3",
+        "it": "Energia tariffa 3",
+        "no": "Energi tariff 3",
+        "sv": "Energi tariff 3",
+        "pl": "Energia taryfa 3",
+        "ru": "Энергия тариф 3",
+        "ko": "에너지 요금제 3",
+        "ar": "الطاقة التعريفة 3"
+      },
+      "example": 1
+    }
+  ]
+}

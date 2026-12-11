@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L5 changed",
+    "nl": "Temperatuur L5 is gewijzigd",
+    "da": "Temperatur L5 er ændret",
+    "de": "Temperatur L5 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L5",
+    "fr": "A changé : Température L5",
+    "it": "Variazione: Temperatura L5",
+    "no": "Temperatur L5 er endret",
+    "sv": "Temperatur L5 har ändrats",
+    "pl": "Zmiana: Temperatura L5",
+    "ru": "Изменение: Температура L5",
+    "ko": "온도 L5 변경됨",
+    "ar": "تغيير: درجة الحرارة L5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l5"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l5",
+      "type": "number",
+      "title": {
+        "en": "Temperature L5",
+        "nl": "Temperatuur L5",
+        "da": "Temperatur L5",
+        "de": "Temperatur L5",
+        "es": "Temperatura L5",
+        "fr": "Température L5",
+        "it": "Temperatura L5",
+        "no": "Temperatur L5",
+        "sv": "Temperatur L5",
+        "pl": "Temperatura L5",
+        "ru": "Температура L5",
+        "ko": "온도 L5",
+        "ar": "درجة الحرارة L5"
+      },
+      "example": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy L1 changed",
+    "nl": "Energie L1 is gewijzigd",
+    "da": "Energi L1 er ændret",
+    "de": "Energie L1 hat sich geändert",
+    "es": "Ha cambiado: Energía L1",
+    "fr": "A changé : Énergie L1",
+    "it": "Variazione: Energia L1",
+    "no": "Energi L1 er endret",
+    "sv": "Energi L1 har ändrats",
+    "pl": "Zmiana: Energia L1",
+    "ru": "Изменение: Энергия L1",
+    "ko": "에너지 L1 변경됨",
+    "ar": "تغيير: الطاقة L1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.l1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.l1",
+      "type": "number",
+      "title": {
+        "en": "Energy L1",
+        "nl": "Energie L1",
+        "da": "Energi L1",
+        "de": "Energie L1",
+        "es": "Energía L1",
+        "fr": "Énergie L1",
+        "it": "Energia L1",
+        "no": "Energi L1",
+        "sv": "Energi L1",
+        "pl": "Energia L1",
+        "ru": "Энергия L1",
+        "ko": "에너지 L1",
+        "ar": "الطاقة L1"
+      },
+      "example": 1
+    }
+  ]
+}

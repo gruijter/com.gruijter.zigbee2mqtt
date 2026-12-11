@@ -1,0 +1,39 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Vapour pressure deficit",
+    "nl": "Dampdrukdeficit",
+    "da": "Damptryksunderskud",
+    "de": "Dampfdruckdefizit",
+    "es": "Déficit de presión de vapor",
+    "fr": "Déficit de pression de vapeur",
+    "it": "Deficit di pressione di vapore",
+    "no": "Damptrykksunderskudd",
+    "sv": "Ångtrycksunderskott",
+    "pl": "Deficyt prężności pary",
+    "ru": "Дефицит давления пара",
+    "ko": "증기압 차",
+    "ar": "عجز ضغط البخار"
+  },
+  "units": {
+    "en": "kPa",
+    "nl": "kPa",
+    "da": "kPa",
+    "de": "kPa",
+    "es": "kPa",
+    "fr": "kPa",
+    "it": "kPa",
+    "no": "kPa",
+    "sv": "kPa",
+    "pl": "kPa",
+    "ru": "kPa",
+    "ko": "kPa",
+    "ar": "kPa"
+  },
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "./assets/measure_vpd.svg"
+}

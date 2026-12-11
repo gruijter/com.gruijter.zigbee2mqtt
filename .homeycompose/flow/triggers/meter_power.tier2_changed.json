@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 2 changed",
+    "nl": "Energie tarief 2 is gewijzigd",
+    "da": "Energi tarif 2 er ændret",
+    "de": "Energie Tarif 2 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 2",
+    "fr": "A changé : Énergie tarif 2",
+    "it": "Variazione: Energia tariffa 2",
+    "no": "Energi tariff 2 er endret",
+    "sv": "Energi tariff 2 har ändrats",
+    "pl": "Zmiana: Energia taryfa 2",
+    "ru": "Изменение: Энергия тариф 2",
+    "ko": "에너지 요금제 2 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier2"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier2",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 2",
+        "nl": "Energie tarief 2",
+        "da": "Energi tarif 2",
+        "de": "Energie Tarif 2",
+        "es": "Energía tarifa 2",
+        "fr": "Énergie tarif 2",
+        "it": "Energia tariffa 2",
+        "no": "Energi tariff 2",
+        "sv": "Energi tariff 2",
+        "pl": "Energia taryfa 2",
+        "ru": "Энергия тариф 2",
+        "ko": "에너지 요금제 2",
+        "ar": "الطاقة التعريفة 2"
+      },
+      "example": 1
+    }
+  ]
+}

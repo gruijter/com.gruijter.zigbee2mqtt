@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Power L3 changed",
+    "nl": "Vermogen L3 is gewijzigd",
+    "da": "Effekt L3 er ændret",
+    "de": "Leistung L3 hat sich geändert",
+    "es": "Ha cambiado: Potencia L3",
+    "fr": "A changé : Puissance L3",
+    "it": "Variazione: Potenza L3",
+    "no": "Effekt L3 er endret",
+    "sv": "Effekt L3 har ändrats",
+    "pl": "Zmiana: Moc L3",
+    "ru": "Изменение: Мощность L3",
+    "ko": "전력 L3 변경됨",
+    "ar": "تغيير: القدرة L3"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_power.l3"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_power.l3",
+      "type": "number",
+      "title": {
+        "en": "Power L3",
+        "nl": "Vermogen L3",
+        "da": "Effekt L3",
+        "de": "Leistung L3",
+        "es": "Potencia L3",
+        "fr": "Puissance L3",
+        "it": "Potenza L3",
+        "no": "Effekt L3",
+        "sv": "Effekt L3",
+        "pl": "Moc L3",
+        "ru": "Мощность L3",
+        "ko": "전력 L3",
+        "ar": "القدرة L3"
+      },
+      "example": 1
+    }
+  ]
+}

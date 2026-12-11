@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Dew point changed",
+    "nl": "Dauwpunt is gewijzigd",
+    "da": "Dugpunkt er ændret",
+    "de": "Taupunkt hat sich geändert",
+    "es": "Ha cambiado: Punto de rocío",
+    "fr": "A changé : Point de rosée",
+    "it": "Variazione: Punto di rugiada",
+    "no": "Duggpunkt er endret",
+    "sv": "Daggpunkt har ändrats",
+    "pl": "Zmiana: Punkt rosy",
+    "ru": "Изменение: Точка росы",
+    "ko": "이슬점 변경됨",
+    "ar": "تغيير: نقطة الندى"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.dew_point"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.dew_point",
+      "type": "number",
+      "title": {
+        "en": "Dew point",
+        "nl": "Dauwpunt",
+        "da": "Dugpunkt",
+        "de": "Taupunkt",
+        "es": "Punto de rocío",
+        "fr": "Point de rosée",
+        "it": "Punto di rugiada",
+        "no": "Duggpunkt",
+        "sv": "Daggpunkt",
+        "pl": "Punkt rosy",
+        "ru": "Точка росы",
+        "ko": "이슬점",
+        "ar": "نقطة الندى"
+      },
+      "example": 1
+    }
+  ]
+}

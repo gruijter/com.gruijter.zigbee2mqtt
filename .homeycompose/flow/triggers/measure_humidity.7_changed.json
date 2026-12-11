@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 7 changed",
+    "nl": "Luchtvochtigheid 7 is gewijzigd",
+    "da": "Luftfugtighed 7 er ændret",
+    "de": "Luftfeuchtigkeit 7 hat sich geändert",
+    "es": "Ha cambiado: Humedad 7",
+    "fr": "A changé : Humidité 7",
+    "it": "Variazione: Umidità 7",
+    "no": "Luftfuktighet 7 er endret",
+    "sv": "Luftfuktighet 7 har ändrats",
+    "pl": "Zmiana: Wilgotność 7",
+    "ru": "Изменение: Влажность 7",
+    "ko": "습도 7 변경됨",
+    "ar": "تغيير: الرطوبة 7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.7"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.7",
+      "type": "number",
+      "title": {
+        "en": "Humidity 7",
+        "nl": "Luchtvochtigheid 7",
+        "da": "Luftfugtighed 7",
+        "de": "Luftfeuchtigkeit 7",
+        "es": "Humedad 7",
+        "fr": "Humidité 7",
+        "it": "Umidità 7",
+        "no": "Luftfuktighet 7",
+        "sv": "Luftfuktighet 7",
+        "pl": "Wilgotność 7",
+        "ru": "Влажность 7",
+        "ko": "습도 7",
+        "ar": "الرطوبة 7"
+      },
+      "example": 1
+    }
+  ]
+}

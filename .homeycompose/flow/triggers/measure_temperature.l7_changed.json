@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L7 changed",
+    "nl": "Temperatuur L7 is gewijzigd",
+    "da": "Temperatur L7 er ændret",
+    "de": "Temperatur L7 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L7",
+    "fr": "A changé : Température L7",
+    "it": "Variazione: Temperatura L7",
+    "no": "Temperatur L7 er endret",
+    "sv": "Temperatur L7 har ändrats",
+    "pl": "Zmiana: Temperatura L7",
+    "ru": "Изменение: Температура L7",
+    "ko": "온도 L7 변경됨",
+    "ar": "تغيير: درجة الحرارة L7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l7"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l7",
+      "type": "number",
+      "title": {
+        "en": "Temperature L7",
+        "nl": "Temperatuur L7",
+        "da": "Temperatur L7",
+        "de": "Temperatur L7",
+        "es": "Temperatura L7",
+        "fr": "Température L7",
+        "it": "Temperatura L7",
+        "no": "Temperatur L7",
+        "sv": "Temperatur L7",
+        "pl": "Temperatura L7",
+        "ru": "Температура L7",
+        "ko": "온도 L7",
+        "ar": "درجة الحرارة L7"
+      },
+      "example": 1
+    }
+  ]
+}

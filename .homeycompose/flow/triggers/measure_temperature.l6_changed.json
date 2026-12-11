@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L6 changed",
+    "nl": "Temperatuur L6 is gewijzigd",
+    "da": "Temperatur L6 er ændret",
+    "de": "Temperatur L6 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L6",
+    "fr": "A changé : Température L6",
+    "it": "Variazione: Temperatura L6",
+    "no": "Temperatur L6 er endret",
+    "sv": "Temperatur L6 har ändrats",
+    "pl": "Zmiana: Temperatura L6",
+    "ru": "Изменение: Температура L6",
+    "ko": "온도 L6 변경됨",
+    "ar": "تغيير: درجة الحرارة L6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l6"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l6",
+      "type": "number",
+      "title": {
+        "en": "Temperature L6",
+        "nl": "Temperatuur L6",
+        "da": "Temperatur L6",
+        "de": "Temperatur L6",
+        "es": "Temperatura L6",
+        "fr": "Température L6",
+        "it": "Temperatura L6",
+        "no": "Temperatur L6",
+        "sv": "Temperatur L6",
+        "pl": "Temperatura L6",
+        "ru": "Температура L6",
+        "ko": "온도 L6",
+        "ar": "درجة الحرارة L6"
+      },
+      "example": 1
+    }
+  ]
+}

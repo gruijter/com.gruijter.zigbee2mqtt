@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L9 changed",
+    "nl": "Temperatuur L9 is gewijzigd",
+    "da": "Temperatur L9 er ændret",
+    "de": "Temperatur L9 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L9",
+    "fr": "A changé : Température L9",
+    "it": "Variazione: Temperatura L9",
+    "no": "Temperatur L9 er endret",
+    "sv": "Temperatur L9 har ändrats",
+    "pl": "Zmiana: Temperatura L9",
+    "ru": "Изменение: Температура L9",
+    "ko": "온도 L9 변경됨",
+    "ar": "تغيير: درجة الحرارة L9"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l9"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l9",
+      "type": "number",
+      "title": {
+        "en": "Temperature L9",
+        "nl": "Temperatuur L9",
+        "da": "Temperatur L9",
+        "de": "Temperatur L9",
+        "es": "Temperatura L9",
+        "fr": "Température L9",
+        "it": "Temperatura L9",
+        "no": "Temperatur L9",
+        "sv": "Temperatur L9",
+        "pl": "Temperatura L9",
+        "ru": "Температура L9",
+        "ko": "온도 L9",
+        "ar": "درجة الحرارة L9"
+      },
+      "example": 1
+    }
+  ]
+}

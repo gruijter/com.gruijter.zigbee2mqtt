@@ -477,6 +477,58 @@
       },
       {
         "title": {
+          "en": "Area 10 Occupancy Cleared",
+          "nl": "Gebied 10 Bezetting Vrij",
+          "da": "Område 10 belægning ryddet",
+          "de": "Bereich 10 Belegung geräumt",
+          "es": "Ocupación en área 10 despejada",
+          "fr": "Occupation de la zone 10 effacée",
+          "it": "Occupazione Area 10 libera",
+          "no": "Område 10 belegg ledig",
+          "sv": "Område 10 närvaro rensad",
+          "pl": "Strefa 10 pusta",
+          "ru": "Зона 10: присутствие не обнаружено",
+          "ko": "구역 10 점유 해제됨",
+          "ar": "تم إخلاء إشغال المنطقة 10"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area10"
+          }
+        ],
+        "id": "alarm_occupancy.area10_false"
+      },
+      {
+        "title": {
+          "en": "Area 10 Occupancy Detected",
+          "nl": "Gebied 10 Bezetting Gedetecteerd",
+          "da": "Område 10 belægning opdaget",
+          "de": "Bereich 10 Belegung erkannt",
+          "es": "Ocupación en área 10 detectada",
+          "fr": "Occupation de la zone 10 détectée",
+          "it": "Occupazione Area 10 rilevata",
+          "no": "Område 10 belegg oppdaget",
+          "sv": "Område 10 närvaro upptäckt",
+          "pl": "Wykryto obecność w strefie 10",
+          "ru": "Зона 10: обнаружено присутствие",
+          "ko": "구역 10 점유 감지됨",
+          "ar": "تم اكتشاف إشغال المنطقة 10"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area10"
+          }
+        ],
+        "id": "alarm_occupancy.area10_true"
+      },
+      {
+        "title": {
           "en": "Area 2 Occupancy Cleared",
           "nl": "Gebied 2 Bezetting Vrij",
           "da": "Område 2 belægning ryddet",
@@ -630,6 +682,266 @@
           }
         ],
         "id": "alarm_occupancy.area4_true"
+      },
+      {
+        "title": {
+          "en": "Area 5 Occupancy Cleared",
+          "nl": "Gebied 5 Bezetting Vrij",
+          "da": "Område 5 belægning ryddet",
+          "de": "Bereich 5 Belegung geräumt",
+          "es": "Ocupación en área 5 despejada",
+          "fr": "Occupation de la zone 5 effacée",
+          "it": "Occupazione Area 5 libera",
+          "no": "Område 5 belegg ledig",
+          "sv": "Område 5 närvaro rensad",
+          "pl": "Strefa 5 pusta",
+          "ru": "Зона 5: присутствие не обнаружено",
+          "ko": "구역 5 점유 해제됨",
+          "ar": "تم إخلاء إشغال المنطقة 5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area5"
+          }
+        ],
+        "id": "alarm_occupancy.area5_false"
+      },
+      {
+        "title": {
+          "en": "Area 5 Occupancy Detected",
+          "nl": "Gebied 5 Bezetting Gedetecteerd",
+          "da": "Område 5 belægning opdaget",
+          "de": "Bereich 5 Belegung erkannt",
+          "es": "Ocupación en área 5 detectada",
+          "fr": "Occupation de la zone 5 détectée",
+          "it": "Occupazione Area 5 rilevata",
+          "no": "Område 5 belegg oppdaget",
+          "sv": "Område 5 närvaro upptäckt",
+          "pl": "Wykryto obecność w strefie 5",
+          "ru": "Зона 5: обнаружено присутствие",
+          "ko": "구역 5 점유 감지됨",
+          "ar": "تم اكتشاف إشغال المنطقة 5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area5"
+          }
+        ],
+        "id": "alarm_occupancy.area5_true"
+      },
+      {
+        "title": {
+          "en": "Area 6 Occupancy Cleared",
+          "nl": "Gebied 6 Bezetting Vrij",
+          "da": "Område 6 belægning ryddet",
+          "de": "Bereich 6 Belegung geräumt",
+          "es": "Ocupación en área 6 despejada",
+          "fr": "Occupation de la zone 6 effacée",
+          "it": "Occupazione Area 6 libera",
+          "no": "Område 6 belegg ledig",
+          "sv": "Område 6 närvaro rensad",
+          "pl": "Strefa 6 pusta",
+          "ru": "Зона 6: присутствие не обнаружено",
+          "ko": "구역 6 점유 해제됨",
+          "ar": "تم إخلاء إشغال المنطقة 6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area6"
+          }
+        ],
+        "id": "alarm_occupancy.area6_false"
+      },
+      {
+        "title": {
+          "en": "Area 6 Occupancy Detected",
+          "nl": "Gebied 6 Bezetting Gedetecteerd",
+          "da": "Område 6 belægning opdaget",
+          "de": "Bereich 6 Belegung erkannt",
+          "es": "Ocupación en área 6 detectada",
+          "fr": "Occupation de la zone 6 détectée",
+          "it": "Occupazione Area 6 rilevata",
+          "no": "Område 6 belegg oppdaget",
+          "sv": "Område 6 närvaro upptäckt",
+          "pl": "Wykryto obecność w strefie 6",
+          "ru": "Зона 6: обнаружено присутствие",
+          "ko": "구역 6 점유 감지됨",
+          "ar": "تم اكتشاف إشغال المنطقة 6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area6"
+          }
+        ],
+        "id": "alarm_occupancy.area6_true"
+      },
+      {
+        "title": {
+          "en": "Area 7 Occupancy Cleared",
+          "nl": "Gebied 7 Bezetting Vrij",
+          "da": "Område 7 belægning ryddet",
+          "de": "Bereich 7 Belegung geräumt",
+          "es": "Ocupación en área 7 despejada",
+          "fr": "Occupation de la zone 7 effacée",
+          "it": "Occupazione Area 7 libera",
+          "no": "Område 7 belegg ledig",
+          "sv": "Område 7 närvaro rensad",
+          "pl": "Strefa 7 pusta",
+          "ru": "Зона 7: присутствие не обнаружено",
+          "ko": "구역 7 점유 해제됨",
+          "ar": "تم إخلاء إشغال المنطقة 7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area7"
+          }
+        ],
+        "id": "alarm_occupancy.area7_false"
+      },
+      {
+        "title": {
+          "en": "Area 7 Occupancy Detected",
+          "nl": "Gebied 7 Bezetting Gedetecteerd",
+          "da": "Område 7 belægning opdaget",
+          "de": "Bereich 7 Belegung erkannt",
+          "es": "Ocupación en área 7 detectada",
+          "fr": "Occupation de la zone 7 détectée",
+          "it": "Occupazione Area 7 rilevata",
+          "no": "Område 7 belegg oppdaget",
+          "sv": "Område 7 närvaro upptäckt",
+          "pl": "Wykryto obecność w strefie 7",
+          "ru": "Зона 7: обнаружено присутствие",
+          "ko": "구역 7 점유 감지됨",
+          "ar": "تم اكتشاف إشغال المنطقة 7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area7"
+          }
+        ],
+        "id": "alarm_occupancy.area7_true"
+      },
+      {
+        "title": {
+          "en": "Area 8 Occupancy Cleared",
+          "nl": "Gebied 8 Bezetting Vrij",
+          "da": "Område 8 belægning ryddet",
+          "de": "Bereich 8 Belegung geräumt",
+          "es": "Ocupación en área 8 despejada",
+          "fr": "Occupation de la zone 8 effacée",
+          "it": "Occupazione Area 8 libera",
+          "no": "Område 8 belegg ledig",
+          "sv": "Område 8 närvaro rensad",
+          "pl": "Strefa 8 pusta",
+          "ru": "Зона 8: присутствие не обнаружено",
+          "ko": "구역 8 점유 해제됨",
+          "ar": "تم إخلاء إشغال المنطقة 8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area8"
+          }
+        ],
+        "id": "alarm_occupancy.area8_false"
+      },
+      {
+        "title": {
+          "en": "Area 8 Occupancy Detected",
+          "nl": "Gebied 8 Bezetting Gedetecteerd",
+          "da": "Område 8 belægning opdaget",
+          "de": "Bereich 8 Belegung erkannt",
+          "es": "Ocupación en área 8 detectada",
+          "fr": "Occupation de la zone 8 détectée",
+          "it": "Occupazione Area 8 rilevata",
+          "no": "Område 8 belegg oppdaget",
+          "sv": "Område 8 närvaro upptäckt",
+          "pl": "Wykryto obecność w strefie 8",
+          "ru": "Зона 8: обнаружено присутствие",
+          "ko": "구역 8 점유 감지됨",
+          "ar": "تم اكتشاف إشغال المنطقة 8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area8"
+          }
+        ],
+        "id": "alarm_occupancy.area8_true"
+      },
+      {
+        "title": {
+          "en": "Area 9 Occupancy Cleared",
+          "nl": "Gebied 9 Bezetting Vrij",
+          "da": "Område 9 belægning ryddet",
+          "de": "Bereich 9 Belegung geräumt",
+          "es": "Ocupación en área 9 despejada",
+          "fr": "Occupation de la zone 9 effacée",
+          "it": "Occupazione Area 9 libera",
+          "no": "Område 9 belegg ledig",
+          "sv": "Område 9 närvaro rensad",
+          "pl": "Strefa 9 pusta",
+          "ru": "Зона 9: присутствие не обнаружено",
+          "ko": "구역 9 점유 해제됨",
+          "ar": "تم إخلاء إشغال المنطقة 9"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area9"
+          }
+        ],
+        "id": "alarm_occupancy.area9_false"
+      },
+      {
+        "title": {
+          "en": "Area 9 Occupancy Detected",
+          "nl": "Gebied 9 Bezetting Gedetecteerd",
+          "da": "Område 9 belægning opdaget",
+          "de": "Bereich 9 Belegung erkannt",
+          "es": "Ocupación en área 9 detectada",
+          "fr": "Occupation de la zone 9 détectée",
+          "it": "Occupazione Area 9 rilevata",
+          "no": "Område 9 belegg oppdaget",
+          "sv": "Område 9 närvaro upptäckt",
+          "pl": "Wykryto obecność w strefie 9",
+          "ru": "Зона 9: обнаружено присутствие",
+          "ko": "구역 9 점유 감지됨",
+          "ar": "تم اكتشاف إشغال المنطقة 9"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=alarm_occupancy.area9"
+          }
+        ],
+        "id": "alarm_occupancy.area9_true"
       },
       {
         "title": {
@@ -1663,6 +1975,198 @@
       },
       {
         "title": {
+          "en": "Apparent power changed",
+          "nl": "Schijnbaar vermogen is gewijzigd",
+          "da": "Tilsyneladende effekt er ændret",
+          "de": "Scheinleistung hat sich geändert",
+          "es": "Ha cambiado: Potencia aparente",
+          "fr": "A changé : Puissance apparente",
+          "it": "Variazione: Potenza apparente",
+          "no": "Tilsynelatende effekt er endret",
+          "sv": "Skenbar effekt har ändrats",
+          "pl": "Zmiana: Moc pozorna",
+          "ru": "Изменение: Полная мощность",
+          "ko": "피상 전력 변경됨",
+          "ar": "تغيير: القدرة الظاهرية"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_apparent_power"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_apparent_power",
+            "type": "number",
+            "title": {
+              "en": "Apparent power",
+              "nl": "Schijnbaar vermogen",
+              "da": "Tilsyneladende effekt",
+              "de": "Scheinleistung",
+              "es": "Potencia aparente",
+              "fr": "Puissance apparente",
+              "it": "Potenza apparente",
+              "no": "Tilsynelatende effekt",
+              "sv": "Skenbar effekt",
+              "pl": "Moc pozorna",
+              "ru": "Полная мощность",
+              "ko": "피상 전력",
+              "ar": "القدرة الظاهرية"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_apparent_power_changed"
+      },
+      {
+        "title": {
+          "en": "Apparent power phase B changed",
+          "nl": "Schijnbaar vermogen fase B is gewijzigd",
+          "da": "Tilsyneladende effekt fase B er ændret",
+          "de": "Scheinleistung Phase B hat sich geändert",
+          "es": "Ha cambiado: Potencia aparente fase B",
+          "fr": "A changé : Puissance apparente phase B",
+          "it": "Variazione: Potenza apparente fase B",
+          "no": "Tilsynelatende effekt fase B er endret",
+          "sv": "Skenbar effekt fas B har ändrats",
+          "pl": "Zmiana: Moc pozorna faza B",
+          "ru": "Изменение: Полная мощность фаза B",
+          "ko": "피상 전력 위상 B 변경됨",
+          "ar": "تغيير: القدرة الظاهرية الطور B"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_apparent_power.b"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_apparent_power.b",
+            "type": "number",
+            "title": {
+              "en": "Apparent power phase B",
+              "nl": "Schijnbaar vermogen fase B",
+              "da": "Tilsyneladende effekt fase B",
+              "de": "Scheinleistung Phase B",
+              "es": "Potencia aparente fase B",
+              "fr": "Puissance apparente phase B",
+              "it": "Potenza apparente fase B",
+              "no": "Tilsynelatende effekt fase B",
+              "sv": "Skenbar effekt fas B",
+              "pl": "Moc pozorna faza B",
+              "ru": "Полная мощность фаза B",
+              "ko": "피상 전력 위상 B",
+              "ar": "القدرة الظاهرية الطور B"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_apparent_power.b_changed"
+      },
+      {
+        "title": {
+          "en": "Apparent power phase C changed",
+          "nl": "Schijnbaar vermogen fase C is gewijzigd",
+          "da": "Tilsyneladende effekt fase C er ændret",
+          "de": "Scheinleistung Phase C hat sich geändert",
+          "es": "Ha cambiado: Potencia aparente fase C",
+          "fr": "A changé : Puissance apparente phase C",
+          "it": "Variazione: Potenza apparente fase C",
+          "no": "Tilsynelatende effekt fase C er endret",
+          "sv": "Skenbar effekt fas C har ändrats",
+          "pl": "Zmiana: Moc pozorna faza C",
+          "ru": "Изменение: Полная мощность фаза C",
+          "ko": "피상 전력 위상 C 변경됨",
+          "ar": "تغيير: القدرة الظاهرية الطور C"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_apparent_power.c"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_apparent_power.c",
+            "type": "number",
+            "title": {
+              "en": "Apparent power phase C",
+              "nl": "Schijnbaar vermogen fase C",
+              "da": "Tilsyneladende effekt fase C",
+              "de": "Scheinleistung Phase C",
+              "es": "Potencia aparente fase C",
+              "fr": "Puissance apparente phase C",
+              "it": "Potenza apparente fase C",
+              "no": "Tilsynelatende effekt fase C",
+              "sv": "Skenbar effekt fas C",
+              "pl": "Moc pozorna faza C",
+              "ru": "Полная мощность фаза C",
+              "ko": "피상 전력 위상 C",
+              "ar": "القدرة الظاهرية الطور C"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_apparent_power.c_changed"
+      },
+      {
+        "title": {
+          "en": "Apparent power total changed",
+          "nl": "Schijnbaar vermogen totaal is gewijzigd",
+          "da": "Tilsyneladende effekt total er ændret",
+          "de": "Scheinleistung gesamt hat sich geändert",
+          "es": "Ha cambiado: Potencia aparente total",
+          "fr": "A changé : Puissance apparente totale",
+          "it": "Variazione: Potenza apparente totale",
+          "no": "Tilsynelatende effekt total er endret",
+          "sv": "Skenbar effekt total har ändrats",
+          "pl": "Zmiana: Moc pozorna całkowita",
+          "ru": "Изменение: Полная мощность общая",
+          "ko": "피상 전력 합계 변경됨",
+          "ar": "تغيير: القدرة الظاهرية الإجمالية"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_apparent_power.total"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_apparent_power.total",
+            "type": "number",
+            "title": {
+              "en": "Apparent power total",
+              "nl": "Schijnbaar vermogen totaal",
+              "da": "Tilsyneladende effekt total",
+              "de": "Scheinleistung gesamt",
+              "es": "Potencia aparente total",
+              "fr": "Puissance apparente totale",
+              "it": "Potenza apparente totale",
+              "no": "Tilsynelatende effekt total",
+              "sv": "Skenbar effekt total",
+              "pl": "Moc pozorna całkowita",
+              "ru": "Полная мощность общая",
+              "ko": "피상 전력 합계",
+              "ar": "القدرة الظاهرية الإجمالية"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_apparent_power.total_changed"
+      },
+      {
+        "title": {
           "en": "Current phase A changed",
           "nl": "Stroom fase A is gewijzigd",
           "da": "Strøm fase A er ændret",
@@ -1807,6 +2311,150 @@
       },
       {
         "title": {
+          "en": "Current L1 changed",
+          "nl": "Stroom L1 is gewijzigd",
+          "da": "Strøm L1 er ændret",
+          "de": "Strom L1 hat sich geändert",
+          "es": "Ha cambiado: Corriente L1",
+          "fr": "A changé : Courant L1",
+          "it": "Variazione: Corrente L1",
+          "no": "Strøm L1 er endret",
+          "sv": "Ström L1 har ändrats",
+          "pl": "Zmiana: Prąd L1",
+          "ru": "Изменение: Ток L1",
+          "ko": "전류 L1 변경됨",
+          "ar": "تغيير: التيار L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_current.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_current.l1",
+            "type": "number",
+            "title": {
+              "en": "Current L1",
+              "nl": "Stroom L1",
+              "da": "Strøm L1",
+              "de": "Strom L1",
+              "es": "Corriente L1",
+              "fr": "Courant L1",
+              "it": "Corrente L1",
+              "no": "Strøm L1",
+              "sv": "Ström L1",
+              "pl": "Prąd L1",
+              "ru": "Ток L1",
+              "ko": "전류 L1",
+              "ar": "التيار L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_current.l1_changed"
+      },
+      {
+        "title": {
+          "en": "Current L2 changed",
+          "nl": "Stroom L2 is gewijzigd",
+          "da": "Strøm L2 er ændret",
+          "de": "Strom L2 hat sich geändert",
+          "es": "Ha cambiado: Corriente L2",
+          "fr": "A changé : Courant L2",
+          "it": "Variazione: Corrente L2",
+          "no": "Strøm L2 er endret",
+          "sv": "Ström L2 har ändrats",
+          "pl": "Zmiana: Prąd L2",
+          "ru": "Изменение: Ток L2",
+          "ko": "전류 L2 변경됨",
+          "ar": "تغيير: التيار L2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_current.l2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_current.l2",
+            "type": "number",
+            "title": {
+              "en": "Current L2",
+              "nl": "Stroom L2",
+              "da": "Strøm L2",
+              "de": "Strom L2",
+              "es": "Corriente L2",
+              "fr": "Courant L2",
+              "it": "Corrente L2",
+              "no": "Strøm L2",
+              "sv": "Ström L2",
+              "pl": "Prąd L2",
+              "ru": "Ток L2",
+              "ko": "전류 L2",
+              "ar": "التيار L2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_current.l2_changed"
+      },
+      {
+        "title": {
+          "en": "Current L3 changed",
+          "nl": "Stroom L3 is gewijzigd",
+          "da": "Strøm L3 er ændret",
+          "de": "Strom L3 hat sich geändert",
+          "es": "Ha cambiado: Corriente L3",
+          "fr": "A changé : Courant L3",
+          "it": "Variazione: Corrente L3",
+          "no": "Strøm L3 er endret",
+          "sv": "Ström L3 har ändrats",
+          "pl": "Zmiana: Prąd L3",
+          "ru": "Изменение: Ток L3",
+          "ko": "전류 L3 변경됨",
+          "ar": "تغيير: التيار L3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_current.l3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_current.l3",
+            "type": "number",
+            "title": {
+              "en": "Current L3",
+              "nl": "Stroom L3",
+              "da": "Strøm L3",
+              "de": "Strom L3",
+              "es": "Corriente L3",
+              "fr": "Courant L3",
+              "it": "Corrente L3",
+              "no": "Strøm L3",
+              "sv": "Ström L3",
+              "pl": "Prąd L3",
+              "ru": "Ток L3",
+              "ko": "전류 L3",
+              "ar": "التيار L3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_current.l3_changed"
+      },
+      {
+        "title": {
           "en": "Heating demand changed",
           "nl": "Warmtevraag is gewijzigd",
           "da": "Varmebehov er ændret",
@@ -1855,6 +2503,774 @@
       },
       {
         "title": {
+          "en": "Humidity 0 changed",
+          "nl": "Luchtvochtigheid 0 is gewijzigd",
+          "da": "Luftfugtighed 0 er ændret",
+          "de": "Luftfeuchtigkeit 0 hat sich geändert",
+          "es": "Ha cambiado: Humedad 0",
+          "fr": "A changé : Humidité 0",
+          "it": "Variazione: Umidità 0",
+          "no": "Luftfuktighet 0 er endret",
+          "sv": "Luftfuktighet 0 har ändrats",
+          "pl": "Zmiana: Wilgotność 0",
+          "ru": "Изменение: Влажность 0",
+          "ko": "습도 0 변경됨",
+          "ar": "تغيير: الرطوبة 0"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.0"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.0",
+            "type": "number",
+            "title": {
+              "en": "Humidity 0",
+              "nl": "Luchtvochtigheid 0",
+              "da": "Luftfugtighed 0",
+              "de": "Luftfeuchtigkeit 0",
+              "es": "Humedad 0",
+              "fr": "Humidité 0",
+              "it": "Umidità 0",
+              "no": "Luftfuktighet 0",
+              "sv": "Luftfuktighet 0",
+              "pl": "Wilgotność 0",
+              "ru": "Влажность 0",
+              "ko": "습도 0",
+              "ar": "الرطوبة 0"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.0_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 1 changed",
+          "nl": "Luchtvochtigheid 1 is gewijzigd",
+          "da": "Luftfugtighed 1 er ændret",
+          "de": "Luftfeuchtigkeit 1 hat sich geändert",
+          "es": "Ha cambiado: Humedad 1",
+          "fr": "A changé : Humidité 1",
+          "it": "Variazione: Umidità 1",
+          "no": "Luftfuktighet 1 er endret",
+          "sv": "Luftfuktighet 1 har ändrats",
+          "pl": "Zmiana: Wilgotność 1",
+          "ru": "Изменение: Влажность 1",
+          "ko": "습도 1 변경됨",
+          "ar": "تغيير: الرطوبة 1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.1",
+            "type": "number",
+            "title": {
+              "en": "Humidity 1",
+              "nl": "Luchtvochtigheid 1",
+              "da": "Luftfugtighed 1",
+              "de": "Luftfeuchtigkeit 1",
+              "es": "Humedad 1",
+              "fr": "Humidité 1",
+              "it": "Umidità 1",
+              "no": "Luftfuktighet 1",
+              "sv": "Luftfuktighet 1",
+              "pl": "Wilgotność 1",
+              "ru": "Влажность 1",
+              "ko": "습도 1",
+              "ar": "الرطوبة 1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.1_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 10 changed",
+          "nl": "Luchtvochtigheid 10 is gewijzigd",
+          "da": "Luftfugtighed 10 er ændret",
+          "de": "Luftfeuchtigkeit 10 hat sich geändert",
+          "es": "Ha cambiado: Humedad 10",
+          "fr": "A changé : Humidité 10",
+          "it": "Variazione: Umidità 10",
+          "no": "Luftfuktighet 10 er endret",
+          "sv": "Luftfuktighet 10 har ändrats",
+          "pl": "Zmiana: Wilgotność 10",
+          "ru": "Изменение: Влажность 10",
+          "ko": "습도 10 변경됨",
+          "ar": "تغيير: الرطوبة 10"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.10"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.10",
+            "type": "number",
+            "title": {
+              "en": "Humidity 10",
+              "nl": "Luchtvochtigheid 10",
+              "da": "Luftfugtighed 10",
+              "de": "Luftfeuchtigkeit 10",
+              "es": "Humedad 10",
+              "fr": "Humidité 10",
+              "it": "Umidità 10",
+              "no": "Luftfuktighet 10",
+              "sv": "Luftfuktighet 10",
+              "pl": "Wilgotność 10",
+              "ru": "Влажность 10",
+              "ko": "습도 10",
+              "ar": "الرطوبة 10"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.10_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 11 changed",
+          "nl": "Luchtvochtigheid 11 is gewijzigd",
+          "da": "Luftfugtighed 11 er ændret",
+          "de": "Luftfeuchtigkeit 11 hat sich geändert",
+          "es": "Ha cambiado: Humedad 11",
+          "fr": "A changé : Humidité 11",
+          "it": "Variazione: Umidità 11",
+          "no": "Luftfuktighet 11 er endret",
+          "sv": "Luftfuktighet 11 har ändrats",
+          "pl": "Zmiana: Wilgotność 11",
+          "ru": "Изменение: Влажность 11",
+          "ko": "습도 11 변경됨",
+          "ar": "تغيير: الرطوبة 11"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.11"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.11",
+            "type": "number",
+            "title": {
+              "en": "Humidity 11",
+              "nl": "Luchtvochtigheid 11",
+              "da": "Luftfugtighed 11",
+              "de": "Luftfeuchtigkeit 11",
+              "es": "Humedad 11",
+              "fr": "Humidité 11",
+              "it": "Umidità 11",
+              "no": "Luftfuktighet 11",
+              "sv": "Luftfuktighet 11",
+              "pl": "Wilgotność 11",
+              "ru": "Влажность 11",
+              "ko": "습도 11",
+              "ar": "الرطوبة 11"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.11_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 12 changed",
+          "nl": "Luchtvochtigheid 12 is gewijzigd",
+          "da": "Luftfugtighed 12 er ændret",
+          "de": "Luftfeuchtigkeit 12 hat sich geändert",
+          "es": "Ha cambiado: Humedad 12",
+          "fr": "A changé : Humidité 12",
+          "it": "Variazione: Umidità 12",
+          "no": "Luftfuktighet 12 er endret",
+          "sv": "Luftfuktighet 12 har ändrats",
+          "pl": "Zmiana: Wilgotność 12",
+          "ru": "Изменение: Влажность 12",
+          "ko": "습도 12 변경됨",
+          "ar": "تغيير: الرطوبة 12"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.12"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.12",
+            "type": "number",
+            "title": {
+              "en": "Humidity 12",
+              "nl": "Luchtvochtigheid 12",
+              "da": "Luftfugtighed 12",
+              "de": "Luftfeuchtigkeit 12",
+              "es": "Humedad 12",
+              "fr": "Humidité 12",
+              "it": "Umidità 12",
+              "no": "Luftfuktighet 12",
+              "sv": "Luftfuktighet 12",
+              "pl": "Wilgotność 12",
+              "ru": "Влажность 12",
+              "ko": "습도 12",
+              "ar": "الرطوبة 12"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.12_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 13 changed",
+          "nl": "Luchtvochtigheid 13 is gewijzigd",
+          "da": "Luftfugtighed 13 er ændret",
+          "de": "Luftfeuchtigkeit 13 hat sich geändert",
+          "es": "Ha cambiado: Humedad 13",
+          "fr": "A changé : Humidité 13",
+          "it": "Variazione: Umidità 13",
+          "no": "Luftfuktighet 13 er endret",
+          "sv": "Luftfuktighet 13 har ändrats",
+          "pl": "Zmiana: Wilgotność 13",
+          "ru": "Изменение: Влажность 13",
+          "ko": "습도 13 변경됨",
+          "ar": "تغيير: الرطوبة 13"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.13"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.13",
+            "type": "number",
+            "title": {
+              "en": "Humidity 13",
+              "nl": "Luchtvochtigheid 13",
+              "da": "Luftfugtighed 13",
+              "de": "Luftfeuchtigkeit 13",
+              "es": "Humedad 13",
+              "fr": "Humidité 13",
+              "it": "Umidità 13",
+              "no": "Luftfuktighet 13",
+              "sv": "Luftfuktighet 13",
+              "pl": "Wilgotność 13",
+              "ru": "Влажность 13",
+              "ko": "습도 13",
+              "ar": "الرطوبة 13"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.13_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 14 changed",
+          "nl": "Luchtvochtigheid 14 is gewijzigd",
+          "da": "Luftfugtighed 14 er ændret",
+          "de": "Luftfeuchtigkeit 14 hat sich geändert",
+          "es": "Ha cambiado: Humedad 14",
+          "fr": "A changé : Humidité 14",
+          "it": "Variazione: Umidità 14",
+          "no": "Luftfuktighet 14 er endret",
+          "sv": "Luftfuktighet 14 har ändrats",
+          "pl": "Zmiana: Wilgotność 14",
+          "ru": "Изменение: Влажность 14",
+          "ko": "습도 14 변경됨",
+          "ar": "تغيير: الرطوبة 14"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.14"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.14",
+            "type": "number",
+            "title": {
+              "en": "Humidity 14",
+              "nl": "Luchtvochtigheid 14",
+              "da": "Luftfugtighed 14",
+              "de": "Luftfeuchtigkeit 14",
+              "es": "Humedad 14",
+              "fr": "Humidité 14",
+              "it": "Umidità 14",
+              "no": "Luftfuktighet 14",
+              "sv": "Luftfuktighet 14",
+              "pl": "Wilgotność 14",
+              "ru": "Влажность 14",
+              "ko": "습도 14",
+              "ar": "الرطوبة 14"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.14_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 15 changed",
+          "nl": "Luchtvochtigheid 15 is gewijzigd",
+          "da": "Luftfugtighed 15 er ændret",
+          "de": "Luftfeuchtigkeit 15 hat sich geändert",
+          "es": "Ha cambiado: Humedad 15",
+          "fr": "A changé : Humidité 15",
+          "it": "Variazione: Umidità 15",
+          "no": "Luftfuktighet 15 er endret",
+          "sv": "Luftfuktighet 15 har ändrats",
+          "pl": "Zmiana: Wilgotność 15",
+          "ru": "Изменение: Влажность 15",
+          "ko": "습도 15 변경됨",
+          "ar": "تغيير: الرطوبة 15"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.15"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.15",
+            "type": "number",
+            "title": {
+              "en": "Humidity 15",
+              "nl": "Luchtvochtigheid 15",
+              "da": "Luftfugtighed 15",
+              "de": "Luftfeuchtigkeit 15",
+              "es": "Humedad 15",
+              "fr": "Humidité 15",
+              "it": "Umidità 15",
+              "no": "Luftfuktighet 15",
+              "sv": "Luftfuktighet 15",
+              "pl": "Wilgotność 15",
+              "ru": "Влажность 15",
+              "ko": "습도 15",
+              "ar": "الرطوبة 15"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.15_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 2 changed",
+          "nl": "Luchtvochtigheid 2 is gewijzigd",
+          "da": "Luftfugtighed 2 er ændret",
+          "de": "Luftfeuchtigkeit 2 hat sich geändert",
+          "es": "Ha cambiado: Humedad 2",
+          "fr": "A changé : Humidité 2",
+          "it": "Variazione: Umidità 2",
+          "no": "Luftfuktighet 2 er endret",
+          "sv": "Luftfuktighet 2 har ändrats",
+          "pl": "Zmiana: Wilgotność 2",
+          "ru": "Изменение: Влажность 2",
+          "ko": "습도 2 변경됨",
+          "ar": "تغيير: الرطوبة 2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.2",
+            "type": "number",
+            "title": {
+              "en": "Humidity 2",
+              "nl": "Luchtvochtigheid 2",
+              "da": "Luftfugtighed 2",
+              "de": "Luftfeuchtigkeit 2",
+              "es": "Humedad 2",
+              "fr": "Humidité 2",
+              "it": "Umidità 2",
+              "no": "Luftfuktighet 2",
+              "sv": "Luftfuktighet 2",
+              "pl": "Wilgotność 2",
+              "ru": "Влажность 2",
+              "ko": "습도 2",
+              "ar": "الرطوبة 2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.2_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 3 changed",
+          "nl": "Luchtvochtigheid 3 is gewijzigd",
+          "da": "Luftfugtighed 3 er ændret",
+          "de": "Luftfeuchtigkeit 3 hat sich geändert",
+          "es": "Ha cambiado: Humedad 3",
+          "fr": "A changé : Humidité 3",
+          "it": "Variazione: Umidità 3",
+          "no": "Luftfuktighet 3 er endret",
+          "sv": "Luftfuktighet 3 har ändrats",
+          "pl": "Zmiana: Wilgotność 3",
+          "ru": "Изменение: Влажность 3",
+          "ko": "습도 3 변경됨",
+          "ar": "تغيير: الرطوبة 3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.3",
+            "type": "number",
+            "title": {
+              "en": "Humidity 3",
+              "nl": "Luchtvochtigheid 3",
+              "da": "Luftfugtighed 3",
+              "de": "Luftfeuchtigkeit 3",
+              "es": "Humedad 3",
+              "fr": "Humidité 3",
+              "it": "Umidità 3",
+              "no": "Luftfuktighet 3",
+              "sv": "Luftfuktighet 3",
+              "pl": "Wilgotność 3",
+              "ru": "Влажность 3",
+              "ko": "습도 3",
+              "ar": "الرطوبة 3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.3_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 4 changed",
+          "nl": "Luchtvochtigheid 4 is gewijzigd",
+          "da": "Luftfugtighed 4 er ændret",
+          "de": "Luftfeuchtigkeit 4 hat sich geändert",
+          "es": "Ha cambiado: Humedad 4",
+          "fr": "A changé : Humidité 4",
+          "it": "Variazione: Umidità 4",
+          "no": "Luftfuktighet 4 er endret",
+          "sv": "Luftfuktighet 4 har ändrats",
+          "pl": "Zmiana: Wilgotność 4",
+          "ru": "Изменение: Влажность 4",
+          "ko": "습도 4 변경됨",
+          "ar": "تغيير: الرطوبة 4"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.4"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.4",
+            "type": "number",
+            "title": {
+              "en": "Humidity 4",
+              "nl": "Luchtvochtigheid 4",
+              "da": "Luftfugtighed 4",
+              "de": "Luftfeuchtigkeit 4",
+              "es": "Humedad 4",
+              "fr": "Humidité 4",
+              "it": "Umidità 4",
+              "no": "Luftfuktighet 4",
+              "sv": "Luftfuktighet 4",
+              "pl": "Wilgotność 4",
+              "ru": "Влажность 4",
+              "ko": "습도 4",
+              "ar": "الرطوبة 4"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.4_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 5 changed",
+          "nl": "Luchtvochtigheid 5 is gewijzigd",
+          "da": "Luftfugtighed 5 er ændret",
+          "de": "Luftfeuchtigkeit 5 hat sich geändert",
+          "es": "Ha cambiado: Humedad 5",
+          "fr": "A changé : Humidité 5",
+          "it": "Variazione: Umidità 5",
+          "no": "Luftfuktighet 5 er endret",
+          "sv": "Luftfuktighet 5 har ändrats",
+          "pl": "Zmiana: Wilgotność 5",
+          "ru": "Изменение: Влажность 5",
+          "ko": "습도 5 변경됨",
+          "ar": "تغيير: الرطوبة 5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.5"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.5",
+            "type": "number",
+            "title": {
+              "en": "Humidity 5",
+              "nl": "Luchtvochtigheid 5",
+              "da": "Luftfugtighed 5",
+              "de": "Luftfeuchtigkeit 5",
+              "es": "Humedad 5",
+              "fr": "Humidité 5",
+              "it": "Umidità 5",
+              "no": "Luftfuktighet 5",
+              "sv": "Luftfuktighet 5",
+              "pl": "Wilgotność 5",
+              "ru": "Влажность 5",
+              "ko": "습도 5",
+              "ar": "الرطوبة 5"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.5_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 6 changed",
+          "nl": "Luchtvochtigheid 6 is gewijzigd",
+          "da": "Luftfugtighed 6 er ændret",
+          "de": "Luftfeuchtigkeit 6 hat sich geändert",
+          "es": "Ha cambiado: Humedad 6",
+          "fr": "A changé : Humidité 6",
+          "it": "Variazione: Umidità 6",
+          "no": "Luftfuktighet 6 er endret",
+          "sv": "Luftfuktighet 6 har ändrats",
+          "pl": "Zmiana: Wilgotność 6",
+          "ru": "Изменение: Влажность 6",
+          "ko": "습도 6 변경됨",
+          "ar": "تغيير: الرطوبة 6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.6"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.6",
+            "type": "number",
+            "title": {
+              "en": "Humidity 6",
+              "nl": "Luchtvochtigheid 6",
+              "da": "Luftfugtighed 6",
+              "de": "Luftfeuchtigkeit 6",
+              "es": "Humedad 6",
+              "fr": "Humidité 6",
+              "it": "Umidità 6",
+              "no": "Luftfuktighet 6",
+              "sv": "Luftfuktighet 6",
+              "pl": "Wilgotność 6",
+              "ru": "Влажность 6",
+              "ko": "습도 6",
+              "ar": "الرطوبة 6"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.6_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 7 changed",
+          "nl": "Luchtvochtigheid 7 is gewijzigd",
+          "da": "Luftfugtighed 7 er ændret",
+          "de": "Luftfeuchtigkeit 7 hat sich geändert",
+          "es": "Ha cambiado: Humedad 7",
+          "fr": "A changé : Humidité 7",
+          "it": "Variazione: Umidità 7",
+          "no": "Luftfuktighet 7 er endret",
+          "sv": "Luftfuktighet 7 har ändrats",
+          "pl": "Zmiana: Wilgotność 7",
+          "ru": "Изменение: Влажность 7",
+          "ko": "습도 7 변경됨",
+          "ar": "تغيير: الرطوبة 7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.7"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.7",
+            "type": "number",
+            "title": {
+              "en": "Humidity 7",
+              "nl": "Luchtvochtigheid 7",
+              "da": "Luftfugtighed 7",
+              "de": "Luftfeuchtigkeit 7",
+              "es": "Humedad 7",
+              "fr": "Humidité 7",
+              "it": "Umidità 7",
+              "no": "Luftfuktighet 7",
+              "sv": "Luftfuktighet 7",
+              "pl": "Wilgotność 7",
+              "ru": "Влажность 7",
+              "ko": "습도 7",
+              "ar": "الرطوبة 7"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.7_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 8 changed",
+          "nl": "Luchtvochtigheid 8 is gewijzigd",
+          "da": "Luftfugtighed 8 er ændret",
+          "de": "Luftfeuchtigkeit 8 hat sich geändert",
+          "es": "Ha cambiado: Humedad 8",
+          "fr": "A changé : Humidité 8",
+          "it": "Variazione: Umidità 8",
+          "no": "Luftfuktighet 8 er endret",
+          "sv": "Luftfuktighet 8 har ändrats",
+          "pl": "Zmiana: Wilgotność 8",
+          "ru": "Изменение: Влажность 8",
+          "ko": "습도 8 변경됨",
+          "ar": "تغيير: الرطوبة 8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.8"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.8",
+            "type": "number",
+            "title": {
+              "en": "Humidity 8",
+              "nl": "Luchtvochtigheid 8",
+              "da": "Luftfugtighed 8",
+              "de": "Luftfeuchtigkeit 8",
+              "es": "Humedad 8",
+              "fr": "Humidité 8",
+              "it": "Umidità 8",
+              "no": "Luftfuktighet 8",
+              "sv": "Luftfuktighet 8",
+              "pl": "Wilgotność 8",
+              "ru": "Влажность 8",
+              "ko": "습도 8",
+              "ar": "الرطوبة 8"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.8_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity 9 changed",
+          "nl": "Luchtvochtigheid 9 is gewijzigd",
+          "da": "Luftfugtighed 9 er ændret",
+          "de": "Luftfeuchtigkeit 9 hat sich geändert",
+          "es": "Ha cambiado: Humedad 9",
+          "fr": "A changé : Humidité 9",
+          "it": "Variazione: Umidità 9",
+          "no": "Luftfuktighet 9 er endret",
+          "sv": "Luftfuktighet 9 har ändrats",
+          "pl": "Zmiana: Wilgotność 9",
+          "ru": "Изменение: Влажность 9",
+          "ko": "습도 9 변경됨",
+          "ar": "تغيير: الرطوبة 9"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.9"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.9",
+            "type": "number",
+            "title": {
+              "en": "Humidity 9",
+              "nl": "Luchtvochtigheid 9",
+              "da": "Luftfugtighed 9",
+              "de": "Luftfeuchtigkeit 9",
+              "es": "Humedad 9",
+              "fr": "Humidité 9",
+              "it": "Umidità 9",
+              "no": "Luftfuktighet 9",
+              "sv": "Luftfuktighet 9",
+              "pl": "Wilgotność 9",
+              "ru": "Влажность 9",
+              "ko": "습도 9",
+              "ar": "الرطوبة 9"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.9_changed"
+      },
+      {
+        "title": {
           "en": "The external humidity changed",
           "nl": "De externe luchtvochtigheid is gewijzigd",
           "da": "Den eksterne luftfugtighed er ændret",
@@ -1900,6 +3316,294 @@
           }
         ],
         "id": "measure_humidity.external_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity L1 changed",
+          "nl": "Luchtvochtigheid L1 is gewijzigd",
+          "da": "Luftfugtighed L1 er ændret",
+          "de": "Luftfeuchtigkeit L1 hat sich geändert",
+          "es": "Ha cambiado: Humedad L1",
+          "fr": "A changé : Humidité L1",
+          "it": "Variazione: Umidità L1",
+          "no": "Luftfuktighet L1 er endret",
+          "sv": "Luftfuktighet L1 har ändrats",
+          "pl": "Zmiana: Wilgotność L1",
+          "ru": "Изменение: Влажность L1",
+          "ko": "습도 L1 변경됨",
+          "ar": "تغيير: الرطوبة L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.l1",
+            "type": "number",
+            "title": {
+              "en": "Humidity L1",
+              "nl": "Luchtvochtigheid L1",
+              "da": "Luftfugtighed L1",
+              "de": "Luftfeuchtigkeit L1",
+              "es": "Humedad L1",
+              "fr": "Humidité L1",
+              "it": "Umidità L1",
+              "no": "Luftfuktighet L1",
+              "sv": "Luftfuktighet L1",
+              "pl": "Wilgotność L1",
+              "ru": "Влажность L1",
+              "ko": "습도 L1",
+              "ar": "الرطوبة L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.l1_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity L2 changed",
+          "nl": "Luchtvochtigheid L2 is gewijzigd",
+          "da": "Luftfugtighed L2 er ændret",
+          "de": "Luftfeuchtigkeit L2 hat sich geändert",
+          "es": "Ha cambiado: Humedad L2",
+          "fr": "A changé : Humidité L2",
+          "it": "Variazione: Umidità L2",
+          "no": "Luftfuktighet L2 er endret",
+          "sv": "Luftfuktighet L2 har ändrats",
+          "pl": "Zmiana: Wilgotność L2",
+          "ru": "Изменение: Влажность L2",
+          "ko": "습도 L2 변경됨",
+          "ar": "تغيير: الرطوبة L2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.l2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.l2",
+            "type": "number",
+            "title": {
+              "en": "Humidity L2",
+              "nl": "Luchtvochtigheid L2",
+              "da": "Luftfugtighed L2",
+              "de": "Luftfeuchtigkeit L2",
+              "es": "Humedad L2",
+              "fr": "Humidité L2",
+              "it": "Umidità L2",
+              "no": "Luftfuktighet L2",
+              "sv": "Luftfuktighet L2",
+              "pl": "Wilgotność L2",
+              "ru": "Влажность L2",
+              "ko": "습도 L2",
+              "ar": "الرطوبة L2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.l2_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity L3 changed",
+          "nl": "Luchtvochtigheid L3 is gewijzigd",
+          "da": "Luftfugtighed L3 er ændret",
+          "de": "Luftfeuchtigkeit L3 hat sich geändert",
+          "es": "Ha cambiado: Humedad L3",
+          "fr": "A changé : Humidité L3",
+          "it": "Variazione: Umidità L3",
+          "no": "Luftfuktighet L3 er endret",
+          "sv": "Luftfuktighet L3 har ändrats",
+          "pl": "Zmiana: Wilgotność L3",
+          "ru": "Изменение: Влажность L3",
+          "ko": "습도 L3 변경됨",
+          "ar": "تغيير: الرطوبة L3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.l3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.l3",
+            "type": "number",
+            "title": {
+              "en": "Humidity L3",
+              "nl": "Luchtvochtigheid L3",
+              "da": "Luftfugtighed L3",
+              "de": "Luftfeuchtigkeit L3",
+              "es": "Humedad L3",
+              "fr": "Humidité L3",
+              "it": "Umidità L3",
+              "no": "Luftfuktighet L3",
+              "sv": "Luftfuktighet L3",
+              "pl": "Wilgotność L3",
+              "ru": "Влажность L3",
+              "ko": "습도 L3",
+              "ar": "الرطوبة L3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.l3_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity L4 changed",
+          "nl": "Luchtvochtigheid L4 is gewijzigd",
+          "da": "Luftfugtighed L4 er ændret",
+          "de": "Luftfeuchtigkeit L4 hat sich geändert",
+          "es": "Ha cambiado: Humedad L4",
+          "fr": "A changé : Humidité L4",
+          "it": "Variazione: Umidità L4",
+          "no": "Luftfuktighet L4 er endret",
+          "sv": "Luftfuktighet L4 har ändrats",
+          "pl": "Zmiana: Wilgotność L4",
+          "ru": "Изменение: Влажность L4",
+          "ko": "습도 L4 변경됨",
+          "ar": "تغيير: الرطوبة L4"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.l4"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.l4",
+            "type": "number",
+            "title": {
+              "en": "Humidity L4",
+              "nl": "Luchtvochtigheid L4",
+              "da": "Luftfugtighed L4",
+              "de": "Luftfeuchtigkeit L4",
+              "es": "Humedad L4",
+              "fr": "Humidité L4",
+              "it": "Umidità L4",
+              "no": "Luftfuktighet L4",
+              "sv": "Luftfuktighet L4",
+              "pl": "Wilgotność L4",
+              "ru": "Влажность L4",
+              "ko": "습도 L4",
+              "ar": "الرطوبة L4"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.l4_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity L5 changed",
+          "nl": "Luchtvochtigheid L5 is gewijzigd",
+          "da": "Luftfugtighed L5 er ændret",
+          "de": "Luftfeuchtigkeit L5 hat sich geändert",
+          "es": "Ha cambiado: Humedad L5",
+          "fr": "A changé : Humidité L5",
+          "it": "Variazione: Umidità L5",
+          "no": "Luftfuktighet L5 er endret",
+          "sv": "Luftfuktighet L5 har ändrats",
+          "pl": "Zmiana: Wilgotność L5",
+          "ru": "Изменение: Влажность L5",
+          "ko": "습도 L5 변경됨",
+          "ar": "تغيير: الرطوبة L5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.l5"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.l5",
+            "type": "number",
+            "title": {
+              "en": "Humidity L5",
+              "nl": "Luchtvochtigheid L5",
+              "da": "Luftfugtighed L5",
+              "de": "Luftfeuchtigkeit L5",
+              "es": "Humedad L5",
+              "fr": "Humidité L5",
+              "it": "Umidità L5",
+              "no": "Luftfuktighet L5",
+              "sv": "Luftfuktighet L5",
+              "pl": "Wilgotność L5",
+              "ru": "Влажность L5",
+              "ko": "습도 L5",
+              "ar": "الرطوبة L5"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.l5_changed"
+      },
+      {
+        "title": {
+          "en": "Humidity L6 changed",
+          "nl": "Luchtvochtigheid L6 is gewijzigd",
+          "da": "Luftfugtighed L6 er ændret",
+          "de": "Luftfeuchtigkeit L6 hat sich geändert",
+          "es": "Ha cambiado: Humedad L6",
+          "fr": "A changé : Humidité L6",
+          "it": "Variazione: Umidità L6",
+          "no": "Luftfuktighet L6 er endret",
+          "sv": "Luftfuktighet L6 har ändrats",
+          "pl": "Zmiana: Wilgotność L6",
+          "ru": "Изменение: Влажность L6",
+          "ko": "습도 L6 변경됨",
+          "ar": "تغيير: الرطوبة L6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_humidity.l6"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_humidity.l6",
+            "type": "number",
+            "title": {
+              "en": "Humidity L6",
+              "nl": "Luchtvochtigheid L6",
+              "da": "Luftfugtighed L6",
+              "de": "Luftfeuchtigkeit L6",
+              "es": "Humedad L6",
+              "fr": "Humidité L6",
+              "it": "Umidità L6",
+              "no": "Luftfuktighet L6",
+              "sv": "Luftfuktighet L6",
+              "pl": "Wilgotność L6",
+              "ru": "Влажность L6",
+              "ko": "습도 L6",
+              "ar": "الرطوبة L6"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_humidity.l6_changed"
       },
       {
         "title": {
@@ -1999,6 +3703,150 @@
       },
       {
         "title": {
+          "en": "Illuminance 2 changed",
+          "nl": "Lichtsterkte 2 is gewijzigd",
+          "da": "Lysstyrke 2 er ændret",
+          "de": "Beleuchtungsstärke 2 hat sich geändert",
+          "es": "Ha cambiado: Iluminancia 2",
+          "fr": "A changé : Éclairement 2",
+          "it": "Variazione: Illuminamento 2",
+          "no": "Lysstyrke 2 er endret",
+          "sv": "Belysning 2 har ändrats",
+          "pl": "Zmiana: Natężenie światła 2",
+          "ru": "Изменение: Освещённость 2",
+          "ko": "조도 2 변경됨",
+          "ar": "تغيير: شدة الإضاءة 2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_luminance.2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_luminance.2",
+            "type": "number",
+            "title": {
+              "en": "Illuminance 2",
+              "nl": "Lichtsterkte 2",
+              "da": "Lysstyrke 2",
+              "de": "Beleuchtungsstärke 2",
+              "es": "Iluminancia 2",
+              "fr": "Éclairement 2",
+              "it": "Illuminamento 2",
+              "no": "Lysstyrke 2",
+              "sv": "Belysning 2",
+              "pl": "Natężenie światła 2",
+              "ru": "Освещённость 2",
+              "ko": "조도 2",
+              "ar": "شدة الإضاءة 2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_luminance.2_changed"
+      },
+      {
+        "title": {
+          "en": "Illuminance 3 changed",
+          "nl": "Lichtsterkte 3 is gewijzigd",
+          "da": "Lysstyrke 3 er ændret",
+          "de": "Beleuchtungsstärke 3 hat sich geändert",
+          "es": "Ha cambiado: Iluminancia 3",
+          "fr": "A changé : Éclairement 3",
+          "it": "Variazione: Illuminamento 3",
+          "no": "Lysstyrke 3 er endret",
+          "sv": "Belysning 3 har ändrats",
+          "pl": "Zmiana: Natężenie światła 3",
+          "ru": "Изменение: Освещённость 3",
+          "ko": "조도 3 변경됨",
+          "ar": "تغيير: شدة الإضاءة 3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_luminance.3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_luminance.3",
+            "type": "number",
+            "title": {
+              "en": "Illuminance 3",
+              "nl": "Lichtsterkte 3",
+              "da": "Lysstyrke 3",
+              "de": "Beleuchtungsstärke 3",
+              "es": "Iluminancia 3",
+              "fr": "Éclairement 3",
+              "it": "Illuminamento 3",
+              "no": "Lysstyrke 3",
+              "sv": "Belysning 3",
+              "pl": "Natężenie światła 3",
+              "ru": "Освещённость 3",
+              "ko": "조도 3",
+              "ar": "شدة الإضاءة 3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_luminance.3_changed"
+      },
+      {
+        "title": {
+          "en": "Illuminance L1 changed",
+          "nl": "Lichtsterkte L1 is gewijzigd",
+          "da": "Lysstyrke L1 er ændret",
+          "de": "Beleuchtungsstärke L1 hat sich geändert",
+          "es": "Ha cambiado: Iluminancia L1",
+          "fr": "A changé : Éclairement L1",
+          "it": "Variazione: Illuminamento L1",
+          "no": "Lysstyrke L1 er endret",
+          "sv": "Belysning L1 har ändrats",
+          "pl": "Zmiana: Natężenie światła L1",
+          "ru": "Изменение: Освещённость L1",
+          "ko": "조도 L1 변경됨",
+          "ar": "تغيير: شدة الإضاءة L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_luminance.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_luminance.l1",
+            "type": "number",
+            "title": {
+              "en": "Illuminance L1",
+              "nl": "Lichtsterkte L1",
+              "da": "Lysstyrke L1",
+              "de": "Beleuchtungsstärke L1",
+              "es": "Iluminancia L1",
+              "fr": "Éclairement L1",
+              "it": "Illuminamento L1",
+              "no": "Lysstyrke L1",
+              "sv": "Belysning L1",
+              "pl": "Natężenie światła L1",
+              "ru": "Освещённость L1",
+              "ko": "조도 L1",
+              "ar": "شدة الإضاءة L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_luminance.l1_changed"
+      },
+      {
+        "title": {
           "en": "The illuminance changed",
           "nl": "De verlichtingssterkte is gewijzigd",
           "da": "Belysningsstyrken er ændret",
@@ -2044,6 +3892,54 @@
           }
         ],
         "id": "measure_luminance.lux_changed"
+      },
+      {
+        "title": {
+          "en": "Power factor changed",
+          "nl": "Arbeidsfactor is gewijzigd",
+          "da": "Effektfaktor er ændret",
+          "de": "Leistungsfaktor hat sich geändert",
+          "es": "Ha cambiado: Factor de potencia",
+          "fr": "A changé : Facteur de puissance",
+          "it": "Variazione: Fattore di potenza",
+          "no": "Effektfaktor er endret",
+          "sv": "Effektfaktor har ändrats",
+          "pl": "Zmiana: Współczynnik mocy",
+          "ru": "Изменение: Коэффициент мощности",
+          "ko": "역률 변경됨",
+          "ar": "تغيير: معامل القدرة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_power_factor"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_power_factor",
+            "type": "number",
+            "title": {
+              "en": "Power factor",
+              "nl": "Arbeidsfactor",
+              "da": "Effektfaktor",
+              "de": "Leistungsfaktor",
+              "es": "Factor de potencia",
+              "fr": "Facteur de puissance",
+              "it": "Fattore di potenza",
+              "no": "Effektfaktor",
+              "sv": "Effektfaktor",
+              "pl": "Współczynnik mocy",
+              "ru": "Коэффициент мощности",
+              "ko": "역률",
+              "ar": "معامل القدرة"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_power_factor_changed"
       },
       {
         "title": {
@@ -2188,6 +4084,294 @@
           }
         ],
         "id": "measure_power.c_changed"
+      },
+      {
+        "title": {
+          "en": "Power L1 changed",
+          "nl": "Vermogen L1 is gewijzigd",
+          "da": "Effekt L1 er ændret",
+          "de": "Leistung L1 hat sich geändert",
+          "es": "Ha cambiado: Potencia L1",
+          "fr": "A changé : Puissance L1",
+          "it": "Variazione: Potenza L1",
+          "no": "Effekt L1 er endret",
+          "sv": "Effekt L1 har ändrats",
+          "pl": "Zmiana: Moc L1",
+          "ru": "Изменение: Мощность L1",
+          "ko": "전력 L1 변경됨",
+          "ar": "تغيير: القدرة L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_power.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_power.l1",
+            "type": "number",
+            "title": {
+              "en": "Power L1",
+              "nl": "Vermogen L1",
+              "da": "Effekt L1",
+              "de": "Leistung L1",
+              "es": "Potencia L1",
+              "fr": "Puissance L1",
+              "it": "Potenza L1",
+              "no": "Effekt L1",
+              "sv": "Effekt L1",
+              "pl": "Moc L1",
+              "ru": "Мощность L1",
+              "ko": "전력 L1",
+              "ar": "القدرة L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_power.l1_changed"
+      },
+      {
+        "title": {
+          "en": "Power L2 changed",
+          "nl": "Vermogen L2 is gewijzigd",
+          "da": "Effekt L2 er ændret",
+          "de": "Leistung L2 hat sich geändert",
+          "es": "Ha cambiado: Potencia L2",
+          "fr": "A changé : Puissance L2",
+          "it": "Variazione: Potenza L2",
+          "no": "Effekt L2 er endret",
+          "sv": "Effekt L2 har ändrats",
+          "pl": "Zmiana: Moc L2",
+          "ru": "Изменение: Мощность L2",
+          "ko": "전력 L2 변경됨",
+          "ar": "تغيير: القدرة L2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_power.l2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_power.l2",
+            "type": "number",
+            "title": {
+              "en": "Power L2",
+              "nl": "Vermogen L2",
+              "da": "Effekt L2",
+              "de": "Leistung L2",
+              "es": "Potencia L2",
+              "fr": "Puissance L2",
+              "it": "Potenza L2",
+              "no": "Effekt L2",
+              "sv": "Effekt L2",
+              "pl": "Moc L2",
+              "ru": "Мощность L2",
+              "ko": "전력 L2",
+              "ar": "القدرة L2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_power.l2_changed"
+      },
+      {
+        "title": {
+          "en": "Power L3 changed",
+          "nl": "Vermogen L3 is gewijzigd",
+          "da": "Effekt L3 er ændret",
+          "de": "Leistung L3 hat sich geändert",
+          "es": "Ha cambiado: Potencia L3",
+          "fr": "A changé : Puissance L3",
+          "it": "Variazione: Potenza L3",
+          "no": "Effekt L3 er endret",
+          "sv": "Effekt L3 har ändrats",
+          "pl": "Zmiana: Moc L3",
+          "ru": "Изменение: Мощность L3",
+          "ko": "전력 L3 변경됨",
+          "ar": "تغيير: القدرة L3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_power.l3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_power.l3",
+            "type": "number",
+            "title": {
+              "en": "Power L3",
+              "nl": "Vermogen L3",
+              "da": "Effekt L3",
+              "de": "Leistung L3",
+              "es": "Potencia L3",
+              "fr": "Puissance L3",
+              "it": "Potenza L3",
+              "no": "Effekt L3",
+              "sv": "Effekt L3",
+              "pl": "Moc L3",
+              "ru": "Мощность L3",
+              "ko": "전력 L3",
+              "ar": "القدرة L3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_power.l3_changed"
+      },
+      {
+        "title": {
+          "en": "Pressure 1 changed",
+          "nl": "Druk 1 is gewijzigd",
+          "da": "Tryk 1 er ændret",
+          "de": "Druck 1 hat sich geändert",
+          "es": "Ha cambiado: Presión 1",
+          "fr": "A changé : Pression 1",
+          "it": "Variazione: Pressione 1",
+          "no": "Trykk 1 er endret",
+          "sv": "Tryck 1 har ändrats",
+          "pl": "Zmiana: Ciśnienie 1",
+          "ru": "Изменение: Давление 1",
+          "ko": "압력 1 변경됨",
+          "ar": "تغيير: الضغط 1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_pressure.1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_pressure.1",
+            "type": "number",
+            "title": {
+              "en": "Pressure 1",
+              "nl": "Druk 1",
+              "da": "Tryk 1",
+              "de": "Druck 1",
+              "es": "Presión 1",
+              "fr": "Pression 1",
+              "it": "Pressione 1",
+              "no": "Trykk 1",
+              "sv": "Tryck 1",
+              "pl": "Ciśnienie 1",
+              "ru": "Давление 1",
+              "ko": "압력 1",
+              "ar": "الضغط 1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_pressure.1_changed"
+      },
+      {
+        "title": {
+          "en": "Pressure 2 changed",
+          "nl": "Druk 2 is gewijzigd",
+          "da": "Tryk 2 er ændret",
+          "de": "Druck 2 hat sich geändert",
+          "es": "Ha cambiado: Presión 2",
+          "fr": "A changé : Pression 2",
+          "it": "Variazione: Pressione 2",
+          "no": "Trykk 2 er endret",
+          "sv": "Tryck 2 har ändrats",
+          "pl": "Zmiana: Ciśnienie 2",
+          "ru": "Изменение: Давление 2",
+          "ko": "압력 2 변경됨",
+          "ar": "تغيير: الضغط 2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_pressure.2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_pressure.2",
+            "type": "number",
+            "title": {
+              "en": "Pressure 2",
+              "nl": "Druk 2",
+              "da": "Tryk 2",
+              "de": "Druck 2",
+              "es": "Presión 2",
+              "fr": "Pression 2",
+              "it": "Pressione 2",
+              "no": "Trykk 2",
+              "sv": "Tryck 2",
+              "pl": "Ciśnienie 2",
+              "ru": "Давление 2",
+              "ko": "압력 2",
+              "ar": "الضغط 2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_pressure.2_changed"
+      },
+      {
+        "title": {
+          "en": "Pressure L1 changed",
+          "nl": "Druk L1 is gewijzigd",
+          "da": "Tryk L1 er ændret",
+          "de": "Druck L1 hat sich geändert",
+          "es": "Ha cambiado: Presión L1",
+          "fr": "A changé : Pression L1",
+          "it": "Variazione: Pressione L1",
+          "no": "Trykk L1 er endret",
+          "sv": "Tryck L1 har ändrats",
+          "pl": "Zmiana: Ciśnienie L1",
+          "ru": "Изменение: Давление L1",
+          "ko": "압력 L1 변경됨",
+          "ar": "تغيير: الضغط L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_pressure.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_pressure.l1",
+            "type": "number",
+            "title": {
+              "en": "Pressure L1",
+              "nl": "Druk L1",
+              "da": "Tryk L1",
+              "de": "Druck L1",
+              "es": "Presión L1",
+              "fr": "Pression L1",
+              "it": "Pressione L1",
+              "no": "Trykk L1",
+              "sv": "Tryck L1",
+              "pl": "Ciśnienie L1",
+              "ru": "Давление L1",
+              "ko": "압력 L1",
+              "ar": "الضغط L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_pressure.l1_changed"
       },
       {
         "title": {
@@ -2623,6 +4807,54 @@
       },
       {
         "title": {
+          "en": "Dew point changed",
+          "nl": "Dauwpunt is gewijzigd",
+          "da": "Dugpunkt er ændret",
+          "de": "Taupunkt hat sich geändert",
+          "es": "Ha cambiado: Punto de rocío",
+          "fr": "A changé : Point de rosée",
+          "it": "Variazione: Punto di rugiada",
+          "no": "Duggpunkt er endret",
+          "sv": "Daggpunkt har ändrats",
+          "pl": "Zmiana: Punkt rosy",
+          "ru": "Изменение: Точка росы",
+          "ko": "이슬점 변경됨",
+          "ar": "تغيير: نقطة الندى"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.dew_point"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.dew_point",
+            "type": "number",
+            "title": {
+              "en": "Dew point",
+              "nl": "Dauwpunt",
+              "da": "Dugpunkt",
+              "de": "Taupunkt",
+              "es": "Punto de rocío",
+              "fr": "Point de rosée",
+              "it": "Punto di rugiada",
+              "no": "Duggpunkt",
+              "sv": "Daggpunkt",
+              "pl": "Punkt rosy",
+              "ru": "Точка росы",
+              "ko": "이슬점",
+              "ar": "نقطة الندى"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.dew_point_changed"
+      },
+      {
+        "title": {
           "en": "The external temperature changed",
           "nl": "De externe temperatuur is gewijzigd",
           "da": "Den eksterne temperatur er ændret",
@@ -2716,6 +4948,726 @@
           }
         ],
         "id": "measure_temperature.internal_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L1 changed",
+          "nl": "Temperatuur L1 is gewijzigd",
+          "da": "Temperatur L1 er ændret",
+          "de": "Temperatur L1 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L1",
+          "fr": "A changé : Température L1",
+          "it": "Variazione: Temperatura L1",
+          "no": "Temperatur L1 er endret",
+          "sv": "Temperatur L1 har ändrats",
+          "pl": "Zmiana: Temperatura L1",
+          "ru": "Изменение: Температура L1",
+          "ko": "온도 L1 변경됨",
+          "ar": "تغيير: درجة الحرارة L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l1",
+            "type": "number",
+            "title": {
+              "en": "Temperature L1",
+              "nl": "Temperatuur L1",
+              "da": "Temperatur L1",
+              "de": "Temperatur L1",
+              "es": "Temperatura L1",
+              "fr": "Température L1",
+              "it": "Temperatura L1",
+              "no": "Temperatur L1",
+              "sv": "Temperatur L1",
+              "pl": "Temperatura L1",
+              "ru": "Температура L1",
+              "ko": "온도 L1",
+              "ar": "درجة الحرارة L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l1_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L10 changed",
+          "nl": "Temperatuur L10 is gewijzigd",
+          "da": "Temperatur L10 er ændret",
+          "de": "Temperatur L10 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L10",
+          "fr": "A changé : Température L10",
+          "it": "Variazione: Temperatura L10",
+          "no": "Temperatur L10 er endret",
+          "sv": "Temperatur L10 har ändrats",
+          "pl": "Zmiana: Temperatura L10",
+          "ru": "Изменение: Температура L10",
+          "ko": "온도 L10 변경됨",
+          "ar": "تغيير: درجة الحرارة L10"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l10"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l10",
+            "type": "number",
+            "title": {
+              "en": "Temperature L10",
+              "nl": "Temperatuur L10",
+              "da": "Temperatur L10",
+              "de": "Temperatur L10",
+              "es": "Temperatura L10",
+              "fr": "Température L10",
+              "it": "Temperatura L10",
+              "no": "Temperatur L10",
+              "sv": "Temperatur L10",
+              "pl": "Temperatura L10",
+              "ru": "Температура L10",
+              "ko": "온도 L10",
+              "ar": "درجة الحرارة L10"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l10_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L11 changed",
+          "nl": "Temperatuur L11 is gewijzigd",
+          "da": "Temperatur L11 er ændret",
+          "de": "Temperatur L11 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L11",
+          "fr": "A changé : Température L11",
+          "it": "Variazione: Temperatura L11",
+          "no": "Temperatur L11 er endret",
+          "sv": "Temperatur L11 har ändrats",
+          "pl": "Zmiana: Temperatura L11",
+          "ru": "Изменение: Температура L11",
+          "ko": "온도 L11 변경됨",
+          "ar": "تغيير: درجة الحرارة L11"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l11"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l11",
+            "type": "number",
+            "title": {
+              "en": "Temperature L11",
+              "nl": "Temperatuur L11",
+              "da": "Temperatur L11",
+              "de": "Temperatur L11",
+              "es": "Temperatura L11",
+              "fr": "Température L11",
+              "it": "Temperatura L11",
+              "no": "Temperatur L11",
+              "sv": "Temperatur L11",
+              "pl": "Temperatura L11",
+              "ru": "Температура L11",
+              "ko": "온도 L11",
+              "ar": "درجة الحرارة L11"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l11_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L12 changed",
+          "nl": "Temperatuur L12 is gewijzigd",
+          "da": "Temperatur L12 er ændret",
+          "de": "Temperatur L12 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L12",
+          "fr": "A changé : Température L12",
+          "it": "Variazione: Temperatura L12",
+          "no": "Temperatur L12 er endret",
+          "sv": "Temperatur L12 har ändrats",
+          "pl": "Zmiana: Temperatura L12",
+          "ru": "Изменение: Температура L12",
+          "ko": "온도 L12 변경됨",
+          "ar": "تغيير: درجة الحرارة L12"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l12"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l12",
+            "type": "number",
+            "title": {
+              "en": "Temperature L12",
+              "nl": "Temperatuur L12",
+              "da": "Temperatur L12",
+              "de": "Temperatur L12",
+              "es": "Temperatura L12",
+              "fr": "Température L12",
+              "it": "Temperatura L12",
+              "no": "Temperatur L12",
+              "sv": "Temperatur L12",
+              "pl": "Temperatura L12",
+              "ru": "Температура L12",
+              "ko": "온도 L12",
+              "ar": "درجة الحرارة L12"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l12_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L13 changed",
+          "nl": "Temperatuur L13 is gewijzigd",
+          "da": "Temperatur L13 er ændret",
+          "de": "Temperatur L13 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L13",
+          "fr": "A changé : Température L13",
+          "it": "Variazione: Temperatura L13",
+          "no": "Temperatur L13 er endret",
+          "sv": "Temperatur L13 har ändrats",
+          "pl": "Zmiana: Temperatura L13",
+          "ru": "Изменение: Температура L13",
+          "ko": "온도 L13 변경됨",
+          "ar": "تغيير: درجة الحرارة L13"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l13"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l13",
+            "type": "number",
+            "title": {
+              "en": "Temperature L13",
+              "nl": "Temperatuur L13",
+              "da": "Temperatur L13",
+              "de": "Temperatur L13",
+              "es": "Temperatura L13",
+              "fr": "Température L13",
+              "it": "Temperatura L13",
+              "no": "Temperatur L13",
+              "sv": "Temperatur L13",
+              "pl": "Temperatura L13",
+              "ru": "Температура L13",
+              "ko": "온도 L13",
+              "ar": "درجة الحرارة L13"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l13_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L14 changed",
+          "nl": "Temperatuur L14 is gewijzigd",
+          "da": "Temperatur L14 er ændret",
+          "de": "Temperatur L14 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L14",
+          "fr": "A changé : Température L14",
+          "it": "Variazione: Temperatura L14",
+          "no": "Temperatur L14 er endret",
+          "sv": "Temperatur L14 har ändrats",
+          "pl": "Zmiana: Temperatura L14",
+          "ru": "Изменение: Температура L14",
+          "ko": "온도 L14 변경됨",
+          "ar": "تغيير: درجة الحرارة L14"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l14"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l14",
+            "type": "number",
+            "title": {
+              "en": "Temperature L14",
+              "nl": "Temperatuur L14",
+              "da": "Temperatur L14",
+              "de": "Temperatur L14",
+              "es": "Temperatura L14",
+              "fr": "Température L14",
+              "it": "Temperatura L14",
+              "no": "Temperatur L14",
+              "sv": "Temperatur L14",
+              "pl": "Temperatura L14",
+              "ru": "Температура L14",
+              "ko": "온도 L14",
+              "ar": "درجة الحرارة L14"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l14_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L15 changed",
+          "nl": "Temperatuur L15 is gewijzigd",
+          "da": "Temperatur L15 er ændret",
+          "de": "Temperatur L15 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L15",
+          "fr": "A changé : Température L15",
+          "it": "Variazione: Temperatura L15",
+          "no": "Temperatur L15 er endret",
+          "sv": "Temperatur L15 har ändrats",
+          "pl": "Zmiana: Temperatura L15",
+          "ru": "Изменение: Температура L15",
+          "ko": "온도 L15 변경됨",
+          "ar": "تغيير: درجة الحرارة L15"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l15"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l15",
+            "type": "number",
+            "title": {
+              "en": "Temperature L15",
+              "nl": "Temperatuur L15",
+              "da": "Temperatur L15",
+              "de": "Temperatur L15",
+              "es": "Temperatura L15",
+              "fr": "Température L15",
+              "it": "Temperatura L15",
+              "no": "Temperatur L15",
+              "sv": "Temperatur L15",
+              "pl": "Temperatura L15",
+              "ru": "Температура L15",
+              "ko": "온도 L15",
+              "ar": "درجة الحرارة L15"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l15_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L2 changed",
+          "nl": "Temperatuur L2 is gewijzigd",
+          "da": "Temperatur L2 er ændret",
+          "de": "Temperatur L2 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L2",
+          "fr": "A changé : Température L2",
+          "it": "Variazione: Temperatura L2",
+          "no": "Temperatur L2 er endret",
+          "sv": "Temperatur L2 har ändrats",
+          "pl": "Zmiana: Temperatura L2",
+          "ru": "Изменение: Температура L2",
+          "ko": "온도 L2 변경됨",
+          "ar": "تغيير: درجة الحرارة L2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l2",
+            "type": "number",
+            "title": {
+              "en": "Temperature L2",
+              "nl": "Temperatuur L2",
+              "da": "Temperatur L2",
+              "de": "Temperatur L2",
+              "es": "Temperatura L2",
+              "fr": "Température L2",
+              "it": "Temperatura L2",
+              "no": "Temperatur L2",
+              "sv": "Temperatur L2",
+              "pl": "Temperatura L2",
+              "ru": "Температура L2",
+              "ko": "온도 L2",
+              "ar": "درجة الحرارة L2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l2_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L3 changed",
+          "nl": "Temperatuur L3 is gewijzigd",
+          "da": "Temperatur L3 er ændret",
+          "de": "Temperatur L3 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L3",
+          "fr": "A changé : Température L3",
+          "it": "Variazione: Temperatura L3",
+          "no": "Temperatur L3 er endret",
+          "sv": "Temperatur L3 har ändrats",
+          "pl": "Zmiana: Temperatura L3",
+          "ru": "Изменение: Температура L3",
+          "ko": "온도 L3 변경됨",
+          "ar": "تغيير: درجة الحرارة L3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l3",
+            "type": "number",
+            "title": {
+              "en": "Temperature L3",
+              "nl": "Temperatuur L3",
+              "da": "Temperatur L3",
+              "de": "Temperatur L3",
+              "es": "Temperatura L3",
+              "fr": "Température L3",
+              "it": "Temperatura L3",
+              "no": "Temperatur L3",
+              "sv": "Temperatur L3",
+              "pl": "Temperatura L3",
+              "ru": "Температура L3",
+              "ko": "온도 L3",
+              "ar": "درجة الحرارة L3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l3_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L4 changed",
+          "nl": "Temperatuur L4 is gewijzigd",
+          "da": "Temperatur L4 er ændret",
+          "de": "Temperatur L4 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L4",
+          "fr": "A changé : Température L4",
+          "it": "Variazione: Temperatura L4",
+          "no": "Temperatur L4 er endret",
+          "sv": "Temperatur L4 har ändrats",
+          "pl": "Zmiana: Temperatura L4",
+          "ru": "Изменение: Температура L4",
+          "ko": "온도 L4 변경됨",
+          "ar": "تغيير: درجة الحرارة L4"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l4"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l4",
+            "type": "number",
+            "title": {
+              "en": "Temperature L4",
+              "nl": "Temperatuur L4",
+              "da": "Temperatur L4",
+              "de": "Temperatur L4",
+              "es": "Temperatura L4",
+              "fr": "Température L4",
+              "it": "Temperatura L4",
+              "no": "Temperatur L4",
+              "sv": "Temperatur L4",
+              "pl": "Temperatura L4",
+              "ru": "Температура L4",
+              "ko": "온도 L4",
+              "ar": "درجة الحرارة L4"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l4_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L5 changed",
+          "nl": "Temperatuur L5 is gewijzigd",
+          "da": "Temperatur L5 er ændret",
+          "de": "Temperatur L5 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L5",
+          "fr": "A changé : Température L5",
+          "it": "Variazione: Temperatura L5",
+          "no": "Temperatur L5 er endret",
+          "sv": "Temperatur L5 har ändrats",
+          "pl": "Zmiana: Temperatura L5",
+          "ru": "Изменение: Температура L5",
+          "ko": "온도 L5 변경됨",
+          "ar": "تغيير: درجة الحرارة L5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l5"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l5",
+            "type": "number",
+            "title": {
+              "en": "Temperature L5",
+              "nl": "Temperatuur L5",
+              "da": "Temperatur L5",
+              "de": "Temperatur L5",
+              "es": "Temperatura L5",
+              "fr": "Température L5",
+              "it": "Temperatura L5",
+              "no": "Temperatur L5",
+              "sv": "Temperatur L5",
+              "pl": "Temperatura L5",
+              "ru": "Температура L5",
+              "ko": "온도 L5",
+              "ar": "درجة الحرارة L5"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l5_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L6 changed",
+          "nl": "Temperatuur L6 is gewijzigd",
+          "da": "Temperatur L6 er ændret",
+          "de": "Temperatur L6 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L6",
+          "fr": "A changé : Température L6",
+          "it": "Variazione: Temperatura L6",
+          "no": "Temperatur L6 er endret",
+          "sv": "Temperatur L6 har ändrats",
+          "pl": "Zmiana: Temperatura L6",
+          "ru": "Изменение: Температура L6",
+          "ko": "온도 L6 변경됨",
+          "ar": "تغيير: درجة الحرارة L6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l6"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l6",
+            "type": "number",
+            "title": {
+              "en": "Temperature L6",
+              "nl": "Temperatuur L6",
+              "da": "Temperatur L6",
+              "de": "Temperatur L6",
+              "es": "Temperatura L6",
+              "fr": "Température L6",
+              "it": "Temperatura L6",
+              "no": "Temperatur L6",
+              "sv": "Temperatur L6",
+              "pl": "Temperatura L6",
+              "ru": "Температура L6",
+              "ko": "온도 L6",
+              "ar": "درجة الحرارة L6"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l6_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L7 changed",
+          "nl": "Temperatuur L7 is gewijzigd",
+          "da": "Temperatur L7 er ændret",
+          "de": "Temperatur L7 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L7",
+          "fr": "A changé : Température L7",
+          "it": "Variazione: Temperatura L7",
+          "no": "Temperatur L7 er endret",
+          "sv": "Temperatur L7 har ändrats",
+          "pl": "Zmiana: Temperatura L7",
+          "ru": "Изменение: Температура L7",
+          "ko": "온도 L7 변경됨",
+          "ar": "تغيير: درجة الحرارة L7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l7"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l7",
+            "type": "number",
+            "title": {
+              "en": "Temperature L7",
+              "nl": "Temperatuur L7",
+              "da": "Temperatur L7",
+              "de": "Temperatur L7",
+              "es": "Temperatura L7",
+              "fr": "Température L7",
+              "it": "Temperatura L7",
+              "no": "Temperatur L7",
+              "sv": "Temperatur L7",
+              "pl": "Temperatura L7",
+              "ru": "Температура L7",
+              "ko": "온도 L7",
+              "ar": "درجة الحرارة L7"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l7_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L8 changed",
+          "nl": "Temperatuur L8 is gewijzigd",
+          "da": "Temperatur L8 er ændret",
+          "de": "Temperatur L8 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L8",
+          "fr": "A changé : Température L8",
+          "it": "Variazione: Temperatura L8",
+          "no": "Temperatur L8 er endret",
+          "sv": "Temperatur L8 har ändrats",
+          "pl": "Zmiana: Temperatura L8",
+          "ru": "Изменение: Температура L8",
+          "ko": "온도 L8 변경됨",
+          "ar": "تغيير: درجة الحرارة L8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l8"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l8",
+            "type": "number",
+            "title": {
+              "en": "Temperature L8",
+              "nl": "Temperatuur L8",
+              "da": "Temperatur L8",
+              "de": "Temperatur L8",
+              "es": "Temperatura L8",
+              "fr": "Température L8",
+              "it": "Temperatura L8",
+              "no": "Temperatur L8",
+              "sv": "Temperatur L8",
+              "pl": "Temperatura L8",
+              "ru": "Температура L8",
+              "ko": "온도 L8",
+              "ar": "درجة الحرارة L8"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l8_changed"
+      },
+      {
+        "title": {
+          "en": "Temperature L9 changed",
+          "nl": "Temperatuur L9 is gewijzigd",
+          "da": "Temperatur L9 er ændret",
+          "de": "Temperatur L9 hat sich geändert",
+          "es": "Ha cambiado: Temperatura L9",
+          "fr": "A changé : Température L9",
+          "it": "Variazione: Temperatura L9",
+          "no": "Temperatur L9 er endret",
+          "sv": "Temperatur L9 har ändrats",
+          "pl": "Zmiana: Temperatura L9",
+          "ru": "Изменение: Температура L9",
+          "ko": "온도 L9 변경됨",
+          "ar": "تغيير: درجة الحرارة L9"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_temperature.l9"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.l9",
+            "type": "number",
+            "title": {
+              "en": "Temperature L9",
+              "nl": "Temperatuur L9",
+              "da": "Temperatur L9",
+              "de": "Temperatur L9",
+              "es": "Temperatura L9",
+              "fr": "Température L9",
+              "it": "Temperatura L9",
+              "no": "Temperatur L9",
+              "sv": "Temperatur L9",
+              "pl": "Temperatura L9",
+              "ru": "Температура L9",
+              "ko": "온도 L9",
+              "ar": "درجة الحرارة L9"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_temperature.l9_changed"
       },
       {
         "title": {
@@ -2956,6 +5908,198 @@
           }
         ],
         "id": "measure_voltage.c_changed"
+      },
+      {
+        "title": {
+          "en": "Voltage L1 changed",
+          "nl": "Spanning L1 is gewijzigd",
+          "da": "Spænding L1 er ændret",
+          "de": "Spannung L1 hat sich geändert",
+          "es": "Ha cambiado: Tensión L1",
+          "fr": "A changé : Tension L1",
+          "it": "Variazione: Tensione L1",
+          "no": "Spenning L1 er endret",
+          "sv": "Spänning L1 har ändrats",
+          "pl": "Zmiana: Napięcie L1",
+          "ru": "Изменение: Напряжение L1",
+          "ko": "전압 L1 변경됨",
+          "ar": "تغيير: الجهد L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_voltage.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_voltage.l1",
+            "type": "number",
+            "title": {
+              "en": "Voltage L1",
+              "nl": "Spanning L1",
+              "da": "Spænding L1",
+              "de": "Spannung L1",
+              "es": "Tensión L1",
+              "fr": "Tension L1",
+              "it": "Tensione L1",
+              "no": "Spenning L1",
+              "sv": "Spänning L1",
+              "pl": "Napięcie L1",
+              "ru": "Напряжение L1",
+              "ko": "전압 L1",
+              "ar": "الجهد L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_voltage.l1_changed"
+      },
+      {
+        "title": {
+          "en": "Voltage L2 changed",
+          "nl": "Spanning L2 is gewijzigd",
+          "da": "Spænding L2 er ændret",
+          "de": "Spannung L2 hat sich geändert",
+          "es": "Ha cambiado: Tensión L2",
+          "fr": "A changé : Tension L2",
+          "it": "Variazione: Tensione L2",
+          "no": "Spenning L2 er endret",
+          "sv": "Spänning L2 har ändrats",
+          "pl": "Zmiana: Napięcie L2",
+          "ru": "Изменение: Напряжение L2",
+          "ko": "전압 L2 변경됨",
+          "ar": "تغيير: الجهد L2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_voltage.l2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_voltage.l2",
+            "type": "number",
+            "title": {
+              "en": "Voltage L2",
+              "nl": "Spanning L2",
+              "da": "Spænding L2",
+              "de": "Spannung L2",
+              "es": "Tensión L2",
+              "fr": "Tension L2",
+              "it": "Tensione L2",
+              "no": "Spenning L2",
+              "sv": "Spänning L2",
+              "pl": "Napięcie L2",
+              "ru": "Напряжение L2",
+              "ko": "전압 L2",
+              "ar": "الجهد L2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_voltage.l2_changed"
+      },
+      {
+        "title": {
+          "en": "Voltage L3 changed",
+          "nl": "Spanning L3 is gewijzigd",
+          "da": "Spænding L3 er ændret",
+          "de": "Spannung L3 hat sich geändert",
+          "es": "Ha cambiado: Tensión L3",
+          "fr": "A changé : Tension L3",
+          "it": "Variazione: Tensione L3",
+          "no": "Spenning L3 er endret",
+          "sv": "Spänning L3 har ändrats",
+          "pl": "Zmiana: Napięcie L3",
+          "ru": "Изменение: Напряжение L3",
+          "ko": "전압 L3 변경됨",
+          "ar": "تغيير: الجهد L3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_voltage.l3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_voltage.l3",
+            "type": "number",
+            "title": {
+              "en": "Voltage L3",
+              "nl": "Spanning L3",
+              "da": "Spænding L3",
+              "de": "Spannung L3",
+              "es": "Tensión L3",
+              "fr": "Tension L3",
+              "it": "Tensione L3",
+              "no": "Spenning L3",
+              "sv": "Spänning L3",
+              "pl": "Napięcie L3",
+              "ru": "Напряжение L3",
+              "ko": "전압 L3",
+              "ar": "الجهد L3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_voltage.l3_changed"
+      },
+      {
+        "title": {
+          "en": "Vapour pressure deficit changed",
+          "nl": "Dampdrukdeficit is gewijzigd",
+          "da": "Damptryksunderskud er ændret",
+          "de": "Dampfdruckdefizit hat sich geändert",
+          "es": "Ha cambiado: Déficit de presión de vapor",
+          "fr": "A changé : Déficit de pression de vapeur",
+          "it": "Variazione: Deficit di pressione di vapore",
+          "no": "Damptrykksunderskudd er endret",
+          "sv": "Ångtrycksunderskott har ändrats",
+          "pl": "Zmiana: Deficyt prężności pary",
+          "ru": "Изменение: Дефицит давления пара",
+          "ko": "증기압 차 변경됨",
+          "ar": "تغيير: عجز ضغط البخار"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_vpd"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_vpd",
+            "type": "number",
+            "title": {
+              "en": "Vapour pressure deficit",
+              "nl": "Dampdrukdeficit",
+              "da": "Damptryksunderskud",
+              "de": "Dampfdruckdefizit",
+              "es": "Déficit de presión de vapor",
+              "fr": "Déficit de pression de vapeur",
+              "it": "Deficit di pressione di vapore",
+              "no": "Damptrykksunderskudd",
+              "sv": "Ångtrycksunderskott",
+              "pl": "Deficyt prężności pary",
+              "ru": "Дефицит давления пара",
+              "ko": "증기압 차",
+              "ar": "عجز ضغط البخار"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_vpd_changed"
       },
       {
         "title": {
@@ -3436,6 +6580,630 @@
           }
         ],
         "id": "meter_power.exported_changed"
+      },
+      {
+        "title": {
+          "en": "Energy L1 changed",
+          "nl": "Energie L1 is gewijzigd",
+          "da": "Energi L1 er ændret",
+          "de": "Energie L1 hat sich geändert",
+          "es": "Ha cambiado: Energía L1",
+          "fr": "A changé : Énergie L1",
+          "it": "Variazione: Energia L1",
+          "no": "Energi L1 er endret",
+          "sv": "Energi L1 har ändrats",
+          "pl": "Zmiana: Energia L1",
+          "ru": "Изменение: Энергия L1",
+          "ko": "에너지 L1 변경됨",
+          "ar": "تغيير: الطاقة L1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.l1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.l1",
+            "type": "number",
+            "title": {
+              "en": "Energy L1",
+              "nl": "Energie L1",
+              "da": "Energi L1",
+              "de": "Energie L1",
+              "es": "Energía L1",
+              "fr": "Énergie L1",
+              "it": "Energia L1",
+              "no": "Energi L1",
+              "sv": "Energi L1",
+              "pl": "Energia L1",
+              "ru": "Энергия L1",
+              "ko": "에너지 L1",
+              "ar": "الطاقة L1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.l1_changed"
+      },
+      {
+        "title": {
+          "en": "Energy L2 changed",
+          "nl": "Energie L2 is gewijzigd",
+          "da": "Energi L2 er ændret",
+          "de": "Energie L2 hat sich geändert",
+          "es": "Ha cambiado: Energía L2",
+          "fr": "A changé : Énergie L2",
+          "it": "Variazione: Energia L2",
+          "no": "Energi L2 er endret",
+          "sv": "Energi L2 har ändrats",
+          "pl": "Zmiana: Energia L2",
+          "ru": "Изменение: Энергия L2",
+          "ko": "에너지 L2 변경됨",
+          "ar": "تغيير: الطاقة L2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.l2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.l2",
+            "type": "number",
+            "title": {
+              "en": "Energy L2",
+              "nl": "Energie L2",
+              "da": "Energi L2",
+              "de": "Energie L2",
+              "es": "Energía L2",
+              "fr": "Énergie L2",
+              "it": "Energia L2",
+              "no": "Energi L2",
+              "sv": "Energi L2",
+              "pl": "Energia L2",
+              "ru": "Энергия L2",
+              "ko": "에너지 L2",
+              "ar": "الطاقة L2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.l2_changed"
+      },
+      {
+        "title": {
+          "en": "Energy L3 changed",
+          "nl": "Energie L3 is gewijzigd",
+          "da": "Energi L3 er ændret",
+          "de": "Energie L3 hat sich geändert",
+          "es": "Ha cambiado: Energía L3",
+          "fr": "A changé : Énergie L3",
+          "it": "Variazione: Energia L3",
+          "no": "Energi L3 er endret",
+          "sv": "Energi L3 har ändrats",
+          "pl": "Zmiana: Energia L3",
+          "ru": "Изменение: Энергия L3",
+          "ko": "에너지 L3 변경됨",
+          "ar": "تغيير: الطاقة L3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.l3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.l3",
+            "type": "number",
+            "title": {
+              "en": "Energy L3",
+              "nl": "Energie L3",
+              "da": "Energi L3",
+              "de": "Energie L3",
+              "es": "Energía L3",
+              "fr": "Énergie L3",
+              "it": "Energia L3",
+              "no": "Energi L3",
+              "sv": "Energi L3",
+              "pl": "Energia L3",
+              "ru": "Энергия L3",
+              "ko": "에너지 L3",
+              "ar": "الطاقة L3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.l3_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 1 changed",
+          "nl": "Energie tarief 1 is gewijzigd",
+          "da": "Energi tarif 1 er ændret",
+          "de": "Energie Tarif 1 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 1",
+          "fr": "A changé : Énergie tarif 1",
+          "it": "Variazione: Energia tariffa 1",
+          "no": "Energi tariff 1 er endret",
+          "sv": "Energi tariff 1 har ändrats",
+          "pl": "Zmiana: Energia taryfa 1",
+          "ru": "Изменение: Энергия тариф 1",
+          "ko": "에너지 요금제 1 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 1"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier1"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier1",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 1",
+              "nl": "Energie tarief 1",
+              "da": "Energi tarif 1",
+              "de": "Energie Tarif 1",
+              "es": "Energía tarifa 1",
+              "fr": "Énergie tarif 1",
+              "it": "Energia tariffa 1",
+              "no": "Energi tariff 1",
+              "sv": "Energi tariff 1",
+              "pl": "Energia taryfa 1",
+              "ru": "Энергия тариф 1",
+              "ko": "에너지 요금제 1",
+              "ar": "الطاقة التعريفة 1"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier1_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 10 changed",
+          "nl": "Energie tarief 10 is gewijzigd",
+          "da": "Energi tarif 10 er ændret",
+          "de": "Energie Tarif 10 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 10",
+          "fr": "A changé : Énergie tarif 10",
+          "it": "Variazione: Energia tariffa 10",
+          "no": "Energi tariff 10 er endret",
+          "sv": "Energi tariff 10 har ändrats",
+          "pl": "Zmiana: Energia taryfa 10",
+          "ru": "Изменение: Энергия тариф 10",
+          "ko": "에너지 요금제 10 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 10"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier10"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier10",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 10",
+              "nl": "Energie tarief 10",
+              "da": "Energi tarif 10",
+              "de": "Energie Tarif 10",
+              "es": "Energía tarifa 10",
+              "fr": "Énergie tarif 10",
+              "it": "Energia tariffa 10",
+              "no": "Energi tariff 10",
+              "sv": "Energi tariff 10",
+              "pl": "Energia taryfa 10",
+              "ru": "Энергия тариф 10",
+              "ko": "에너지 요금제 10",
+              "ar": "الطاقة التعريفة 10"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier10_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 2 changed",
+          "nl": "Energie tarief 2 is gewijzigd",
+          "da": "Energi tarif 2 er ændret",
+          "de": "Energie Tarif 2 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 2",
+          "fr": "A changé : Énergie tarif 2",
+          "it": "Variazione: Energia tariffa 2",
+          "no": "Energi tariff 2 er endret",
+          "sv": "Energi tariff 2 har ändrats",
+          "pl": "Zmiana: Energia taryfa 2",
+          "ru": "Изменение: Энергия тариф 2",
+          "ko": "에너지 요금제 2 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 2"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier2"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier2",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 2",
+              "nl": "Energie tarief 2",
+              "da": "Energi tarif 2",
+              "de": "Energie Tarif 2",
+              "es": "Energía tarifa 2",
+              "fr": "Énergie tarif 2",
+              "it": "Energia tariffa 2",
+              "no": "Energi tariff 2",
+              "sv": "Energi tariff 2",
+              "pl": "Energia taryfa 2",
+              "ru": "Энергия тариф 2",
+              "ko": "에너지 요금제 2",
+              "ar": "الطاقة التعريفة 2"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier2_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 3 changed",
+          "nl": "Energie tarief 3 is gewijzigd",
+          "da": "Energi tarif 3 er ændret",
+          "de": "Energie Tarif 3 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 3",
+          "fr": "A changé : Énergie tarif 3",
+          "it": "Variazione: Energia tariffa 3",
+          "no": "Energi tariff 3 er endret",
+          "sv": "Energi tariff 3 har ändrats",
+          "pl": "Zmiana: Energia taryfa 3",
+          "ru": "Изменение: Энергия тариф 3",
+          "ko": "에너지 요금제 3 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 3"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier3"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier3",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 3",
+              "nl": "Energie tarief 3",
+              "da": "Energi tarif 3",
+              "de": "Energie Tarif 3",
+              "es": "Energía tarifa 3",
+              "fr": "Énergie tarif 3",
+              "it": "Energia tariffa 3",
+              "no": "Energi tariff 3",
+              "sv": "Energi tariff 3",
+              "pl": "Energia taryfa 3",
+              "ru": "Энергия тариф 3",
+              "ko": "에너지 요금제 3",
+              "ar": "الطاقة التعريفة 3"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier3_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 4 changed",
+          "nl": "Energie tarief 4 is gewijzigd",
+          "da": "Energi tarif 4 er ændret",
+          "de": "Energie Tarif 4 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 4",
+          "fr": "A changé : Énergie tarif 4",
+          "it": "Variazione: Energia tariffa 4",
+          "no": "Energi tariff 4 er endret",
+          "sv": "Energi tariff 4 har ändrats",
+          "pl": "Zmiana: Energia taryfa 4",
+          "ru": "Изменение: Энергия тариф 4",
+          "ko": "에너지 요금제 4 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 4"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier4"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier4",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 4",
+              "nl": "Energie tarief 4",
+              "da": "Energi tarif 4",
+              "de": "Energie Tarif 4",
+              "es": "Energía tarifa 4",
+              "fr": "Énergie tarif 4",
+              "it": "Energia tariffa 4",
+              "no": "Energi tariff 4",
+              "sv": "Energi tariff 4",
+              "pl": "Energia taryfa 4",
+              "ru": "Энергия тариф 4",
+              "ko": "에너지 요금제 4",
+              "ar": "الطاقة التعريفة 4"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier4_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 5 changed",
+          "nl": "Energie tarief 5 is gewijzigd",
+          "da": "Energi tarif 5 er ændret",
+          "de": "Energie Tarif 5 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 5",
+          "fr": "A changé : Énergie tarif 5",
+          "it": "Variazione: Energia tariffa 5",
+          "no": "Energi tariff 5 er endret",
+          "sv": "Energi tariff 5 har ändrats",
+          "pl": "Zmiana: Energia taryfa 5",
+          "ru": "Изменение: Энергия тариф 5",
+          "ko": "에너지 요금제 5 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 5"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier5"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier5",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 5",
+              "nl": "Energie tarief 5",
+              "da": "Energi tarif 5",
+              "de": "Energie Tarif 5",
+              "es": "Energía tarifa 5",
+              "fr": "Énergie tarif 5",
+              "it": "Energia tariffa 5",
+              "no": "Energi tariff 5",
+              "sv": "Energi tariff 5",
+              "pl": "Energia taryfa 5",
+              "ru": "Энергия тариф 5",
+              "ko": "에너지 요금제 5",
+              "ar": "الطاقة التعريفة 5"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier5_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 6 changed",
+          "nl": "Energie tarief 6 is gewijzigd",
+          "da": "Energi tarif 6 er ændret",
+          "de": "Energie Tarif 6 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 6",
+          "fr": "A changé : Énergie tarif 6",
+          "it": "Variazione: Energia tariffa 6",
+          "no": "Energi tariff 6 er endret",
+          "sv": "Energi tariff 6 har ändrats",
+          "pl": "Zmiana: Energia taryfa 6",
+          "ru": "Изменение: Энергия тариф 6",
+          "ko": "에너지 요금제 6 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 6"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier6"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier6",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 6",
+              "nl": "Energie tarief 6",
+              "da": "Energi tarif 6",
+              "de": "Energie Tarif 6",
+              "es": "Energía tarifa 6",
+              "fr": "Énergie tarif 6",
+              "it": "Energia tariffa 6",
+              "no": "Energi tariff 6",
+              "sv": "Energi tariff 6",
+              "pl": "Energia taryfa 6",
+              "ru": "Энергия тариф 6",
+              "ko": "에너지 요금제 6",
+              "ar": "الطاقة التعريفة 6"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier6_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 7 changed",
+          "nl": "Energie tarief 7 is gewijzigd",
+          "da": "Energi tarif 7 er ændret",
+          "de": "Energie Tarif 7 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 7",
+          "fr": "A changé : Énergie tarif 7",
+          "it": "Variazione: Energia tariffa 7",
+          "no": "Energi tariff 7 er endret",
+          "sv": "Energi tariff 7 har ändrats",
+          "pl": "Zmiana: Energia taryfa 7",
+          "ru": "Изменение: Энергия тариф 7",
+          "ko": "에너지 요금제 7 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 7"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier7"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier7",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 7",
+              "nl": "Energie tarief 7",
+              "da": "Energi tarif 7",
+              "de": "Energie Tarif 7",
+              "es": "Energía tarifa 7",
+              "fr": "Énergie tarif 7",
+              "it": "Energia tariffa 7",
+              "no": "Energi tariff 7",
+              "sv": "Energi tariff 7",
+              "pl": "Energia taryfa 7",
+              "ru": "Энергия тариф 7",
+              "ko": "에너지 요금제 7",
+              "ar": "الطاقة التعريفة 7"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier7_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 8 changed",
+          "nl": "Energie tarief 8 is gewijzigd",
+          "da": "Energi tarif 8 er ændret",
+          "de": "Energie Tarif 8 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 8",
+          "fr": "A changé : Énergie tarif 8",
+          "it": "Variazione: Energia tariffa 8",
+          "no": "Energi tariff 8 er endret",
+          "sv": "Energi tariff 8 har ändrats",
+          "pl": "Zmiana: Energia taryfa 8",
+          "ru": "Изменение: Энергия тариф 8",
+          "ko": "에너지 요금제 8 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 8"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier8"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier8",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 8",
+              "nl": "Energie tarief 8",
+              "da": "Energi tarif 8",
+              "de": "Energie Tarif 8",
+              "es": "Energía tarifa 8",
+              "fr": "Énergie tarif 8",
+              "it": "Energia tariffa 8",
+              "no": "Energi tariff 8",
+              "sv": "Energi tariff 8",
+              "pl": "Energia taryfa 8",
+              "ru": "Энергия тариф 8",
+              "ko": "에너지 요금제 8",
+              "ar": "الطاقة التعريفة 8"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier8_changed"
+      },
+      {
+        "title": {
+          "en": "Energy tariff 9 changed",
+          "nl": "Energie tarief 9 is gewijzigd",
+          "da": "Energi tarif 9 er ændret",
+          "de": "Energie Tarif 9 hat sich geändert",
+          "es": "Ha cambiado: Energía tarifa 9",
+          "fr": "A changé : Énergie tarif 9",
+          "it": "Variazione: Energia tariffa 9",
+          "no": "Energi tariff 9 er endret",
+          "sv": "Energi tariff 9 har ändrats",
+          "pl": "Zmiana: Energia taryfa 9",
+          "ru": "Изменение: Энергия тариф 9",
+          "ko": "에너지 요금제 9 변경됨",
+          "ar": "تغيير: الطاقة التعريفة 9"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_power.tier9"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_power.tier9",
+            "type": "number",
+            "title": {
+              "en": "Energy tariff 9",
+              "nl": "Energie tarief 9",
+              "da": "Energi tarif 9",
+              "de": "Energie Tarif 9",
+              "es": "Energía tarifa 9",
+              "fr": "Énergie tarif 9",
+              "it": "Energia tariffa 9",
+              "no": "Energi tariff 9",
+              "sv": "Energi tariff 9",
+              "pl": "Energia taryfa 9",
+              "ru": "Энергия тариф 9",
+              "ko": "에너지 요금제 9",
+              "ar": "الطاقة التعريفة 9"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_power.tier9_changed"
       },
       {
         "title": {
@@ -18826,6 +22594,45 @@
       "setable": false,
       "icon": "./assets/last_seen.svg"
     },
+    "measure_apparent_power": {
+      "type": "number",
+      "title": {
+        "en": "Apparent power",
+        "nl": "Schijnbaar vermogen",
+        "da": "Tilsyneladende effekt",
+        "de": "Scheinleistung",
+        "es": "Potencia aparente",
+        "fr": "Puissance apparente",
+        "it": "Potenza apparente",
+        "no": "Tilsynelatende effekt",
+        "sv": "Skenbar effekt",
+        "pl": "Moc pozorna",
+        "ru": "Полная мощность",
+        "ko": "피상 전력",
+        "ar": "القدرة الظاهرية"
+      },
+      "units": {
+        "en": "VA",
+        "nl": "VA",
+        "da": "VA",
+        "de": "VA",
+        "es": "VA",
+        "fr": "VA",
+        "it": "VA",
+        "no": "VA",
+        "sv": "VA",
+        "pl": "VA",
+        "ru": "VA",
+        "ko": "VA",
+        "ar": "VA"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/measure_apparent_power.svg"
+    },
     "measure_heating_demand": {
       "type": "number",
       "title": {
@@ -18892,6 +22699,30 @@
       "insights": true,
       "icon": "./assets/link_quality.svg"
     },
+    "measure_power_factor": {
+      "type": "number",
+      "title": {
+        "en": "Power factor",
+        "nl": "Arbeidsfactor",
+        "da": "Effektfaktor",
+        "de": "Leistungsfaktor",
+        "es": "Factor de potencia",
+        "fr": "Facteur de puissance",
+        "it": "Fattore di potenza",
+        "no": "Effektfaktor",
+        "sv": "Effektfaktor",
+        "pl": "Współczynnik mocy",
+        "ru": "Коэффициент мощности",
+        "ko": "역률",
+        "ar": "معامل القدرة"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/measure_power_factor.svg"
+    },
     "measure_voltage_mv": {
       "type": "number",
       "title": {
@@ -18932,6 +22763,45 @@
       "setable": false,
       "insights": true,
       "icon": "./assets/measure_voltage_mv.svg"
+    },
+    "measure_vpd": {
+      "type": "number",
+      "title": {
+        "en": "Vapour pressure deficit",
+        "nl": "Dampdrukdeficit",
+        "da": "Damptryksunderskud",
+        "de": "Dampfdruckdefizit",
+        "es": "Déficit de presión de vapor",
+        "fr": "Déficit de pression de vapeur",
+        "it": "Deficit di pressione di vapore",
+        "no": "Damptrykksunderskudd",
+        "sv": "Ångtrycksunderskott",
+        "pl": "Deficyt prężności pary",
+        "ru": "Дефицит давления пара",
+        "ko": "증기압 차",
+        "ar": "عجز ضغط البخار"
+      },
+      "units": {
+        "en": "kPa",
+        "nl": "kPa",
+        "da": "kPa",
+        "de": "kPa",
+        "es": "kPa",
+        "fr": "kPa",
+        "it": "kPa",
+        "no": "kPa",
+        "sv": "kPa",
+        "pl": "kPa",
+        "ru": "kPa",
+        "ko": "kPa",
+        "ar": "kPa"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/measure_vpd.svg"
     },
     "meter_angle_x": {
       "type": "number",

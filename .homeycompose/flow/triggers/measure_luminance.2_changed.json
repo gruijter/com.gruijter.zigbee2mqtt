@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Illuminance 2 changed",
+    "nl": "Lichtsterkte 2 is gewijzigd",
+    "da": "Lysstyrke 2 er ændret",
+    "de": "Beleuchtungsstärke 2 hat sich geändert",
+    "es": "Ha cambiado: Iluminancia 2",
+    "fr": "A changé : Éclairement 2",
+    "it": "Variazione: Illuminamento 2",
+    "no": "Lysstyrke 2 er endret",
+    "sv": "Belysning 2 har ändrats",
+    "pl": "Zmiana: Natężenie światła 2",
+    "ru": "Изменение: Освещённость 2",
+    "ko": "조도 2 변경됨",
+    "ar": "تغيير: شدة الإضاءة 2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_luminance.2"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_luminance.2",
+      "type": "number",
+      "title": {
+        "en": "Illuminance 2",
+        "nl": "Lichtsterkte 2",
+        "da": "Lysstyrke 2",
+        "de": "Beleuchtungsstärke 2",
+        "es": "Iluminancia 2",
+        "fr": "Éclairement 2",
+        "it": "Illuminamento 2",
+        "no": "Lysstyrke 2",
+        "sv": "Belysning 2",
+        "pl": "Natężenie światła 2",
+        "ru": "Освещённость 2",
+        "ko": "조도 2",
+        "ar": "شدة الإضاءة 2"
+      },
+      "example": 1
+    }
+  ]
+}

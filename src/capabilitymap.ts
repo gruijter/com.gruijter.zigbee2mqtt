@@ -396,6 +396,121 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
   mode: (expose) => (expose.access & 2 ? ['mode', (v) => v, (v) => ({ mode: v })] : null), // e.g. airco [heat, cool, auto, dry, fan_only]
   programming_operation_mode: (expose) => (expose.access & 2
     ? ['programming_operation_mode', (v) => v, (v) => ({ programming_operation_mode: v })] : null), // [setpoint, schedule, eco]
+  // Energy meters such as the LiXee ZLinky (#81)
+  current_summ_delivered: ['meter_power', (v) => Number(v)],
+  current_summ_received: ['meter_power.exported', (v) => Number(v)],
+  current_tier1_summ_delivered: ['meter_power.tier1', (v) => Number(v)],
+  current_tier2_summ_delivered: ['meter_power.tier2', (v) => Number(v)],
+  current_tier3_summ_delivered: ['meter_power.tier3', (v) => Number(v)],
+  current_tier4_summ_delivered: ['meter_power.tier4', (v) => Number(v)],
+  current_tier5_summ_delivered: ['meter_power.tier5', (v) => Number(v)],
+  current_tier6_summ_delivered: ['meter_power.tier6', (v) => Number(v)],
+  current_tier7_summ_delivered: ['meter_power.tier7', (v) => Number(v)],
+  current_tier8_summ_delivered: ['meter_power.tier8', (v) => Number(v)],
+  current_tier9_summ_delivered: ['meter_power.tier9', (v) => Number(v)],
+  current_tier10_summ_delivered: ['meter_power.tier10', (v) => Number(v)],
+  active_power: ['measure_power', (v) => Number(v)],
+  active_power_ph_b: ['measure_power.b', (v) => Number(v)],
+  active_power_ph_c: ['measure_power.c', (v) => Number(v)],
+  rms_voltage: ['measure_voltage', (v) => Number(v)],
+  rms_voltage_ph_b: ['measure_voltage.b', (v) => Number(v)],
+  rms_voltage_ph_c: ['measure_voltage.c', (v) => Number(v)],
+  rms_current: ['measure_current', (v) => Number(v)],
+  rms_current_ph_b: ['measure_current.b', (v) => Number(v)],
+  rms_current_ph_c: ['measure_current.c', (v) => Number(v)],
+  apparent_power: ['measure_apparent_power', (v) => Number(v)],
+  apparent_power_ph_b: ['measure_apparent_power.b', (v) => Number(v)],
+  apparent_power_ph_c: ['measure_apparent_power.c', (v) => Number(v)],
+  total_apparent_power: ['measure_apparent_power.total', (v) => Number(v)],
+  power_factor: ['measure_power_factor', (v) => Number(v)],
+  power_l1: ['measure_power.l1', (v) => Number(v)],
+  energy_l1: ['meter_power.l1', (v) => Number(v)],
+  voltage_l1: ['measure_voltage.l1', (v) => Number(v)],
+  current_l1: ['measure_current.l1', (v) => Number(v)],
+  power_l2: ['measure_power.l2', (v) => Number(v)],
+  energy_l2: ['meter_power.l2', (v) => Number(v)],
+  voltage_l2: ['measure_voltage.l2', (v) => Number(v)],
+  current_l2: ['measure_current.l2', (v) => Number(v)],
+  power_l3: ['measure_power.l3', (v) => Number(v)],
+  energy_l3: ['meter_power.l3', (v) => Number(v)],
+  voltage_l3: ['measure_voltage.l3', (v) => Number(v)],
+  current_l3: ['measure_current.l3', (v) => Number(v)],
+  temperature_l1: ['measure_temperature.l1', (v) => Number(v)],
+  temperature_l2: ['measure_temperature.l2', (v) => Number(v)],
+  temperature_l3: ['measure_temperature.l3', (v) => Number(v)],
+  temperature_l4: ['measure_temperature.l4', (v) => Number(v)],
+  temperature_l5: ['measure_temperature.l5', (v) => Number(v)],
+  temperature_l6: ['measure_temperature.l6', (v) => Number(v)],
+  temperature_l7: ['measure_temperature.l7', (v) => Number(v)],
+  temperature_l8: ['measure_temperature.l8', (v) => Number(v)],
+  temperature_l9: ['measure_temperature.l9', (v) => Number(v)],
+  temperature_l10: ['measure_temperature.l10', (v) => Number(v)],
+  temperature_l11: ['measure_temperature.l11', (v) => Number(v)],
+  temperature_l12: ['measure_temperature.l12', (v) => Number(v)],
+  temperature_l13: ['measure_temperature.l13', (v) => Number(v)],
+  temperature_l14: ['measure_temperature.l14', (v) => Number(v)],
+  temperature_l15: ['measure_temperature.l15', (v) => Number(v)],
+  local_temperature_l1: ['measure_temperature.l1', (v) => Number(v)],
+  local_temperature_l2: ['measure_temperature.l2', (v) => Number(v)],
+  local_temperature_l3: ['measure_temperature.l3', (v) => Number(v)],
+  local_temperature_l4: ['measure_temperature.l4', (v) => Number(v)],
+  local_temperature_l5: ['measure_temperature.l5', (v) => Number(v)],
+  local_temperature_l6: ['measure_temperature.l6', (v) => Number(v)],
+  local_temperature_l7: ['measure_temperature.l7', (v) => Number(v)],
+  local_temperature_l8: ['measure_temperature.l8', (v) => Number(v)],
+  local_temperature_l9: ['measure_temperature.l9', (v) => Number(v)],
+  local_temperature_l10: ['measure_temperature.l10', (v) => Number(v)],
+  local_temperature_l11: ['measure_temperature.l11', (v) => Number(v)],
+  local_temperature_l12: ['measure_temperature.l12', (v) => Number(v)],
+  local_temperature_l13: ['measure_temperature.l13', (v) => Number(v)],
+  local_temperature_l14: ['measure_temperature.l14', (v) => Number(v)],
+  local_temperature_l15: ['measure_temperature.l15', (v) => Number(v)],
+  humidity_0: ['measure_humidity.0', (v) => Number(v)],
+  humidity_1: ['measure_humidity.1', (v) => Number(v)],
+  humidity_2: ['measure_humidity.2', (v) => Number(v)],
+  humidity_3: ['measure_humidity.3', (v) => Number(v)],
+  humidity_4: ['measure_humidity.4', (v) => Number(v)],
+  humidity_5: ['measure_humidity.5', (v) => Number(v)],
+  humidity_6: ['measure_humidity.6', (v) => Number(v)],
+  humidity_7: ['measure_humidity.7', (v) => Number(v)],
+  humidity_8: ['measure_humidity.8', (v) => Number(v)],
+  humidity_9: ['measure_humidity.9', (v) => Number(v)],
+  humidity_10: ['measure_humidity.10', (v) => Number(v)],
+  humidity_11: ['measure_humidity.11', (v) => Number(v)],
+  humidity_12: ['measure_humidity.12', (v) => Number(v)],
+  humidity_13: ['measure_humidity.13', (v) => Number(v)],
+  humidity_14: ['measure_humidity.14', (v) => Number(v)],
+  humidity_15: ['measure_humidity.15', (v) => Number(v)],
+  humidity_l1: ['measure_humidity.l1', (v) => Number(v)],
+  humidity_l2: ['measure_humidity.l2', (v) => Number(v)],
+  humidity_l3: ['measure_humidity.l3', (v) => Number(v)],
+  humidity_l4: ['measure_humidity.l4', (v) => Number(v)],
+  humidity_l5: ['measure_humidity.l5', (v) => Number(v)],
+  humidity_l6: ['measure_humidity.l6', (v) => Number(v)],
+  illuminance_2: ['measure_luminance.2', (v) => Number(v)],
+  illuminance_3: ['measure_luminance.3', (v) => Number(v)],
+  illuminance_l1: ['measure_luminance.l1', (v) => Number(v)],
+  pressure_1: ['measure_pressure.1', (v) => Number(v)],
+  pressure_2: ['measure_pressure.2', (v) => Number(v)],
+  pressure_l1: ['measure_pressure.l1', (v) => Number(v)],
+  occupancy_1: binaryEntry('alarm_occupancy.area1', false),
+  occupancy_2: binaryEntry('alarm_occupancy.area2', false),
+  occupancy_3: binaryEntry('alarm_occupancy.area3', false),
+  occupancy_4: binaryEntry('alarm_occupancy.area4', false),
+  occupancy_5: binaryEntry('alarm_occupancy.area5', false),
+  occupancy_6: binaryEntry('alarm_occupancy.area6', false),
+  occupancy_7: binaryEntry('alarm_occupancy.area7', false),
+  occupancy_8: binaryEntry('alarm_occupancy.area8', false),
+  occupancy_9: binaryEntry('alarm_occupancy.area9', false),
+  occupancy_10: binaryEntry('alarm_occupancy.area10', false),
+  dew_point: ['measure_temperature.dew_point', (v) => Number(v)],
+  pm1: ['measure_pm1', (v) => Number(v)],
+  noise: (exp) => (exp.type === 'numeric' ? ['measure_noise', (v) => Number(v)] : null),
+  // Homey's air quality capabilities are in µg/m³, the unit shown follows Z2M
+  formaldehyde: ['measure_ch2o', (v) => Number(v)],
+  ozone: ['measure_o3', (v) => Number(v)],
+  nox_index: ['measure_nox', (v) => Number(v)],
+  vpd: ['measure_vpd', (v) => Number(v)],
 };
 
 // Z2M marks settings with category 'config'. Those are set in the Zigbee2MQTT frontend and get no
@@ -526,6 +641,35 @@ function getDeviceModel(device: Z2MDevice): string {
   return '';
 }
 
+// Homey's energy capabilities have a fixed unit. A Z2M value in another unit is converted to it.
+interface StandardUnit {
+  unit: string;
+  scales: { [unit: string]: number };
+}
+
+const standardUnits: { [capability: string]: StandardUnit } = {
+  meter_power: { unit: 'kWh', scales: { Wh: 0.001, kWh: 1, MWh: 1000 } },
+  measure_power: {
+    unit: 'W',
+    scales: {
+      mW: 0.001, mWt: 0.001, W: 1, kW: 1000,
+    },
+  },
+  measure_current: { unit: 'A', scales: { mA: 0.001, A: 1 } },
+  measure_voltage: { unit: 'V', scales: { mV: 0.001, V: 1, kV: 1000 } },
+  measure_apparent_power: { unit: 'VA', scales: { VA: 1, kVA: 1000 } },
+};
+
+/**
+ * The Homey unit of a capability with a fixed unit, and the factor from the Z2M unit to it.
+ * Undefined when the capability has no fixed unit or the Z2M unit is unknown.
+ */
+export function standardUnit(capability: string, z2mUnit?: string): { unit: string, scale: number } | undefined {
+  const standard = standardUnits[capability.split('.')[0]];
+  const scale = z2mUnit ? standard?.scales[z2mUnit] : undefined;
+  return standard && scale !== undefined ? { unit: standard.unit, scale } : undefined;
+}
+
 function resolveCapabilityEntry(
   entry: CapabilityMapEntry,
   expose: zigbeeHerdsmanConverter.Expose,
@@ -537,11 +681,14 @@ function resolveCapabilityEntry(
   if (Array.isArray(tuple)) {
     // Normalize single-cap tuple to multi-cap format
     const [cap, z2mToHomey, homeyToZ2m] = tuple as SingleCapabilityMap;
+    const scale = standardUnit(cap, (expose as zigbeeHerdsmanConverter.Numeric).unit)?.scale ?? 1;
     return {
       caps: [cap],
       z2mToHomey: (z2mVal, z2mState, device) => {
         const result = z2mToHomey(z2mVal, z2mState, device);
         if (result === null) return null;
+        // toPrecision drops the float noise of the conversion, e.g. 1234 Wh to 1.234 kWh
+        if (scale !== 1 && typeof result === 'number') return { [cap]: Number((result * scale).toPrecision(12)) };
         return { [cap]: result };
       },
       homeyToZ2m: homeyToZ2m ? (vals, getCapValue) => homeyToZ2m(vals[cap], getCapValue) : undefined,

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L15 changed",
+    "nl": "Temperatuur L15 is gewijzigd",
+    "da": "Temperatur L15 er ændret",
+    "de": "Temperatur L15 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L15",
+    "fr": "A changé : Température L15",
+    "it": "Variazione: Temperatura L15",
+    "no": "Temperatur L15 er endret",
+    "sv": "Temperatur L15 har ändrats",
+    "pl": "Zmiana: Temperatura L15",
+    "ru": "Изменение: Температура L15",
+    "ko": "온도 L15 변경됨",
+    "ar": "تغيير: درجة الحرارة L15"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l15"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l15",
+      "type": "number",
+      "title": {
+        "en": "Temperature L15",
+        "nl": "Temperatuur L15",
+        "da": "Temperatur L15",
+        "de": "Temperatur L15",
+        "es": "Temperatura L15",
+        "fr": "Température L15",
+        "it": "Temperatura L15",
+        "no": "Temperatur L15",
+        "sv": "Temperatur L15",
+        "pl": "Temperatura L15",
+        "ru": "Температура L15",
+        "ko": "온도 L15",
+        "ar": "درجة الحرارة L15"
+      },
+      "example": 1
+    }
+  ]
+}

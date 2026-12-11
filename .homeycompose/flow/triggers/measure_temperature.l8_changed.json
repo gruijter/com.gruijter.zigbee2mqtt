@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L8 changed",
+    "nl": "Temperatuur L8 is gewijzigd",
+    "da": "Temperatur L8 er ændret",
+    "de": "Temperatur L8 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L8",
+    "fr": "A changé : Température L8",
+    "it": "Variazione: Temperatura L8",
+    "no": "Temperatur L8 er endret",
+    "sv": "Temperatur L8 har ändrats",
+    "pl": "Zmiana: Temperatura L8",
+    "ru": "Изменение: Температура L8",
+    "ko": "온도 L8 변경됨",
+    "ar": "تغيير: درجة الحرارة L8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l8"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l8",
+      "type": "number",
+      "title": {
+        "en": "Temperature L8",
+        "nl": "Temperatuur L8",
+        "da": "Temperatur L8",
+        "de": "Temperatur L8",
+        "es": "Temperatura L8",
+        "fr": "Température L8",
+        "it": "Temperatura L8",
+        "no": "Temperatur L8",
+        "sv": "Temperatur L8",
+        "pl": "Temperatura L8",
+        "ru": "Температура L8",
+        "ko": "온도 L8",
+        "ar": "درجة الحرارة L8"
+      },
+      "example": 1
+    }
+  ]
+}

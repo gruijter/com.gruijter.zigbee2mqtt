@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Illuminance L1 changed",
+    "nl": "Lichtsterkte L1 is gewijzigd",
+    "da": "Lysstyrke L1 er ændret",
+    "de": "Beleuchtungsstärke L1 hat sich geändert",
+    "es": "Ha cambiado: Iluminancia L1",
+    "fr": "A changé : Éclairement L1",
+    "it": "Variazione: Illuminamento L1",
+    "no": "Lysstyrke L1 er endret",
+    "sv": "Belysning L1 har ändrats",
+    "pl": "Zmiana: Natężenie światła L1",
+    "ru": "Изменение: Освещённость L1",
+    "ko": "조도 L1 변경됨",
+    "ar": "تغيير: شدة الإضاءة L1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_luminance.l1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_luminance.l1",
+      "type": "number",
+      "title": {
+        "en": "Illuminance L1",
+        "nl": "Lichtsterkte L1",
+        "da": "Lysstyrke L1",
+        "de": "Beleuchtungsstärke L1",
+        "es": "Iluminancia L1",
+        "fr": "Éclairement L1",
+        "it": "Illuminamento L1",
+        "no": "Lysstyrke L1",
+        "sv": "Belysning L1",
+        "pl": "Natężenie światła L1",
+        "ru": "Освещённость L1",
+        "ko": "조도 L1",
+        "ar": "شدة الإضاءة L1"
+      },
+      "example": 1
+    }
+  ]
+}

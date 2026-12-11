@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 8 Occupancy Detected",
+    "nl": "Gebied 8 Bezetting Gedetecteerd",
+    "da": "Område 8 belægning opdaget",
+    "de": "Bereich 8 Belegung erkannt",
+    "es": "Ocupación en área 8 detectada",
+    "fr": "Occupation de la zone 8 détectée",
+    "it": "Occupazione Area 8 rilevata",
+    "no": "Område 8 belegg oppdaget",
+    "sv": "Område 8 närvaro upptäckt",
+    "pl": "Wykryto obecność w strefie 8",
+    "ru": "Зона 8: обнаружено присутствие",
+    "ko": "구역 8 점유 감지됨",
+    "ar": "تم اكتشاف إشغال المنطقة 8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area8"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 8 changed",
+    "nl": "Energie tarief 8 is gewijzigd",
+    "da": "Energi tarif 8 er ændret",
+    "de": "Energie Tarif 8 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 8",
+    "fr": "A changé : Énergie tarif 8",
+    "it": "Variazione: Energia tariffa 8",
+    "no": "Energi tariff 8 er endret",
+    "sv": "Energi tariff 8 har ändrats",
+    "pl": "Zmiana: Energia taryfa 8",
+    "ru": "Изменение: Энергия тариф 8",
+    "ko": "에너지 요금제 8 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier8"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier8",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 8",
+        "nl": "Energie tarief 8",
+        "da": "Energi tarif 8",
+        "de": "Energie Tarif 8",
+        "es": "Energía tarifa 8",
+        "fr": "Énergie tarif 8",
+        "it": "Energia tariffa 8",
+        "no": "Energi tariff 8",
+        "sv": "Energi tariff 8",
+        "pl": "Energia taryfa 8",
+        "ru": "Энергия тариф 8",
+        "ko": "에너지 요금제 8",
+        "ar": "الطاقة التعريفة 8"
+      },
+      "example": 1
+    }
+  ]
+}

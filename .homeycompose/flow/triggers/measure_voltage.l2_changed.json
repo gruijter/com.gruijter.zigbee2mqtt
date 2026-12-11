@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Voltage L2 changed",
+    "nl": "Spanning L2 is gewijzigd",
+    "da": "Spænding L2 er ændret",
+    "de": "Spannung L2 hat sich geändert",
+    "es": "Ha cambiado: Tensión L2",
+    "fr": "A changé : Tension L2",
+    "it": "Variazione: Tensione L2",
+    "no": "Spenning L2 er endret",
+    "sv": "Spänning L2 har ändrats",
+    "pl": "Zmiana: Napięcie L2",
+    "ru": "Изменение: Напряжение L2",
+    "ko": "전압 L2 변경됨",
+    "ar": "تغيير: الجهد L2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_voltage.l2"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_voltage.l2",
+      "type": "number",
+      "title": {
+        "en": "Voltage L2",
+        "nl": "Spanning L2",
+        "da": "Spænding L2",
+        "de": "Spannung L2",
+        "es": "Tensión L2",
+        "fr": "Tension L2",
+        "it": "Tensione L2",
+        "no": "Spenning L2",
+        "sv": "Spänning L2",
+        "pl": "Napięcie L2",
+        "ru": "Напряжение L2",
+        "ko": "전압 L2",
+        "ar": "الجهد L2"
+      },
+      "example": 1
+    }
+  ]
+}

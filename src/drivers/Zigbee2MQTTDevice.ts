@@ -26,7 +26,7 @@ import Homey from 'homey';
 import crypto from 'crypto';
 import {
   mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature, mapClassAndIcon,
-  flowEnums, isGenericMapping, FlowEnum, isExposed, deviceEnumValues, EnumValue,
+  flowEnums, isGenericMapping, FlowEnum, isExposed, deviceEnumValues, EnumValue, standardUnit,
 } from '../capabilitymap';
 import legacyClassAndIcon from '../legacyclass';
 import {
@@ -343,7 +343,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       const capOptions: CapabilityOptions = {};
 
       if (expose.type === 'numeric' && expose.unit) {
-        capOptions.units = { en: expose.unit };
+        capOptions.units = { en: standardUnit(homeyCapability, expose.unit)?.unit ?? expose.unit };
       }
       // Manually mapped switches have their titles in the manifest
       if (expose.name && (!homeyCapability.includes('onoff') || isGenericMapping(property, expose))) {

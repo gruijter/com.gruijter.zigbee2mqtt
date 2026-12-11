@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Power L1 changed",
+    "nl": "Vermogen L1 is gewijzigd",
+    "da": "Effekt L1 er ændret",
+    "de": "Leistung L1 hat sich geändert",
+    "es": "Ha cambiado: Potencia L1",
+    "fr": "A changé : Puissance L1",
+    "it": "Variazione: Potenza L1",
+    "no": "Effekt L1 er endret",
+    "sv": "Effekt L1 har ändrats",
+    "pl": "Zmiana: Moc L1",
+    "ru": "Изменение: Мощность L1",
+    "ko": "전력 L1 변경됨",
+    "ar": "تغيير: القدرة L1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_power.l1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_power.l1",
+      "type": "number",
+      "title": {
+        "en": "Power L1",
+        "nl": "Vermogen L1",
+        "da": "Effekt L1",
+        "de": "Leistung L1",
+        "es": "Potencia L1",
+        "fr": "Puissance L1",
+        "it": "Potenza L1",
+        "no": "Effekt L1",
+        "sv": "Effekt L1",
+        "pl": "Moc L1",
+        "ru": "Мощность L1",
+        "ko": "전력 L1",
+        "ar": "القدرة L1"
+      },
+      "example": 1
+    }
+  ]
+}

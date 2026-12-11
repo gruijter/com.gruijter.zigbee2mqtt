@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 9 changed",
+    "nl": "Luchtvochtigheid 9 is gewijzigd",
+    "da": "Luftfugtighed 9 er ændret",
+    "de": "Luftfeuchtigkeit 9 hat sich geändert",
+    "es": "Ha cambiado: Humedad 9",
+    "fr": "A changé : Humidité 9",
+    "it": "Variazione: Umidità 9",
+    "no": "Luftfuktighet 9 er endret",
+    "sv": "Luftfuktighet 9 har ändrats",
+    "pl": "Zmiana: Wilgotność 9",
+    "ru": "Изменение: Влажность 9",
+    "ko": "습도 9 변경됨",
+    "ar": "تغيير: الرطوبة 9"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.9"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.9",
+      "type": "number",
+      "title": {
+        "en": "Humidity 9",
+        "nl": "Luchtvochtigheid 9",
+        "da": "Luftfugtighed 9",
+        "de": "Luftfeuchtigkeit 9",
+        "es": "Humedad 9",
+        "fr": "Humidité 9",
+        "it": "Umidità 9",
+        "no": "Luftfuktighet 9",
+        "sv": "Luftfuktighet 9",
+        "pl": "Wilgotność 9",
+        "ru": "Влажность 9",
+        "ko": "습도 9",
+        "ar": "الرطوبة 9"
+      },
+      "example": 1
+    }
+  ]
+}

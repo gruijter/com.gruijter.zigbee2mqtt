@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 1 changed",
+    "nl": "Luchtvochtigheid 1 is gewijzigd",
+    "da": "Luftfugtighed 1 er ændret",
+    "de": "Luftfeuchtigkeit 1 hat sich geändert",
+    "es": "Ha cambiado: Humedad 1",
+    "fr": "A changé : Humidité 1",
+    "it": "Variazione: Umidità 1",
+    "no": "Luftfuktighet 1 er endret",
+    "sv": "Luftfuktighet 1 har ändrats",
+    "pl": "Zmiana: Wilgotność 1",
+    "ru": "Изменение: Влажность 1",
+    "ko": "습도 1 변경됨",
+    "ar": "تغيير: الرطوبة 1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.1",
+      "type": "number",
+      "title": {
+        "en": "Humidity 1",
+        "nl": "Luchtvochtigheid 1",
+        "da": "Luftfugtighed 1",
+        "de": "Luftfeuchtigkeit 1",
+        "es": "Humedad 1",
+        "fr": "Humidité 1",
+        "it": "Umidità 1",
+        "no": "Luftfuktighet 1",
+        "sv": "Luftfuktighet 1",
+        "pl": "Wilgotność 1",
+        "ru": "Влажность 1",
+        "ko": "습도 1",
+        "ar": "الرطوبة 1"
+      },
+      "example": 1
+    }
+  ]
+}

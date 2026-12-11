@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Illuminance 3 changed",
+    "nl": "Lichtsterkte 3 is gewijzigd",
+    "da": "Lysstyrke 3 er ændret",
+    "de": "Beleuchtungsstärke 3 hat sich geändert",
+    "es": "Ha cambiado: Iluminancia 3",
+    "fr": "A changé : Éclairement 3",
+    "it": "Variazione: Illuminamento 3",
+    "no": "Lysstyrke 3 er endret",
+    "sv": "Belysning 3 har ändrats",
+    "pl": "Zmiana: Natężenie światła 3",
+    "ru": "Изменение: Освещённость 3",
+    "ko": "조도 3 변경됨",
+    "ar": "تغيير: شدة الإضاءة 3"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_luminance.3"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_luminance.3",
+      "type": "number",
+      "title": {
+        "en": "Illuminance 3",
+        "nl": "Lichtsterkte 3",
+        "da": "Lysstyrke 3",
+        "de": "Beleuchtungsstärke 3",
+        "es": "Iluminancia 3",
+        "fr": "Éclairement 3",
+        "it": "Illuminamento 3",
+        "no": "Lysstyrke 3",
+        "sv": "Belysning 3",
+        "pl": "Natężenie światła 3",
+        "ru": "Освещённость 3",
+        "ko": "조도 3",
+        "ar": "شدة الإضاءة 3"
+      },
+      "example": 1
+    }
+  ]
+}

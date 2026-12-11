@@ -1,0 +1,39 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Apparent power",
+    "nl": "Schijnbaar vermogen",
+    "da": "Tilsyneladende effekt",
+    "de": "Scheinleistung",
+    "es": "Potencia aparente",
+    "fr": "Puissance apparente",
+    "it": "Potenza apparente",
+    "no": "Tilsynelatende effekt",
+    "sv": "Skenbar effekt",
+    "pl": "Moc pozorna",
+    "ru": "Полная мощность",
+    "ko": "피상 전력",
+    "ar": "القدرة الظاهرية"
+  },
+  "units": {
+    "en": "VA",
+    "nl": "VA",
+    "da": "VA",
+    "de": "VA",
+    "es": "VA",
+    "fr": "VA",
+    "it": "VA",
+    "no": "VA",
+    "sv": "VA",
+    "pl": "VA",
+    "ru": "VA",
+    "ko": "VA",
+    "ar": "VA"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "./assets/measure_apparent_power.svg"
+}

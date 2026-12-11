@@ -346,3 +346,15 @@ test('every device-valued enum capability passes the Z2M value through unchanged
     assert.deepEqual(converters.homeyToZ2m({ [capability]: 'x_y' }, () => undefined), { [property]: 'x_y' }, property);
   }
 });
+
+test('energy values are converted to the unit of the Homey capability', () => {
+  const { standardUnit } = require('../.homeybuild/capabilitymap');
+  const toHomey = (property, unit, value) => getCapabilityConverters(property, numeric(property, { unit })).z2mToHomey(value);
+  assert.deepEqual(toHomey('current_summ_delivered', 'Wh', 1234567), { meter_power: 1234.567 });
+  assert.deepEqual(toHomey('current_summ_delivered', 'kWh', 12.3), { meter_power: 12.3 });
+  assert.deepEqual(toHomey('active_power', 'mWt', 1500), { measure_power: 1.5 });
+  assert.deepEqual(toHomey('current', 'mA', 250), { measure_current: 0.25 });
+  assert.deepEqual(toHomey('energy', undefined, 5), { meter_power: 5 });
+  assert.deepEqual(standardUnit('meter_power.tier1', 'Wh'), { unit: 'kWh', scale: 0.001 });
+  assert.equal(standardUnit('measure_temperature', '°C'), undefined);
+});

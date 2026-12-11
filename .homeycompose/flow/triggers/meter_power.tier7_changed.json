@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 7 changed",
+    "nl": "Energie tarief 7 is gewijzigd",
+    "da": "Energi tarif 7 er ændret",
+    "de": "Energie Tarif 7 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 7",
+    "fr": "A changé : Énergie tarif 7",
+    "it": "Variazione: Energia tariffa 7",
+    "no": "Energi tariff 7 er endret",
+    "sv": "Energi tariff 7 har ändrats",
+    "pl": "Zmiana: Energia taryfa 7",
+    "ru": "Изменение: Энергия тариф 7",
+    "ko": "에너지 요금제 7 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier7"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier7",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 7",
+        "nl": "Energie tarief 7",
+        "da": "Energi tarif 7",
+        "de": "Energie Tarif 7",
+        "es": "Energía tarifa 7",
+        "fr": "Énergie tarif 7",
+        "it": "Energia tariffa 7",
+        "no": "Energi tariff 7",
+        "sv": "Energi tariff 7",
+        "pl": "Energia taryfa 7",
+        "ru": "Энергия тариф 7",
+        "ko": "에너지 요금제 7",
+        "ar": "الطاقة التعريفة 7"
+      },
+      "example": 1
+    }
+  ]
+}

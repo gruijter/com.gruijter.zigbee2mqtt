@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Current L1 changed",
+    "nl": "Stroom L1 is gewijzigd",
+    "da": "Strøm L1 er ændret",
+    "de": "Strom L1 hat sich geändert",
+    "es": "Ha cambiado: Corriente L1",
+    "fr": "A changé : Courant L1",
+    "it": "Variazione: Corrente L1",
+    "no": "Strøm L1 er endret",
+    "sv": "Ström L1 har ändrats",
+    "pl": "Zmiana: Prąd L1",
+    "ru": "Изменение: Ток L1",
+    "ko": "전류 L1 변경됨",
+    "ar": "تغيير: التيار L1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_current.l1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_current.l1",
+      "type": "number",
+      "title": {
+        "en": "Current L1",
+        "nl": "Stroom L1",
+        "da": "Strøm L1",
+        "de": "Strom L1",
+        "es": "Corriente L1",
+        "fr": "Courant L1",
+        "it": "Corrente L1",
+        "no": "Strøm L1",
+        "sv": "Ström L1",
+        "pl": "Prąd L1",
+        "ru": "Ток L1",
+        "ko": "전류 L1",
+        "ar": "التيار L1"
+      },
+      "example": 1
+    }
+  ]
+}

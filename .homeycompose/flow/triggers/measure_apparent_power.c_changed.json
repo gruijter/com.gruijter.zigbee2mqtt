@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Apparent power phase C changed",
+    "nl": "Schijnbaar vermogen fase C is gewijzigd",
+    "da": "Tilsyneladende effekt fase C er ændret",
+    "de": "Scheinleistung Phase C hat sich geändert",
+    "es": "Ha cambiado: Potencia aparente fase C",
+    "fr": "A changé : Puissance apparente phase C",
+    "it": "Variazione: Potenza apparente fase C",
+    "no": "Tilsynelatende effekt fase C er endret",
+    "sv": "Skenbar effekt fas C har ändrats",
+    "pl": "Zmiana: Moc pozorna faza C",
+    "ru": "Изменение: Полная мощность фаза C",
+    "ko": "피상 전력 위상 C 변경됨",
+    "ar": "تغيير: القدرة الظاهرية الطور C"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_apparent_power.c"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_apparent_power.c",
+      "type": "number",
+      "title": {
+        "en": "Apparent power phase C",
+        "nl": "Schijnbaar vermogen fase C",
+        "da": "Tilsyneladende effekt fase C",
+        "de": "Scheinleistung Phase C",
+        "es": "Potencia aparente fase C",
+        "fr": "Puissance apparente phase C",
+        "it": "Potenza apparente fase C",
+        "no": "Tilsynelatende effekt fase C",
+        "sv": "Skenbar effekt fas C",
+        "pl": "Moc pozorna faza C",
+        "ru": "Полная мощность фаза C",
+        "ko": "피상 전력 위상 C",
+        "ar": "القدرة الظاهرية الطور C"
+      },
+      "example": 1
+    }
+  ]
+}

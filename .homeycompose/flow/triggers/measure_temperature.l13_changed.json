@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L13 changed",
+    "nl": "Temperatuur L13 is gewijzigd",
+    "da": "Temperatur L13 er ændret",
+    "de": "Temperatur L13 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L13",
+    "fr": "A changé : Température L13",
+    "it": "Variazione: Temperatura L13",
+    "no": "Temperatur L13 er endret",
+    "sv": "Temperatur L13 har ändrats",
+    "pl": "Zmiana: Temperatura L13",
+    "ru": "Изменение: Температура L13",
+    "ko": "온도 L13 변경됨",
+    "ar": "تغيير: درجة الحرارة L13"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l13"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l13",
+      "type": "number",
+      "title": {
+        "en": "Temperature L13",
+        "nl": "Temperatuur L13",
+        "da": "Temperatur L13",
+        "de": "Temperatur L13",
+        "es": "Temperatura L13",
+        "fr": "Température L13",
+        "it": "Temperatura L13",
+        "no": "Temperatur L13",
+        "sv": "Temperatur L13",
+        "pl": "Temperatura L13",
+        "ru": "Температура L13",
+        "ko": "온도 L13",
+        "ar": "درجة الحرارة L13"
+      },
+      "example": 1
+    }
+  ]
+}

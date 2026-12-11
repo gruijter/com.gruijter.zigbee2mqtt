@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 1 changed",
+    "nl": "Energie tarief 1 is gewijzigd",
+    "da": "Energi tarif 1 er ændret",
+    "de": "Energie Tarif 1 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 1",
+    "fr": "A changé : Énergie tarif 1",
+    "it": "Variazione: Energia tariffa 1",
+    "no": "Energi tariff 1 er endret",
+    "sv": "Energi tariff 1 har ändrats",
+    "pl": "Zmiana: Energia taryfa 1",
+    "ru": "Изменение: Энергия тариф 1",
+    "ko": "에너지 요금제 1 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 1"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier1"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier1",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 1",
+        "nl": "Energie tarief 1",
+        "da": "Energi tarif 1",
+        "de": "Energie Tarif 1",
+        "es": "Energía tarifa 1",
+        "fr": "Énergie tarif 1",
+        "it": "Energia tariffa 1",
+        "no": "Energi tariff 1",
+        "sv": "Energi tariff 1",
+        "pl": "Energia taryfa 1",
+        "ru": "Энергия тариф 1",
+        "ko": "에너지 요금제 1",
+        "ar": "الطاقة التعريفة 1"
+      },
+      "example": 1
+    }
+  ]
+}

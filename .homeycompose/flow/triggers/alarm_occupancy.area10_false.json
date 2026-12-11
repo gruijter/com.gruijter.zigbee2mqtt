@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 10 Occupancy Cleared",
+    "nl": "Gebied 10 Bezetting Vrij",
+    "da": "Område 10 belægning ryddet",
+    "de": "Bereich 10 Belegung geräumt",
+    "es": "Ocupación en área 10 despejada",
+    "fr": "Occupation de la zone 10 effacée",
+    "it": "Occupazione Area 10 libera",
+    "no": "Område 10 belegg ledig",
+    "sv": "Område 10 närvaro rensad",
+    "pl": "Strefa 10 pusta",
+    "ru": "Зона 10: присутствие не обнаружено",
+    "ko": "구역 10 점유 해제됨",
+    "ar": "تم إخلاء إشغال المنطقة 10"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area10"
+    }
+  ]
+}

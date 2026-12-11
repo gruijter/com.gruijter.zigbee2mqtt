@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 6 changed",
+    "nl": "Luchtvochtigheid 6 is gewijzigd",
+    "da": "Luftfugtighed 6 er ændret",
+    "de": "Luftfeuchtigkeit 6 hat sich geändert",
+    "es": "Ha cambiado: Humedad 6",
+    "fr": "A changé : Humidité 6",
+    "it": "Variazione: Umidità 6",
+    "no": "Luftfuktighet 6 er endret",
+    "sv": "Luftfuktighet 6 har ändrats",
+    "pl": "Zmiana: Wilgotność 6",
+    "ru": "Изменение: Влажность 6",
+    "ko": "습도 6 변경됨",
+    "ar": "تغيير: الرطوبة 6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.6"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.6",
+      "type": "number",
+      "title": {
+        "en": "Humidity 6",
+        "nl": "Luchtvochtigheid 6",
+        "da": "Luftfugtighed 6",
+        "de": "Luftfeuchtigkeit 6",
+        "es": "Humedad 6",
+        "fr": "Humidité 6",
+        "it": "Umidità 6",
+        "no": "Luftfuktighet 6",
+        "sv": "Luftfuktighet 6",
+        "pl": "Wilgotność 6",
+        "ru": "Влажность 6",
+        "ko": "습도 6",
+        "ar": "الرطوبة 6"
+      },
+      "example": 1
+    }
+  ]
+}

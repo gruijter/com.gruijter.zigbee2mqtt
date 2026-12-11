@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L12 changed",
+    "nl": "Temperatuur L12 is gewijzigd",
+    "da": "Temperatur L12 er ændret",
+    "de": "Temperatur L12 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L12",
+    "fr": "A changé : Température L12",
+    "it": "Variazione: Temperatura L12",
+    "no": "Temperatur L12 er endret",
+    "sv": "Temperatur L12 har ändrats",
+    "pl": "Zmiana: Temperatura L12",
+    "ru": "Изменение: Температура L12",
+    "ko": "온도 L12 변경됨",
+    "ar": "تغيير: درجة الحرارة L12"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l12"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l12",
+      "type": "number",
+      "title": {
+        "en": "Temperature L12",
+        "nl": "Temperatuur L12",
+        "da": "Temperatur L12",
+        "de": "Temperatur L12",
+        "es": "Temperatura L12",
+        "fr": "Température L12",
+        "it": "Temperatura L12",
+        "no": "Temperatur L12",
+        "sv": "Temperatur L12",
+        "pl": "Temperatura L12",
+        "ru": "Температура L12",
+        "ko": "온도 L12",
+        "ar": "درجة الحرارة L12"
+      },
+      "example": 1
+    }
+  ]
+}

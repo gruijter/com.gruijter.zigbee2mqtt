@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 6 changed",
+    "nl": "Energie tarief 6 is gewijzigd",
+    "da": "Energi tarif 6 er ændret",
+    "de": "Energie Tarif 6 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 6",
+    "fr": "A changé : Énergie tarif 6",
+    "it": "Variazione: Energia tariffa 6",
+    "no": "Energi tariff 6 er endret",
+    "sv": "Energi tariff 6 har ändrats",
+    "pl": "Zmiana: Energia taryfa 6",
+    "ru": "Изменение: Энергия тариф 6",
+    "ko": "에너지 요금제 6 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier6"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier6",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 6",
+        "nl": "Energie tarief 6",
+        "da": "Energi tarif 6",
+        "de": "Energie Tarif 6",
+        "es": "Energía tarifa 6",
+        "fr": "Énergie tarif 6",
+        "it": "Energia tariffa 6",
+        "no": "Energi tariff 6",
+        "sv": "Energi tariff 6",
+        "pl": "Energia taryfa 6",
+        "ru": "Энергия тариф 6",
+        "ko": "에너지 요금제 6",
+        "ar": "الطاقة التعريفة 6"
+      },
+      "example": 1
+    }
+  ]
+}

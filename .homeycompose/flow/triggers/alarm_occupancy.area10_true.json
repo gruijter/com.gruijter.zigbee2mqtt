@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 10 Occupancy Detected",
+    "nl": "Gebied 10 Bezetting Gedetecteerd",
+    "da": "Område 10 belægning opdaget",
+    "de": "Bereich 10 Belegung erkannt",
+    "es": "Ocupación en área 10 detectada",
+    "fr": "Occupation de la zone 10 détectée",
+    "it": "Occupazione Area 10 rilevata",
+    "no": "Område 10 belegg oppdaget",
+    "sv": "Område 10 närvaro upptäckt",
+    "pl": "Wykryto obecność w strefie 10",
+    "ru": "Зона 10: обнаружено присутствие",
+    "ko": "구역 10 점유 감지됨",
+    "ar": "تم اكتشاف إشغال المنطقة 10"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area10"
+    }
+  ]
+}

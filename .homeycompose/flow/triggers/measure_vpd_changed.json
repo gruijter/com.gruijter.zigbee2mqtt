@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Vapour pressure deficit changed",
+    "nl": "Dampdrukdeficit is gewijzigd",
+    "da": "Damptryksunderskud er ændret",
+    "de": "Dampfdruckdefizit hat sich geändert",
+    "es": "Ha cambiado: Déficit de presión de vapor",
+    "fr": "A changé : Déficit de pression de vapeur",
+    "it": "Variazione: Deficit di pressione di vapore",
+    "no": "Damptrykksunderskudd er endret",
+    "sv": "Ångtrycksunderskott har ändrats",
+    "pl": "Zmiana: Deficyt prężności pary",
+    "ru": "Изменение: Дефицит давления пара",
+    "ko": "증기압 차 변경됨",
+    "ar": "تغيير: عجز ضغط البخار"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_vpd"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_vpd",
+      "type": "number",
+      "title": {
+        "en": "Vapour pressure deficit",
+        "nl": "Dampdrukdeficit",
+        "da": "Damptryksunderskud",
+        "de": "Dampfdruckdefizit",
+        "es": "Déficit de presión de vapor",
+        "fr": "Déficit de pression de vapeur",
+        "it": "Deficit di pressione di vapore",
+        "no": "Damptrykksunderskudd",
+        "sv": "Ångtrycksunderskott",
+        "pl": "Deficyt prężności pary",
+        "ru": "Дефицит давления пара",
+        "ko": "증기압 차",
+        "ar": "عجز ضغط البخار"
+      },
+      "example": 1
+    }
+  ]
+}

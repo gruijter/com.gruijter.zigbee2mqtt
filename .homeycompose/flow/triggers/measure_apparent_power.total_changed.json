@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Apparent power total changed",
+    "nl": "Schijnbaar vermogen totaal is gewijzigd",
+    "da": "Tilsyneladende effekt total er ændret",
+    "de": "Scheinleistung gesamt hat sich geändert",
+    "es": "Ha cambiado: Potencia aparente total",
+    "fr": "A changé : Puissance apparente totale",
+    "it": "Variazione: Potenza apparente totale",
+    "no": "Tilsynelatende effekt total er endret",
+    "sv": "Skenbar effekt total har ändrats",
+    "pl": "Zmiana: Moc pozorna całkowita",
+    "ru": "Изменение: Полная мощность общая",
+    "ko": "피상 전력 합계 변경됨",
+    "ar": "تغيير: القدرة الظاهرية الإجمالية"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_apparent_power.total"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_apparent_power.total",
+      "type": "number",
+      "title": {
+        "en": "Apparent power total",
+        "nl": "Schijnbaar vermogen totaal",
+        "da": "Tilsyneladende effekt total",
+        "de": "Scheinleistung gesamt",
+        "es": "Potencia aparente total",
+        "fr": "Puissance apparente totale",
+        "it": "Potenza apparente totale",
+        "no": "Tilsynelatende effekt total",
+        "sv": "Skenbar effekt total",
+        "pl": "Moc pozorna całkowita",
+        "ru": "Полная мощность общая",
+        "ko": "피상 전력 합계",
+        "ar": "القدرة الظاهرية الإجمالية"
+      },
+      "example": 1
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 7 Occupancy Cleared",
+    "nl": "Gebied 7 Bezetting Vrij",
+    "da": "Område 7 belægning ryddet",
+    "de": "Bereich 7 Belegung geräumt",
+    "es": "Ocupación en área 7 despejada",
+    "fr": "Occupation de la zone 7 effacée",
+    "it": "Occupazione Area 7 libera",
+    "no": "Område 7 belegg ledig",
+    "sv": "Område 7 närvaro rensad",
+    "pl": "Strefa 7 pusta",
+    "ru": "Зона 7: присутствие не обнаружено",
+    "ko": "구역 7 점유 해제됨",
+    "ar": "تم إخلاء إشغال المنطقة 7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area7"
+    }
+  ]
+}

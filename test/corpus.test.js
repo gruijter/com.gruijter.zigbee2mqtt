@@ -20,9 +20,46 @@ const {
 // The package restricts its exports, so the device modules are loaded by path
 const devicesDir = path.join(__dirname, '..', 'node_modules', 'zigbee-herdsman-converters', 'dist', 'devices');
 
-// Definitions whose exposes are a function of the paired device cannot be materialized without a
-// live zigbee device, so they are counted and skipped rather than silently dropped.
+// Definitions whose exposes are a function of the paired device are called without a device and
+// with a stub one, and the exposes of both are combined. Those that still fail are counted.
 let dynamicExposes = 0;
+
+const stubEndpoint = {
+  ID: 1,
+  inputClusters: [],
+  outputClusters: [],
+  clusters: {},
+  getClusterAttributeValue: () => undefined,
+  supportsInputCluster: () => true,
+  supportsOutputCluster: () => true,
+};
+const stubDevice = {
+  ieeeAddr: '0x0', modelID: '', manufacturerName: '', meta: {}, customClusters: {}, endpoints: [stubEndpoint], getEndpoint: () => stubEndpoint,
+};
+// The ZLinky's exposes depend on the meter mode in its options
+const zlinkyOptions = ['standard', 'legacy'].flatMap((linkyMode) => ['single_phase', 'three_phase']
+  .flatMap((energyPhase) => [false, true].map((production) => ({ linky_mode: linkyMode, energy_phase: energyPhase, production }))));
+
+function materializeExposes(definition) {
+  const optionSets = definition.model === 'ZLinky_TIC' ? zlinkyOptions : [{}];
+  const exposes = new Map();
+  for (const device of [undefined, stubDevice]) {
+    for (const options of optionSets) {
+      try {
+        const result = definition.exposes(device, options);
+        if (Array.isArray(result)) {
+          result.forEach((expose) => {
+            const key = expose.property || expose.name || expose.type;
+            if (!exposes.has(key)) exposes.set(key, expose);
+          });
+        }
+      } catch (error) {
+        // this combination does not work for the definition, another one may
+      }
+    }
+  }
+  return exposes.size > 0 ? [...exposes.values()] : null;
+}
 
 function loadCorpus() {
   const devices = [];
@@ -42,7 +79,8 @@ function loadCorpus() {
       } catch (error) {
         continue;
       }
-      if (!Array.isArray(prepared.exposes)) {
+      const exposes = Array.isArray(prepared.exposes) ? prepared.exposes : materializeExposes(prepared);
+      if (!exposes) {
         dynamicExposes += 1;
         continue;
       }
@@ -55,7 +93,7 @@ function loadCorpus() {
           model: prepared.model,
           vendor: prepared.vendor,
           description: prepared.description,
-          exposes: prepared.exposes,
+          exposes,
           options: prepared.options || [],
         },
       })));
@@ -69,7 +107,7 @@ const corpus = loadCorpus();
 test('the corpus is actually populated', () => {
   // Guards against this whole file silently passing on an empty list after a package upgrade
   assert.ok(corpus.length > 1000, `expected a few thousand devices, got ${corpus.length}`);
-  console.log(`    corpus: ${corpus.length} devices, ${dynamicExposes} skipped (exposes is a function)`);
+  console.log(`    corpus: ${corpus.length} devices, ${dynamicExposes} skipped (exposes could not be materialized)`);
 });
 
 test('mapCapabilities never throws on a real device definition', () => {

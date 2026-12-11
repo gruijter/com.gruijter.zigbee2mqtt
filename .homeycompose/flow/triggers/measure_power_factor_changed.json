@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Power factor changed",
+    "nl": "Arbeidsfactor is gewijzigd",
+    "da": "Effektfaktor er ændret",
+    "de": "Leistungsfaktor hat sich geändert",
+    "es": "Ha cambiado: Factor de potencia",
+    "fr": "A changé : Facteur de puissance",
+    "it": "Variazione: Fattore di potenza",
+    "no": "Effektfaktor er endret",
+    "sv": "Effektfaktor har ändrats",
+    "pl": "Zmiana: Współczynnik mocy",
+    "ru": "Изменение: Коэффициент мощности",
+    "ko": "역률 변경됨",
+    "ar": "تغيير: معامل القدرة"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_power_factor"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_power_factor",
+      "type": "number",
+      "title": {
+        "en": "Power factor",
+        "nl": "Arbeidsfactor",
+        "da": "Effektfaktor",
+        "de": "Leistungsfaktor",
+        "es": "Factor de potencia",
+        "fr": "Facteur de puissance",
+        "it": "Fattore di potenza",
+        "no": "Effektfaktor",
+        "sv": "Effektfaktor",
+        "pl": "Współczynnik mocy",
+        "ru": "Коэффициент мощности",
+        "ko": "역률",
+        "ar": "معامل القدرة"
+      },
+      "example": 1
+    }
+  ]
+}

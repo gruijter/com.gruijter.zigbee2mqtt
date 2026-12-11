@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 9 Occupancy Detected",
+    "nl": "Gebied 9 Bezetting Gedetecteerd",
+    "da": "Område 9 belægning opdaget",
+    "de": "Bereich 9 Belegung erkannt",
+    "es": "Ocupación en área 9 detectada",
+    "fr": "Occupation de la zone 9 détectée",
+    "it": "Occupazione Area 9 rilevata",
+    "no": "Område 9 belegg oppdaget",
+    "sv": "Område 9 närvaro upptäckt",
+    "pl": "Wykryto obecność w strefie 9",
+    "ru": "Зона 9: обнаружено присутствие",
+    "ko": "구역 9 점유 감지됨",
+    "ar": "تم اكتشاف إشغال المنطقة 9"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area9"
+    }
+  ]
+}

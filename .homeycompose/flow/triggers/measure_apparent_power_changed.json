@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Apparent power changed",
+    "nl": "Schijnbaar vermogen is gewijzigd",
+    "da": "Tilsyneladende effekt er ændret",
+    "de": "Scheinleistung hat sich geändert",
+    "es": "Ha cambiado: Potencia aparente",
+    "fr": "A changé : Puissance apparente",
+    "it": "Variazione: Potenza apparente",
+    "no": "Tilsynelatende effekt er endret",
+    "sv": "Skenbar effekt har ändrats",
+    "pl": "Zmiana: Moc pozorna",
+    "ru": "Изменение: Полная мощность",
+    "ko": "피상 전력 변경됨",
+    "ar": "تغيير: القدرة الظاهرية"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_apparent_power"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_apparent_power",
+      "type": "number",
+      "title": {
+        "en": "Apparent power",
+        "nl": "Schijnbaar vermogen",
+        "da": "Tilsyneladende effekt",
+        "de": "Scheinleistung",
+        "es": "Potencia aparente",
+        "fr": "Puissance apparente",
+        "it": "Potenza apparente",
+        "no": "Tilsynelatende effekt",
+        "sv": "Skenbar effekt",
+        "pl": "Moc pozorna",
+        "ru": "Полная мощность",
+        "ko": "피상 전력",
+        "ar": "القدرة الظاهرية"
+      },
+      "example": 1
+    }
+  ]
+}

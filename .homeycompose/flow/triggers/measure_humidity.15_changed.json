@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 15 changed",
+    "nl": "Luchtvochtigheid 15 is gewijzigd",
+    "da": "Luftfugtighed 15 er ændret",
+    "de": "Luftfeuchtigkeit 15 hat sich geändert",
+    "es": "Ha cambiado: Humedad 15",
+    "fr": "A changé : Humidité 15",
+    "it": "Variazione: Umidità 15",
+    "no": "Luftfuktighet 15 er endret",
+    "sv": "Luftfuktighet 15 har ändrats",
+    "pl": "Zmiana: Wilgotność 15",
+    "ru": "Изменение: Влажность 15",
+    "ko": "습도 15 변경됨",
+    "ar": "تغيير: الرطوبة 15"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.15"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.15",
+      "type": "number",
+      "title": {
+        "en": "Humidity 15",
+        "nl": "Luchtvochtigheid 15",
+        "da": "Luftfugtighed 15",
+        "de": "Luftfeuchtigkeit 15",
+        "es": "Humedad 15",
+        "fr": "Humidité 15",
+        "it": "Umidità 15",
+        "no": "Luftfuktighet 15",
+        "sv": "Luftfuktighet 15",
+        "pl": "Wilgotność 15",
+        "ru": "Влажность 15",
+        "ko": "습도 15",
+        "ar": "الرطوبة 15"
+      },
+      "example": 1
+    }
+  ]
+}

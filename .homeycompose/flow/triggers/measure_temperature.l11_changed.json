@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L11 changed",
+    "nl": "Temperatuur L11 is gewijzigd",
+    "da": "Temperatur L11 er ændret",
+    "de": "Temperatur L11 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L11",
+    "fr": "A changé : Température L11",
+    "it": "Variazione: Temperatura L11",
+    "no": "Temperatur L11 er endret",
+    "sv": "Temperatur L11 har ändrats",
+    "pl": "Zmiana: Temperatura L11",
+    "ru": "Изменение: Температура L11",
+    "ko": "온도 L11 변경됨",
+    "ar": "تغيير: درجة الحرارة L11"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l11"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l11",
+      "type": "number",
+      "title": {
+        "en": "Temperature L11",
+        "nl": "Temperatuur L11",
+        "da": "Temperatur L11",
+        "de": "Temperatur L11",
+        "es": "Temperatura L11",
+        "fr": "Température L11",
+        "it": "Temperatura L11",
+        "no": "Temperatur L11",
+        "sv": "Temperatur L11",
+        "pl": "Temperatura L11",
+        "ru": "Температура L11",
+        "ko": "온도 L11",
+        "ar": "درجة الحرارة L11"
+      },
+      "example": 1
+    }
+  ]
+}

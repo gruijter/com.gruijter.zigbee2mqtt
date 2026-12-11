@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 12 changed",
+    "nl": "Luchtvochtigheid 12 is gewijzigd",
+    "da": "Luftfugtighed 12 er ændret",
+    "de": "Luftfeuchtigkeit 12 hat sich geändert",
+    "es": "Ha cambiado: Humedad 12",
+    "fr": "A changé : Humidité 12",
+    "it": "Variazione: Umidità 12",
+    "no": "Luftfuktighet 12 er endret",
+    "sv": "Luftfuktighet 12 har ändrats",
+    "pl": "Zmiana: Wilgotność 12",
+    "ru": "Изменение: Влажность 12",
+    "ko": "습도 12 변경됨",
+    "ar": "تغيير: الرطوبة 12"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.12"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.12",
+      "type": "number",
+      "title": {
+        "en": "Humidity 12",
+        "nl": "Luchtvochtigheid 12",
+        "da": "Luftfugtighed 12",
+        "de": "Luftfeuchtigkeit 12",
+        "es": "Humedad 12",
+        "fr": "Humidité 12",
+        "it": "Umidità 12",
+        "no": "Luftfuktighet 12",
+        "sv": "Luftfuktighet 12",
+        "pl": "Wilgotność 12",
+        "ru": "Влажность 12",
+        "ko": "습도 12",
+        "ar": "الرطوبة 12"
+      },
+      "example": 1
+    }
+  ]
+}

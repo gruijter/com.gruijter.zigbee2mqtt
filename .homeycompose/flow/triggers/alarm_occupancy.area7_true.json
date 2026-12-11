@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 7 Occupancy Detected",
+    "nl": "Gebied 7 Bezetting Gedetecteerd",
+    "da": "Område 7 belægning opdaget",
+    "de": "Bereich 7 Belegung erkannt",
+    "es": "Ocupación en área 7 detectada",
+    "fr": "Occupation de la zone 7 détectée",
+    "it": "Occupazione Area 7 rilevata",
+    "no": "Område 7 belegg oppdaget",
+    "sv": "Område 7 närvaro upptäckt",
+    "pl": "Wykryto obecność w strefie 7",
+    "ru": "Зона 7: обнаружено присутствие",
+    "ko": "구역 7 점유 감지됨",
+    "ar": "تم اكتشاف إشغال المنطقة 7"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area7"
+    }
+  ]
+}

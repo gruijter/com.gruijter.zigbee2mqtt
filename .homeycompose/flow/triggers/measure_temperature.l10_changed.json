@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L10 changed",
+    "nl": "Temperatuur L10 is gewijzigd",
+    "da": "Temperatur L10 er ændret",
+    "de": "Temperatur L10 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L10",
+    "fr": "A changé : Température L10",
+    "it": "Variazione: Temperatura L10",
+    "no": "Temperatur L10 er endret",
+    "sv": "Temperatur L10 har ändrats",
+    "pl": "Zmiana: Temperatura L10",
+    "ru": "Изменение: Температура L10",
+    "ko": "온도 L10 변경됨",
+    "ar": "تغيير: درجة الحرارة L10"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l10"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l10",
+      "type": "number",
+      "title": {
+        "en": "Temperature L10",
+        "nl": "Temperatuur L10",
+        "da": "Temperatur L10",
+        "de": "Temperatur L10",
+        "es": "Temperatura L10",
+        "fr": "Température L10",
+        "it": "Temperatura L10",
+        "no": "Temperatur L10",
+        "sv": "Temperatur L10",
+        "pl": "Temperatura L10",
+        "ru": "Температура L10",
+        "ko": "온도 L10",
+        "ar": "درجة الحرارة L10"
+      },
+      "example": 1
+    }
+  ]
+}

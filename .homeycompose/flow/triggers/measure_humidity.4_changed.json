@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 4 changed",
+    "nl": "Luchtvochtigheid 4 is gewijzigd",
+    "da": "Luftfugtighed 4 er ændret",
+    "de": "Luftfeuchtigkeit 4 hat sich geändert",
+    "es": "Ha cambiado: Humedad 4",
+    "fr": "A changé : Humidité 4",
+    "it": "Variazione: Umidità 4",
+    "no": "Luftfuktighet 4 er endret",
+    "sv": "Luftfuktighet 4 har ändrats",
+    "pl": "Zmiana: Wilgotność 4",
+    "ru": "Изменение: Влажность 4",
+    "ko": "습도 4 변경됨",
+    "ar": "تغيير: الرطوبة 4"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.4"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.4",
+      "type": "number",
+      "title": {
+        "en": "Humidity 4",
+        "nl": "Luchtvochtigheid 4",
+        "da": "Luftfugtighed 4",
+        "de": "Luftfeuchtigkeit 4",
+        "es": "Humedad 4",
+        "fr": "Humidité 4",
+        "it": "Umidità 4",
+        "no": "Luftfuktighet 4",
+        "sv": "Luftfuktighet 4",
+        "pl": "Wilgotność 4",
+        "ru": "Влажность 4",
+        "ko": "습도 4",
+        "ar": "الرطوبة 4"
+      },
+      "example": 1
+    }
+  ]
+}

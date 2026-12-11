@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 9 Occupancy Cleared",
+    "nl": "Gebied 9 Bezetting Vrij",
+    "da": "Område 9 belægning ryddet",
+    "de": "Bereich 9 Belegung geräumt",
+    "es": "Ocupación en área 9 despejada",
+    "fr": "Occupation de la zone 9 effacée",
+    "it": "Occupazione Area 9 libera",
+    "no": "Område 9 belegg ledig",
+    "sv": "Område 9 närvaro rensad",
+    "pl": "Strefa 9 pusta",
+    "ru": "Зона 9: присутствие не обнаружено",
+    "ko": "구역 9 점유 해제됨",
+    "ar": "تم إخلاء إشغال المنطقة 9"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area9"
+    }
+  ]
+}

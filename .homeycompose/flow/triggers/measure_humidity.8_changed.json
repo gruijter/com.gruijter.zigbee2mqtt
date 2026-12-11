@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 8 changed",
+    "nl": "Luchtvochtigheid 8 is gewijzigd",
+    "da": "Luftfugtighed 8 er ændret",
+    "de": "Luftfeuchtigkeit 8 hat sich geändert",
+    "es": "Ha cambiado: Humedad 8",
+    "fr": "A changé : Humidité 8",
+    "it": "Variazione: Umidità 8",
+    "no": "Luftfuktighet 8 er endret",
+    "sv": "Luftfuktighet 8 har ändrats",
+    "pl": "Zmiana: Wilgotność 8",
+    "ru": "Изменение: Влажность 8",
+    "ko": "습도 8 변경됨",
+    "ar": "تغيير: الرطوبة 8"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.8"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.8",
+      "type": "number",
+      "title": {
+        "en": "Humidity 8",
+        "nl": "Luchtvochtigheid 8",
+        "da": "Luftfugtighed 8",
+        "de": "Luftfeuchtigkeit 8",
+        "es": "Humedad 8",
+        "fr": "Humidité 8",
+        "it": "Umidità 8",
+        "no": "Luftfuktighet 8",
+        "sv": "Luftfuktighet 8",
+        "pl": "Wilgotność 8",
+        "ru": "Влажность 8",
+        "ko": "습도 8",
+        "ar": "الرطوبة 8"
+      },
+      "example": 1
+    }
+  ]
+}

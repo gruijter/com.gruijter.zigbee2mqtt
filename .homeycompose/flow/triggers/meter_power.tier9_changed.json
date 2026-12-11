@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 9 changed",
+    "nl": "Energie tarief 9 is gewijzigd",
+    "da": "Energi tarif 9 er ændret",
+    "de": "Energie Tarif 9 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 9",
+    "fr": "A changé : Énergie tarif 9",
+    "it": "Variazione: Energia tariffa 9",
+    "no": "Energi tariff 9 er endret",
+    "sv": "Energi tariff 9 har ändrats",
+    "pl": "Zmiana: Energia taryfa 9",
+    "ru": "Изменение: Энергия тариф 9",
+    "ko": "에너지 요금제 9 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 9"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier9"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier9",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 9",
+        "nl": "Energie tarief 9",
+        "da": "Energi tarif 9",
+        "de": "Energie Tarif 9",
+        "es": "Energía tarifa 9",
+        "fr": "Énergie tarif 9",
+        "it": "Energia tariffa 9",
+        "no": "Energi tariff 9",
+        "sv": "Energi tariff 9",
+        "pl": "Energia taryfa 9",
+        "ru": "Энергия тариф 9",
+        "ko": "에너지 요금제 9",
+        "ar": "الطاقة التعريفة 9"
+      },
+      "example": 1
+    }
+  ]
+}

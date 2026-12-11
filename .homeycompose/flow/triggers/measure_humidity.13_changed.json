@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 13 changed",
+    "nl": "Luchtvochtigheid 13 is gewijzigd",
+    "da": "Luftfugtighed 13 er ændret",
+    "de": "Luftfeuchtigkeit 13 hat sich geändert",
+    "es": "Ha cambiado: Humedad 13",
+    "fr": "A changé : Humidité 13",
+    "it": "Variazione: Umidità 13",
+    "no": "Luftfuktighet 13 er endret",
+    "sv": "Luftfuktighet 13 har ändrats",
+    "pl": "Zmiana: Wilgotność 13",
+    "ru": "Изменение: Влажность 13",
+    "ko": "습도 13 변경됨",
+    "ar": "تغيير: الرطوبة 13"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.13"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.13",
+      "type": "number",
+      "title": {
+        "en": "Humidity 13",
+        "nl": "Luchtvochtigheid 13",
+        "da": "Luftfugtighed 13",
+        "de": "Luftfeuchtigkeit 13",
+        "es": "Humedad 13",
+        "fr": "Humidité 13",
+        "it": "Umidità 13",
+        "no": "Luftfuktighet 13",
+        "sv": "Luftfuktighet 13",
+        "pl": "Wilgotność 13",
+        "ru": "Влажность 13",
+        "ko": "습도 13",
+        "ar": "الرطوبة 13"
+      },
+      "example": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L14 changed",
+    "nl": "Temperatuur L14 is gewijzigd",
+    "da": "Temperatur L14 er ændret",
+    "de": "Temperatur L14 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L14",
+    "fr": "A changé : Température L14",
+    "it": "Variazione: Temperatura L14",
+    "no": "Temperatur L14 er endret",
+    "sv": "Temperatur L14 har ändrats",
+    "pl": "Zmiana: Temperatura L14",
+    "ru": "Изменение: Температура L14",
+    "ko": "온도 L14 변경됨",
+    "ar": "تغيير: درجة الحرارة L14"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l14"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l14",
+      "type": "number",
+      "title": {
+        "en": "Temperature L14",
+        "nl": "Temperatuur L14",
+        "da": "Temperatur L14",
+        "de": "Temperatur L14",
+        "es": "Temperatura L14",
+        "fr": "Température L14",
+        "it": "Temperatura L14",
+        "no": "Temperatur L14",
+        "sv": "Temperatur L14",
+        "pl": "Temperatura L14",
+        "ru": "Температура L14",
+        "ko": "온도 L14",
+        "ar": "درجة الحرارة L14"
+      },
+      "example": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Energy tariff 5 changed",
+    "nl": "Energie tarief 5 is gewijzigd",
+    "da": "Energi tarif 5 er ændret",
+    "de": "Energie Tarif 5 hat sich geändert",
+    "es": "Ha cambiado: Energía tarifa 5",
+    "fr": "A changé : Énergie tarif 5",
+    "it": "Variazione: Energia tariffa 5",
+    "no": "Energi tariff 5 er endret",
+    "sv": "Energi tariff 5 har ändrats",
+    "pl": "Zmiana: Energia taryfa 5",
+    "ru": "Изменение: Энергия тариф 5",
+    "ko": "에너지 요금제 5 변경됨",
+    "ar": "تغيير: الطاقة التعريفة 5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_power.tier5"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_power.tier5",
+      "type": "number",
+      "title": {
+        "en": "Energy tariff 5",
+        "nl": "Energie tarief 5",
+        "da": "Energi tarif 5",
+        "de": "Energie Tarif 5",
+        "es": "Energía tarifa 5",
+        "fr": "Énergie tarif 5",
+        "it": "Energia tariffa 5",
+        "no": "Energi tariff 5",
+        "sv": "Energi tariff 5",
+        "pl": "Energia taryfa 5",
+        "ru": "Энергия тариф 5",
+        "ko": "에너지 요금제 5",
+        "ar": "الطاقة التعريفة 5"
+      },
+      "example": 1
+    }
+  ]
+}

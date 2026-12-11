@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Pressure 2 changed",
+    "nl": "Druk 2 is gewijzigd",
+    "da": "Tryk 2 er ændret",
+    "de": "Druck 2 hat sich geändert",
+    "es": "Ha cambiado: Presión 2",
+    "fr": "A changé : Pression 2",
+    "it": "Variazione: Pressione 2",
+    "no": "Trykk 2 er endret",
+    "sv": "Tryck 2 har ändrats",
+    "pl": "Zmiana: Ciśnienie 2",
+    "ru": "Изменение: Давление 2",
+    "ko": "압력 2 변경됨",
+    "ar": "تغيير: الضغط 2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_pressure.2"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_pressure.2",
+      "type": "number",
+      "title": {
+        "en": "Pressure 2",
+        "nl": "Druk 2",
+        "da": "Tryk 2",
+        "de": "Druck 2",
+        "es": "Presión 2",
+        "fr": "Pression 2",
+        "it": "Pressione 2",
+        "no": "Trykk 2",
+        "sv": "Tryck 2",
+        "pl": "Ciśnienie 2",
+        "ru": "Давление 2",
+        "ko": "압력 2",
+        "ar": "الضغط 2"
+      },
+      "example": 1
+    }
+  ]
+}

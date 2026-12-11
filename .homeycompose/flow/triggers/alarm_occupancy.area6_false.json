@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 6 Occupancy Cleared",
+    "nl": "Gebied 6 Bezetting Vrij",
+    "da": "Område 6 belægning ryddet",
+    "de": "Bereich 6 Belegung geräumt",
+    "es": "Ocupación en área 6 despejada",
+    "fr": "Occupation de la zone 6 effacée",
+    "it": "Occupazione Area 6 libera",
+    "no": "Område 6 belegg ledig",
+    "sv": "Område 6 närvaro rensad",
+    "pl": "Strefa 6 pusta",
+    "ru": "Зона 6: присутствие не обнаружено",
+    "ko": "구역 6 점유 해제됨",
+    "ar": "تم إخلاء إشغال المنطقة 6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area6"
+    }
+  ]
+}

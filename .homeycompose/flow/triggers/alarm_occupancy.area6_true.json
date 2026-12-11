@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 6 Occupancy Detected",
+    "nl": "Gebied 6 Bezetting Gedetecteerd",
+    "da": "Område 6 belægning opdaget",
+    "de": "Bereich 6 Belegung erkannt",
+    "es": "Ocupación en área 6 detectada",
+    "fr": "Occupation de la zone 6 détectée",
+    "it": "Occupazione Area 6 rilevata",
+    "no": "Område 6 belegg oppdaget",
+    "sv": "Område 6 närvaro upptäckt",
+    "pl": "Wykryto obecność w strefie 6",
+    "ru": "Зона 6: обнаружено присутствие",
+    "ko": "구역 6 점유 감지됨",
+    "ar": "تم اكتشاف إشغال المنطقة 6"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area6"
+    }
+  ]
+}

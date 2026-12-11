@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Temperature L3 changed",
+    "nl": "Temperatuur L3 is gewijzigd",
+    "da": "Temperatur L3 er ændret",
+    "de": "Temperatur L3 hat sich geändert",
+    "es": "Ha cambiado: Temperatura L3",
+    "fr": "A changé : Température L3",
+    "it": "Variazione: Temperatura L3",
+    "no": "Temperatur L3 er endret",
+    "sv": "Temperatur L3 har ändrats",
+    "pl": "Zmiana: Temperatura L3",
+    "ru": "Изменение: Температура L3",
+    "ko": "온도 L3 변경됨",
+    "ar": "تغيير: درجة الحرارة L3"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_temperature.l3"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.l3",
+      "type": "number",
+      "title": {
+        "en": "Temperature L3",
+        "nl": "Temperatuur L3",
+        "da": "Temperatur L3",
+        "de": "Temperatur L3",
+        "es": "Temperatura L3",
+        "fr": "Température L3",
+        "it": "Temperatura L3",
+        "no": "Temperatur L3",
+        "sv": "Temperatur L3",
+        "pl": "Temperatura L3",
+        "ru": "Температура L3",
+        "ko": "온도 L3",
+        "ar": "درجة الحرارة L3"
+      },
+      "example": 1
+    }
+  ]
+}

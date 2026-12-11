@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 5 changed",
+    "nl": "Luchtvochtigheid 5 is gewijzigd",
+    "da": "Luftfugtighed 5 er ændret",
+    "de": "Luftfeuchtigkeit 5 hat sich geändert",
+    "es": "Ha cambiado: Humedad 5",
+    "fr": "A changé : Humidité 5",
+    "it": "Variazione: Umidità 5",
+    "no": "Luftfuktighet 5 er endret",
+    "sv": "Luftfuktighet 5 har ändrats",
+    "pl": "Zmiana: Wilgotność 5",
+    "ru": "Изменение: Влажность 5",
+    "ko": "습도 5 변경됨",
+    "ar": "تغيير: الرطوبة 5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.5"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.5",
+      "type": "number",
+      "title": {
+        "en": "Humidity 5",
+        "nl": "Luchtvochtigheid 5",
+        "da": "Luftfugtighed 5",
+        "de": "Luftfeuchtigkeit 5",
+        "es": "Humedad 5",
+        "fr": "Humidité 5",
+        "it": "Umidità 5",
+        "no": "Luftfuktighet 5",
+        "sv": "Luftfuktighet 5",
+        "pl": "Wilgotność 5",
+        "ru": "Влажность 5",
+        "ko": "습도 5",
+        "ar": "الرطوبة 5"
+      },
+      "example": 1
+    }
+  ]
+}

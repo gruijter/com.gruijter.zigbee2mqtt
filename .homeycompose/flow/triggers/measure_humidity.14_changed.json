@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 14 changed",
+    "nl": "Luchtvochtigheid 14 is gewijzigd",
+    "da": "Luftfugtighed 14 er ændret",
+    "de": "Luftfeuchtigkeit 14 hat sich geändert",
+    "es": "Ha cambiado: Humedad 14",
+    "fr": "A changé : Humidité 14",
+    "it": "Variazione: Umidità 14",
+    "no": "Luftfuktighet 14 er endret",
+    "sv": "Luftfuktighet 14 har ändrats",
+    "pl": "Zmiana: Wilgotność 14",
+    "ru": "Изменение: Влажность 14",
+    "ko": "습도 14 변경됨",
+    "ar": "تغيير: الرطوبة 14"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.14"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.14",
+      "type": "number",
+      "title": {
+        "en": "Humidity 14",
+        "nl": "Luchtvochtigheid 14",
+        "da": "Luftfugtighed 14",
+        "de": "Luftfeuchtigkeit 14",
+        "es": "Humedad 14",
+        "fr": "Humidité 14",
+        "it": "Umidità 14",
+        "no": "Luftfuktighet 14",
+        "sv": "Luftfuktighet 14",
+        "pl": "Wilgotność 14",
+        "ru": "Влажность 14",
+        "ko": "습도 14",
+        "ar": "الرطوبة 14"
+      },
+      "example": 1
+    }
+  ]
+}

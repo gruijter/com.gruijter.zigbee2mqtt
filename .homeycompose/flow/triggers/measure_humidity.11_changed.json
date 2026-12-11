@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 11 changed",
+    "nl": "Luchtvochtigheid 11 is gewijzigd",
+    "da": "Luftfugtighed 11 er ændret",
+    "de": "Luftfeuchtigkeit 11 hat sich geändert",
+    "es": "Ha cambiado: Humedad 11",
+    "fr": "A changé : Humidité 11",
+    "it": "Variazione: Umidità 11",
+    "no": "Luftfuktighet 11 er endret",
+    "sv": "Luftfuktighet 11 har ändrats",
+    "pl": "Zmiana: Wilgotność 11",
+    "ru": "Изменение: Влажность 11",
+    "ko": "습도 11 변경됨",
+    "ar": "تغيير: الرطوبة 11"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.11"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.11",
+      "type": "number",
+      "title": {
+        "en": "Humidity 11",
+        "nl": "Luchtvochtigheid 11",
+        "da": "Luftfugtighed 11",
+        "de": "Luftfeuchtigkeit 11",
+        "es": "Humedad 11",
+        "fr": "Humidité 11",
+        "it": "Umidità 11",
+        "no": "Luftfuktighet 11",
+        "sv": "Luftfuktighet 11",
+        "pl": "Wilgotność 11",
+        "ru": "Влажность 11",
+        "ko": "습도 11",
+        "ar": "الرطوبة 11"
+      },
+      "example": 1
+    }
+  ]
+}

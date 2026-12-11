@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Apparent power phase B changed",
+    "nl": "Schijnbaar vermogen fase B is gewijzigd",
+    "da": "Tilsyneladende effekt fase B er ændret",
+    "de": "Scheinleistung Phase B hat sich geändert",
+    "es": "Ha cambiado: Potencia aparente fase B",
+    "fr": "A changé : Puissance apparente phase B",
+    "it": "Variazione: Potenza apparente fase B",
+    "no": "Tilsynelatende effekt fase B er endret",
+    "sv": "Skenbar effekt fas B har ändrats",
+    "pl": "Zmiana: Moc pozorna faza B",
+    "ru": "Изменение: Полная мощность фаза B",
+    "ko": "피상 전력 위상 B 변경됨",
+    "ar": "تغيير: القدرة الظاهرية الطور B"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_apparent_power.b"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_apparent_power.b",
+      "type": "number",
+      "title": {
+        "en": "Apparent power phase B",
+        "nl": "Schijnbaar vermogen fase B",
+        "da": "Tilsyneladende effekt fase B",
+        "de": "Scheinleistung Phase B",
+        "es": "Potencia aparente fase B",
+        "fr": "Puissance apparente phase B",
+        "it": "Potenza apparente fase B",
+        "no": "Tilsynelatende effekt fase B",
+        "sv": "Skenbar effekt fas B",
+        "pl": "Moc pozorna faza B",
+        "ru": "Полная мощность фаза B",
+        "ko": "피상 전력 위상 B",
+        "ar": "القدرة الظاهرية الطور B"
+      },
+      "example": 1
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 5 Occupancy Cleared",
+    "nl": "Gebied 5 Bezetting Vrij",
+    "da": "Område 5 belægning ryddet",
+    "de": "Bereich 5 Belegung geräumt",
+    "es": "Ocupación en área 5 despejada",
+    "fr": "Occupation de la zone 5 effacée",
+    "it": "Occupazione Area 5 libera",
+    "no": "Område 5 belegg ledig",
+    "sv": "Område 5 närvaro rensad",
+    "pl": "Strefa 5 pusta",
+    "ru": "Зона 5: присутствие не обнаружено",
+    "ko": "구역 5 점유 해제됨",
+    "ar": "تم إخلاء إشغال المنطقة 5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area5"
+    }
+  ]
+}

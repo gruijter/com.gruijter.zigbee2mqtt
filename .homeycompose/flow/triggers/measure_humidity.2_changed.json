@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Humidity 2 changed",
+    "nl": "Luchtvochtigheid 2 is gewijzigd",
+    "da": "Luftfugtighed 2 er ændret",
+    "de": "Luftfeuchtigkeit 2 hat sich geändert",
+    "es": "Ha cambiado: Humedad 2",
+    "fr": "A changé : Humidité 2",
+    "it": "Variazione: Umidità 2",
+    "no": "Luftfuktighet 2 er endret",
+    "sv": "Luftfuktighet 2 har ändrats",
+    "pl": "Zmiana: Wilgotność 2",
+    "ru": "Изменение: Влажность 2",
+    "ko": "습도 2 변경됨",
+    "ar": "تغيير: الرطوبة 2"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_humidity.2"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_humidity.2",
+      "type": "number",
+      "title": {
+        "en": "Humidity 2",
+        "nl": "Luchtvochtigheid 2",
+        "da": "Luftfugtighed 2",
+        "de": "Luftfeuchtigkeit 2",
+        "es": "Humedad 2",
+        "fr": "Humidité 2",
+        "it": "Umidità 2",
+        "no": "Luftfuktighet 2",
+        "sv": "Luftfuktighet 2",
+        "pl": "Wilgotność 2",
+        "ru": "Влажность 2",
+        "ko": "습도 2",
+        "ar": "الرطوبة 2"
+      },
+      "example": 1
+    }
+  ]
+}

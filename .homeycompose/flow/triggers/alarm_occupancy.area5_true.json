@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Area 5 Occupancy Detected",
+    "nl": "Gebied 5 Bezetting Gedetecteerd",
+    "da": "Område 5 belægning opdaget",
+    "de": "Bereich 5 Belegung erkannt",
+    "es": "Ocupación en área 5 detectada",
+    "fr": "Occupation de la zone 5 détectée",
+    "it": "Occupazione Area 5 rilevata",
+    "no": "Område 5 belegg oppdaget",
+    "sv": "Område 5 närvaro upptäckt",
+    "pl": "Wykryto obecność w strefie 5",
+    "ru": "Зона 5: обнаружено присутствие",
+    "ko": "구역 5 점유 감지됨",
+    "ar": "تم اكتشاف إشغال المنطقة 5"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=alarm_occupancy.area5"
+    }
+  ]
+}
