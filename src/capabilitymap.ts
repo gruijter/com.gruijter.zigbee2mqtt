@@ -670,7 +670,7 @@ const genericSkipList: RegExp[] = [
 // Read only values without a manual mapping. A setting is settable, so it only gets the flow cards.
 function genericValueEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): CapabilityMapEntry | null {
   if (!isFlowValue(expose, parentType) || !(expose.access & 1) || (expose.access & 2)) return null;
-  if (genericSkipList.some((pattern) => pattern.test(expose.property))) return null;
+  if (genericSkipList.some((pattern) => pattern.test(expose.property.toLowerCase()))) return null;
   const exp = expose as any;
   const suffix = capabilitySuffix(exp.property);
   if (exp.type === 'numeric') {

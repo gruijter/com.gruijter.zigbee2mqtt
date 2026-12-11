@@ -402,6 +402,6 @@ test('a state a group reports is settable, also when its member only exposes sta
 
 test('values on the generic skip list get no capability', () => {
   const text = (property) => ({ type: 'text', name: property, property, access: 1 });
-  const mappings = mapCapabilities(withExposes([text('schedule_monday'), text('pmtsd_from_w100_data'), text('tariff')]));
+  const mappings = mapCapabilities(withExposes([text('schedule_monday'), text('PMTSD_from_W100_Data'), text('tariff')]));
   assert.deepEqual(Object.keys(mappings).filter((p) => p !== 'linkquality' && p !== 'last_seen'), ['tariff']);
 });
