@@ -323,3 +323,24 @@ test('a setting is exposed, so it is never picked up as a discovered property', 
   assert.ok(isExposed(device, 'state'));
   assert.ok(!isExposed(device, 'battery'));
 });
+
+test('preset and system_mode pickers get the device\'s own values', () => {
+  const { deviceEnumValues } = require('../.homeybuild/capabilitymap');
+  const manifest = require('../app.json').capabilities.preset.values;
+  const values = deviceEnumValues('preset', enumExpose('preset', ['manual', 'temporary_manual'], 7), manifest);
+  assert.deepEqual(values.map((v) => v.id), ['manual', 'temporary_manual']);
+  assert.equal(values[0].title.nl, manifest.find((v) => v.id === 'manual').title.nl);
+  assert.deepEqual(values[1].title, { en: 'Temporary manual' });
+  assert.equal(deviceEnumValues('system_mode', enumExpose('system_mode', ['off', 'heat'], 7)).length, 2);
+  assert.equal(deviceEnumValues('sensor', enumExpose('sensor', ['internal'], 7)), undefined);
+});
+
+test('every device-valued enum capability passes the Z2M value through unchanged', () => {
+  const { getCapabilityConverters } = require('../.homeybuild/capabilitymap');
+  for (const property of ['preset', 'system_mode']) {
+    const expose = enumExpose(property, ['x_y'], 7);
+    const converters = getCapabilityConverters(property, expose);
+    assert.deepEqual(converters.z2mToHomey('x_y'), { [property]: 'x_y' }, property);
+    assert.deepEqual(converters.homeyToZ2m({ [property]: 'x_y' }, () => undefined), { [property]: 'x_y' }, property);
+  }
+});

@@ -612,6 +612,34 @@ export function isExposed(device: Z2MDevice, z2mProperty: string): boolean {
   return !!device.definition?.exposes?.some(has);
 }
 
+// Enum capabilities whose picker gets the device's own values. Their mapping passes the value as is.
+const deviceValueCapabilities = ['preset', 'system_mode'];
+
+export interface EnumValue {
+  id: string;
+  title: Record<string, string>;
+}
+
+/**
+ * The device's own values for an enum capability's picker, titled from the manifest where it has the
+ * value. Undefined when the capability keeps its manifest values.
+ */
+export function deviceEnumValues(
+  capability: string,
+  expose: zigbeeHerdsmanConverter.Expose,
+  manifestValues: EnumValue[] = [],
+): EnumValue[] | undefined {
+  const values = (expose as any).values as unknown[];
+  if (expose.type !== 'enum' || !Array.isArray(values) || values.length === 0) return undefined;
+  if (!deviceValueCapabilities.includes(capability.split('.')[0])) return undefined;
+  return values.map((value) => {
+    const id = String(value);
+    const title = manifestValues.find((v) => v.id === id)?.title
+      ?? { en: id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()) };
+    return { id, title };
+  });
+}
+
 export function isPropertySupported(z2mProperty: string): boolean {
   return z2mProperty in capabilityMap;
 }

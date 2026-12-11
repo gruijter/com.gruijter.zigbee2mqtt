@@ -104,6 +104,7 @@ export interface CapabilityOptions {
     min?: number;
     max?: number;
     step?: number;
+    values?: { id: string; title: Record<string, string> }[];
 }
 
 /*------------------------------------------------------------------------*/

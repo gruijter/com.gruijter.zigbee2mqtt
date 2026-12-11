@@ -26,7 +26,7 @@ import Homey from 'homey';
 import crypto from 'crypto';
 import {
   mapCapabilities, getCapabilityConverters, isPropertySupported, capabilityMappingsSignature, mapClassAndIcon,
-  flowEnums, isGenericMapping, FlowEnum, isExposed,
+  flowEnums, isGenericMapping, FlowEnum, isExposed, deviceEnumValues, EnumValue,
 } from '../capabilitymap';
 import legacyClassAndIcon from '../legacyclass';
 import {
@@ -360,6 +360,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         capOptions.max = expose.value_max;
         if (expose.value_step) capOptions.step = expose.value_step;
       }
+      const values = deviceEnumValues(homeyCapability, expose, this.manifestEnumValues(homeyCapability));
+      if (values) capOptions.values = values;
 
       if (Object.keys(capOptions).length > 0) {
         // check if the options changed for this capability
@@ -374,7 +376,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
           || currentCapOptions.duration !== capOptions.duration
           || currentCapOptions.min !== capOptions.min
           || currentCapOptions.max !== capOptions.max
-          || currentCapOptions.step !== capOptions.step) {
+          || currentCapOptions.step !== capOptions.step
+          || JSON.stringify(currentCapOptions.values) !== JSON.stringify(capOptions.values)) {
           if (!optionsChanged) {
             // Only show migrating message on first change
             this.setUnavailable(`${this.zigbee2MqttType} is migrating. Please wait!`).catch(this.error);
@@ -387,6 +390,10 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       }
     }
     if (optionsChanged) this.restartDevice(1000).catch((error) => this.error(error));
+  }
+
+  private manifestEnumValues(capability: string): EnumValue[] {
+    return (this.homey.manifest as any).capabilities?.[capability.split('.')[0]]?.values ?? [];
   }
 
   async setCapability(capability: string, value: any) {
