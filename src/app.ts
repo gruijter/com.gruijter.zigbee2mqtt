@@ -80,16 +80,9 @@ module.exports = class MyApp extends Homey.App {
       if (action.args?.[0]?.filter?.includes('driver_id=bridge')) {
         this.log('setting up Bridge action listener', action.id);
         this.homey.flow.getActionCard(action.id).registerRunListener(async (args) => {
-          try {
-            const method = (args.device as any)[action.id];
-            if (typeof method === 'function') {
-              await method.call(args.device, args.val, 'flow');
-            } else {
-              throw new Error(`Action ${action.id} is not implemented on this device`);
-            }
-          } catch (error) {
-            this.error(error);
-          }
+          const method = (args.device as any)[action.id];
+          if (typeof method !== 'function') throw new Error(`Action ${action.id} is not implemented on this device`);
+          await method.call(args.device, args.val, 'flow');
         });
         return; // Skip device/group registration for bridge actions
       }
@@ -97,23 +90,15 @@ module.exports = class MyApp extends Homey.App {
       // actions for device or group
       this.log('setting up action listener', action.id);
       this.homey.flow.getActionCard(action.id).registerRunListener(async (args) => {
-        try {
-          const device = args.device as Zigbee2MQTTDevice;
-          await device.setCapabilityCommand(action.id, args.val, 'flow');
-        } catch (error) {
-          this.error(error);
-        }
+        const device = args.device as Zigbee2MQTTDevice;
+        await device.setCapabilityCommand(action.id, args.val, 'flow');
       });
     });
 
     // add custom payload action
     this.log('setting up action listener custom_payload_set');
     this.homey.flow.getActionCard('custom_payload_set').registerRunListener(async (args) => {
-      try {
-        await args.device.setCustomPayload(args.val, 'flow');
-      } catch (error) {
-        this.error(error);
-      }
+      await args.device.setCustomPayload(args.val, 'flow');
     });
 
     // Register condition cards
