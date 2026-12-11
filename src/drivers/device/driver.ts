@@ -44,7 +44,7 @@ module.exports = class ZigbeeDeviceDriver extends Zigbee2MQTTDriver {
         const devices: any[] = [];
         bridges.forEach((bridge) => {
           bridge.devices
-            .filter((dev) => dev.definition && dev.definition.exposes)
+            .filter((dev) => dev.definition && dev.definition.exposes && !dev.disabled)
             .forEach((dev) => {
               const capabilityMappings = mapCapabilities(dev);
               const { homeyClass, icon } = mapClassAndIcon(dev);
