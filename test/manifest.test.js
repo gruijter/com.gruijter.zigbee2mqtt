@@ -26,7 +26,7 @@ mappedCaps.delete('x'); // from the color feature check, not a capability
 mappedCaps.add('measure_voltage'); // both come from the dynamic voltage entry
 mappedCaps.add('measure_voltage_mv');
 mappedCaps.add('enum_state'); // from the generic enum mapping
-['measure_value', 'binary_state', 'text_state'].forEach((cap) => mappedCaps.add(cap)); // from the generic value mapping
+['measure_value', 'binary_state', 'text_state', 'measure_reactive_power', 'meter_reactive_energy'].forEach((cap) => mappedCaps.add(cap)); // from the generic value mapping
 // Capabilities of binaryEntry() calls; settable unless the call passes false
 const binaryCalls = [...mapBody.matchAll(/binaryEntry\('([A-Za-z0-9_.]+)'(, false)?\)/g)];
 binaryCalls.forEach((m) => mappedCaps.add(m[1]));

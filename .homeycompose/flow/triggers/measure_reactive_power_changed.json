@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Reactive power changed",
+    "nl": "Blindvermogen is gewijzigd",
+    "da": "Reaktiv effekt er ændret",
+    "de": "Blindleistung hat sich geändert",
+    "es": "Ha cambiado: Potencia reactiva",
+    "fr": "A changé : Puissance réactive",
+    "it": "Variazione: Potenza reattiva",
+    "no": "Reaktiv effekt er endret",
+    "sv": "Reaktiv effekt har ändrats",
+    "pl": "Zmiana: Moc bierna",
+    "ru": "Изменение: Реактивная мощность",
+    "ko": "무효 전력 변경됨",
+    "ar": "تغيير: القدرة غير الفعالة"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=measure_reactive_power"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_reactive_power",
+      "type": "number",
+      "title": {
+        "en": "Reactive power",
+        "nl": "Blindvermogen",
+        "da": "Reaktiv effekt",
+        "de": "Blindleistung",
+        "es": "Potencia reactiva",
+        "fr": "Puissance réactive",
+        "it": "Potenza reattiva",
+        "no": "Reaktiv effekt",
+        "sv": "Reaktiv effekt",
+        "pl": "Moc bierna",
+        "ru": "Реактивная мощность",
+        "ko": "무효 전력",
+        "ar": "القدرة غير الفعالة"
+      },
+      "example": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Reactive energy changed",
+    "nl": "Blindenergie is gewijzigd",
+    "da": "Reaktiv energi er ændret",
+    "de": "Blindenergie hat sich geändert",
+    "es": "Ha cambiado: Energía reactiva",
+    "fr": "A changé : Énergie réactive",
+    "it": "Variazione: Energia reattiva",
+    "no": "Reaktiv energi er endret",
+    "sv": "Reaktiv energi har ändrats",
+    "pl": "Zmiana: Energia bierna",
+    "ru": "Изменение: Реактивная энергия",
+    "ko": "무효 에너지 변경됨",
+    "ar": "تغيير: الطاقة غير الفعالة"
+  },
+  "highlight": true,
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=device|group&capabilities=meter_reactive_energy"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "meter_reactive_energy",
+      "type": "number",
+      "title": {
+        "en": "Reactive energy",
+        "nl": "Blindenergie",
+        "da": "Reaktiv energi",
+        "de": "Blindenergie",
+        "es": "Energía reactiva",
+        "fr": "Énergie réactive",
+        "it": "Energia reattiva",
+        "no": "Reaktiv energi",
+        "sv": "Reaktiv energi",
+        "pl": "Energia bierna",
+        "ru": "Реактивная энергия",
+        "ko": "무효 에너지",
+        "ar": "الطاقة غير الفعالة"
+      },
+      "example": 1
+    }
+  ]
+}

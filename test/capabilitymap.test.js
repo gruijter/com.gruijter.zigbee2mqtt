@@ -373,7 +373,7 @@ test('read only values without a manual mapping get a capability by type and uni
   assert.deepEqual(mappings.energy_a.homeyCapabilities, ['meter_power.energy_a']);
   assert.deepEqual(mappings.water_pressure.homeyCapabilities, ['measure_pressure.water_pressure']);
   assert.deepEqual(mappings.action_user.homeyCapabilities, ['measure_value.action_user']);
-  assert.deepEqual(mappings.water_leak_alarm_1.homeyCapabilities, ['alarm_generic.water_leak_alarm_1']);
+  assert.deepEqual(mappings.water_leak_alarm_1.homeyCapabilities, ['alarm_water.water_leak_alarm_1']);
   assert.deepEqual(mappings.charging.homeyCapabilities, ['binary_state.charging']);
   assert.deepEqual(mappings.tariff.homeyCapabilities, ['text_state.tariff']);
   assert.deepEqual(getCapabilityConverters('energy_a', numeric('energy_a', { unit: 'Wh' })).z2mToHomey(1500), { 'meter_power.energy_a': 1.5 });
@@ -404,4 +404,29 @@ test('values on the generic skip list get no capability', () => {
   const text = (property) => ({ type: 'text', name: property, property, access: 1 });
   const mappings = mapCapabilities(withExposes([text('schedule_monday'), text('PMTSD_from_W100_Data'), text('tariff')]));
   assert.deepEqual(Object.keys(mappings).filter((p) => p !== 'linkquality' && p !== 'last_seen'), ['tariff']);
+});
+
+test('the name refines a unit that can mean several things', () => {
+  const mappings = mapCapabilities(withExposes([
+    numeric('eco2', { unit: 'ppm' }),
+    numeric('carbon_monoxide_level', { unit: 'ppm' }),
+    numeric('tds', { unit: 'ppm' }),
+    numeric('battery2', { unit: '%' }),
+    numeric('fill_percent', { unit: '%' }),
+    numeric('power_reactive', { unit: 'VAR' }),
+    numeric('flow_rate', { unit: 'm³/h' }),
+    binary('sensor_fault', { access: 1, value_on: true, value_off: false }),
+    binary('sos_alarm', { access: 1, value_on: true, value_off: false }),
+  ]));
+  const cap = (property) => mappings[property].homeyCapabilities[0];
+  assert.equal(cap('eco2'), 'measure_co2.eco2');
+  assert.equal(cap('carbon_monoxide_level'), 'measure_co.carbon_monoxide_level');
+  assert.equal(cap('tds'), 'measure_value.tds');
+  assert.equal(cap('battery2'), 'measure_battery.battery2');
+  assert.equal(cap('fill_percent'), 'measure_value.fill_percent');
+  assert.equal(cap('power_reactive'), 'measure_reactive_power.power_reactive');
+  assert.equal(cap('flow_rate'), 'measure_water.flow_rate');
+  assert.equal(cap('sensor_fault'), 'alarm_problem.sensor_fault');
+  assert.equal(cap('sos_alarm'), 'alarm_generic.sos_alarm');
+  assert.deepEqual(getCapabilityConverters('flow_rate', numeric('flow_rate', { unit: 'm³/h' })).z2mToHomey(0.6), { 'measure_water.flow_rate': 10 });
 });

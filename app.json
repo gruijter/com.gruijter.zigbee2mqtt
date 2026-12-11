@@ -4375,6 +4375,54 @@
       },
       {
         "title": {
+          "en": "Reactive power changed",
+          "nl": "Blindvermogen is gewijzigd",
+          "da": "Reaktiv effekt er ændret",
+          "de": "Blindleistung hat sich geändert",
+          "es": "Ha cambiado: Potencia reactiva",
+          "fr": "A changé : Puissance réactive",
+          "it": "Variazione: Potenza reattiva",
+          "no": "Reaktiv effekt er endret",
+          "sv": "Reaktiv effekt har ändrats",
+          "pl": "Zmiana: Moc bierna",
+          "ru": "Изменение: Реактивная мощность",
+          "ko": "무효 전력 변경됨",
+          "ar": "تغيير: القدرة غير الفعالة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=measure_reactive_power"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_reactive_power",
+            "type": "number",
+            "title": {
+              "en": "Reactive power",
+              "nl": "Blindvermogen",
+              "da": "Reaktiv effekt",
+              "de": "Blindleistung",
+              "es": "Potencia reactiva",
+              "fr": "Puissance réactive",
+              "it": "Potenza reattiva",
+              "no": "Reaktiv effekt",
+              "sv": "Reaktiv effekt",
+              "pl": "Moc bierna",
+              "ru": "Реактивная мощность",
+              "ko": "무효 전력",
+              "ar": "القدرة غير الفعالة"
+            },
+            "example": 1
+          }
+        ],
+        "id": "measure_reactive_power_changed"
+      },
+      {
+        "title": {
           "en": "Temperature 1 changed",
           "nl": "Temperatuur 1 is gewijzigd",
           "da": "Temperatur 1 er ændret",
@@ -7204,6 +7252,54 @@
           }
         ],
         "id": "meter_power.tier9_changed"
+      },
+      {
+        "title": {
+          "en": "Reactive energy changed",
+          "nl": "Blindenergie is gewijzigd",
+          "da": "Reaktiv energi er ændret",
+          "de": "Blindenergie hat sich geändert",
+          "es": "Ha cambiado: Energía reactiva",
+          "fr": "A changé : Énergie réactive",
+          "it": "Variazione: Energia reattiva",
+          "no": "Reaktiv energi er endret",
+          "sv": "Reaktiv energi har ändrats",
+          "pl": "Zmiana: Energia bierna",
+          "ru": "Изменение: Реактивная энергия",
+          "ko": "무효 에너지 변경됨",
+          "ar": "تغيير: الطاقة غير الفعالة"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=device|group&capabilities=meter_reactive_energy"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "meter_reactive_energy",
+            "type": "number",
+            "title": {
+              "en": "Reactive energy",
+              "nl": "Blindenergie",
+              "da": "Reaktiv energi",
+              "de": "Blindenergie",
+              "es": "Energía reactiva",
+              "fr": "Énergie réactive",
+              "it": "Energia reattiva",
+              "no": "Reaktiv energi",
+              "sv": "Reaktiv energi",
+              "pl": "Energia bierna",
+              "ru": "Реактивная энергия",
+              "ko": "무효 에너지",
+              "ar": "الطاقة غير الفعالة"
+            },
+            "example": 1
+          }
+        ],
+        "id": "meter_reactive_energy_changed"
       },
       {
         "title": {
@@ -23535,6 +23631,45 @@
       "uiComponent": "sensor",
       "icon": "./assets/measure_power_factor.svg"
     },
+    "measure_reactive_power": {
+      "type": "number",
+      "title": {
+        "en": "Reactive power",
+        "nl": "Blindvermogen",
+        "da": "Reaktiv effekt",
+        "de": "Blindleistung",
+        "es": "Potencia reactiva",
+        "fr": "Puissance réactive",
+        "it": "Potenza reattiva",
+        "no": "Reaktiv effekt",
+        "sv": "Reaktiv effekt",
+        "pl": "Moc bierna",
+        "ru": "Реактивная мощность",
+        "ko": "무효 전력",
+        "ar": "القدرة غير الفعالة"
+      },
+      "units": {
+        "en": "var",
+        "nl": "var",
+        "da": "var",
+        "de": "var",
+        "es": "var",
+        "fr": "var",
+        "it": "var",
+        "no": "var",
+        "sv": "var",
+        "pl": "var",
+        "ru": "var",
+        "ko": "var",
+        "ar": "var"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/measure_reactive_power.svg"
+    },
     "measure_value": {
       "type": "number",
       "title": {
@@ -23875,6 +24010,45 @@
       "setable": false,
       "insights": true,
       "icon": "./assets/meter_offline_devices.svg"
+    },
+    "meter_reactive_energy": {
+      "type": "number",
+      "title": {
+        "en": "Reactive energy",
+        "nl": "Blindenergie",
+        "da": "Reaktiv energi",
+        "de": "Blindenergie",
+        "es": "Energía reactiva",
+        "fr": "Énergie réactive",
+        "it": "Energia reattiva",
+        "no": "Reaktiv energi",
+        "sv": "Reaktiv energi",
+        "pl": "Energia bierna",
+        "ru": "Реактивная энергия",
+        "ko": "무효 에너지",
+        "ar": "الطاقة غير الفعالة"
+      },
+      "units": {
+        "en": "kvarh",
+        "nl": "kvarh",
+        "da": "kvarh",
+        "de": "kvarh",
+        "es": "kvarh",
+        "fr": "kvarh",
+        "it": "kvarh",
+        "no": "kvarh",
+        "sv": "kvarh",
+        "pl": "kvarh",
+        "ru": "kvarh",
+        "ko": "kvarh",
+        "ar": "kvarh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/meter_reactive_energy.svg"
     },
     "meter_strength": {
       "type": "number",

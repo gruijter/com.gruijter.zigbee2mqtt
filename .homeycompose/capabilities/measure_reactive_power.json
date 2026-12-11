@@ -1,0 +1,39 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reactive power",
+    "nl": "Blindvermogen",
+    "da": "Reaktiv effekt",
+    "de": "Blindleistung",
+    "es": "Potencia reactiva",
+    "fr": "Puissance réactive",
+    "it": "Potenza reattiva",
+    "no": "Reaktiv effekt",
+    "sv": "Reaktiv effekt",
+    "pl": "Moc bierna",
+    "ru": "Реактивная мощность",
+    "ko": "무효 전력",
+    "ar": "القدرة غير الفعالة"
+  },
+  "units": {
+    "en": "var",
+    "nl": "var",
+    "da": "var",
+    "de": "var",
+    "es": "var",
+    "fr": "var",
+    "it": "var",
+    "no": "var",
+    "sv": "var",
+    "pl": "var",
+    "ru": "var",
+    "ko": "var",
+    "ar": "var"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "./assets/measure_reactive_power.svg"
+}

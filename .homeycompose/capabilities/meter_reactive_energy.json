@@ -1,0 +1,39 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reactive energy",
+    "nl": "Blindenergie",
+    "da": "Reaktiv energi",
+    "de": "Blindenergie",
+    "es": "Energía reactiva",
+    "fr": "Énergie réactive",
+    "it": "Energia reattiva",
+    "no": "Reaktiv energi",
+    "sv": "Reaktiv energi",
+    "pl": "Energia bierna",
+    "ru": "Реактивная энергия",
+    "ko": "무효 에너지",
+    "ar": "الطاقة غير الفعالة"
+  },
+  "units": {
+    "en": "kvarh",
+    "nl": "kvarh",
+    "da": "kvarh",
+    "de": "kvarh",
+    "es": "kvarh",
+    "fr": "kvarh",
+    "it": "kvarh",
+    "no": "kvarh",
+    "sv": "kvarh",
+    "pl": "kvarh",
+    "ru": "kvarh",
+    "ko": "kvarh",
+    "ar": "kvarh"
+  },
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "./assets/meter_reactive_energy.svg"
+}

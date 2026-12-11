@@ -647,8 +647,44 @@ const unitCapabilities: { [unit: string]: string } = {
   pH: 'measure_ph',
 };
 
-// A read only on/off with one of these words in its name is an alarm, any other one a status
-const alarmWords = /alarm|fault|error|leak|gas|smoke|tamper|fire|overload|warning/;
+// A unit alone can mean several things, e.g. ppm is CO2, CO or VOC. With these words in its name a
+// value gets the Homey capability that fits. The first rule that matches wins.
+const namedNumbers: { name: RegExp, units: string[], capability: string }[] = [
+  { name: /co2/, units: ['ppm'], capability: 'measure_co2' },
+  { name: /carbon_monoxide|^co(_|$)/, units: ['ppm'], capability: 'measure_co' },
+  { name: /tvoc|volatile_organic/, units: ['ppb', 'ppm', 'µg/m³', 'μg/m³', 'mg/m³'], capability: 'measure_tvoc' },
+  { name: /formaldehyd|hcho|ch2o/, units: ['ppb', 'ppm', 'µg/m³', 'μg/m³', 'mg/m³'], capability: 'measure_ch2o' },
+  { name: /^batt/, units: ['%'], capability: 'measure_battery' },
+  { name: /humidity/, units: ['%'], capability: 'measure_humidity' },
+  { name: /moisture/, units: ['%'], capability: 'measure_moisture' },
+  { name: /heating_demand/, units: ['%'], capability: 'measure_heating_demand' },
+  { name: /power_factor/, units: ['%', '-', ''], capability: 'measure_power_factor' },
+  { name: /reactive/, units: ['var', 'VAR', 'VAr', 'kvar', 'kVAr'], capability: 'measure_reactive_power' },
+  { name: /reactive/, units: ['varh', 'VArh', 'kvarh', 'kVArh'], capability: 'meter_reactive_energy' },
+  { name: /flow_rate|water_current/, units: ['L/min', 'L/h', 'm³/h'], capability: 'measure_water' },
+  { name: /water_total|water_consumed$/, units: ['L', 'm³'], capability: 'meter_water' },
+  { name: /^weight/, units: ['g'], capability: 'measure_weight' },
+  { name: /^uv/, units: ['', '-', 'UVI'], capability: 'measure_ultraviolet' },
+  { name: /velocity|speed/, units: ['m/s'], capability: 'measure_speed' },
+];
+
+// A read only on/off with one of these words in its name is that Homey alarm. The first one that
+// matches wins; other alarm words give a generic alarm, anything else a status.
+const namedAlarms: { name: RegExp, capability: string }[] = [
+  { name: /leak|water_sensor|^water$|water_condition/, capability: 'alarm_water' },
+  { name: /smoke/, capability: 'alarm_smoke' },
+  { name: /carbon_monoxide/, capability: 'alarm_co' },
+  { name: /co2/, capability: 'alarm_co2' },
+  { name: /gas/, capability: 'alarm_gas' },
+  { name: /tamper/, capability: 'alarm_tamper' },
+  { name: /battery_low|battery_status/, capability: 'alarm_battery' },
+  { name: /occupancy/, capability: 'alarm_occupancy' },
+  { name: /motion/, capability: 'alarm_motion' },
+  { name: /noise/, capability: 'alarm_noise' },
+  { name: /^heat$|high_temperature/, capability: 'alarm_heat' },
+  { name: /fault|error/, capability: 'alarm_problem' },
+];
+const alarmWords = /alarm|overload|warning|sos/;
 
 // A value the generic mapping and flow cards can use: no setting or diagnostic (Z2M category), not
 // the action of a button (it has its own cards) and not inside a composite, so its value is a top
@@ -673,12 +709,15 @@ function genericValueEntry(expose: zigbeeHerdsmanConverter.Expose, parentType?: 
   if (genericSkipList.some((pattern) => pattern.test(expose.property.toLowerCase()))) return null;
   const exp = expose as any;
   const suffix = capabilitySuffix(exp.property);
+  const name = exp.property.toLowerCase();
   if (exp.type === 'numeric') {
-    const capability = unitCapabilities[exp.unit] ?? 'measure_value';
+    const named = namedNumbers.find((rule) => rule.name.test(name) && rule.units.includes(exp.unit ?? ''));
+    const capability = named?.capability ?? unitCapabilities[exp.unit] ?? 'measure_value';
     return [`${capability}.${suffix}`, (v) => (v === undefined || v === null ? null : Number(v))];
   }
   if (exp.type === 'binary') {
-    const capability = alarmWords.test(exp.property) ? 'alarm_generic' : 'binary_state';
+    const named = namedAlarms.find((rule) => rule.name.test(name));
+    const capability = named?.capability ?? (alarmWords.test(name) ? 'alarm_generic' : 'binary_state');
     return [`${capability}.${suffix}`, (v) => (v === undefined || v === null ? null : v === exp.value_on)];
   }
   return [`text_state.${suffix}`, (v) => (v === undefined || v === null ? null : String(v))];
@@ -794,6 +833,22 @@ const standardUnits: { [capability: string]: StandardUnit } = {
     },
   },
   measure_temperature: { unit: '°C', scales: { '°C': 1, '℃': 1 } },
+  measure_reactive_power: {
+    unit: 'var',
+    scales: {
+      var: 1, VAR: 1, VAr: 1, kvar: 1000, kVAr: 1000,
+    },
+  },
+  meter_reactive_energy: {
+    unit: 'kvarh',
+    scales: {
+      varh: 0.001, VArh: 0.001, kvarh: 1, kVArh: 1,
+    },
+  },
+  measure_water: { unit: 'L/min', scales: { 'L/min': 1, 'L/h': 1 / 60, 'm³/h': 1000 / 60 } },
+  meter_water: { unit: 'm³', scales: { L: 0.001, 'm³': 1 } },
+  measure_ch2o: { unit: 'μg/m³', scales: { 'µg/m³': 1, 'μg/m³': 1, 'mg/m³': 1000 } },
+  measure_tvoc: { unit: 'μg/m³', scales: { 'µg/m³': 1, 'μg/m³': 1, 'mg/m³': 1000 } },
 };
 
 // °F is the one unit that needs an offset as well
