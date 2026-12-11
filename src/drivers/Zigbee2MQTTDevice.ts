@@ -52,15 +52,17 @@ function supportsDurationOption(homeyCapability: string): boolean {
     || DURATION_CAPABILITY_FAMILIES.includes(homeyCapability.split('.')[0]);
 }
 
+export type DeviceStore = {
+  capabilityMappings: CapabilityMappings;
+  storeVersion: number;
+  discoveredProperties?: string[];
+  // Signature of capabilityMappings as stored, so comparing against a freshly mapped definition
+  // does not have to re-serialize the stored mapping on every device list update
+  mappingsSignature?: string;
+};
+
 export default abstract class Zigbee2MQTTDevice extends Homey.Device {
-  store: {
-    capabilityMappings: CapabilityMappings;
-    storeVersion: number;
-    discoveredProperties?: string[];
-    // Signature of capabilityMappings as stored, so comparing against a freshly mapped definition
-    // does not have to re-serialize the stored mapping on every device list update
-    mappingsSignature?: string;
-  };
+  store: DeviceStore;
 
   settings: DeviceSettings;
   bridge: Zigbee2MQTTBridge;
@@ -72,7 +74,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   eventListenerBridgeOffline: ((offline: boolean) => void) | null;
   eventListenerListUpdate: (() => void) | null;
   // Homey event that signals the Zigbee2MQTT device or group list was updated
-  abstract listUpdateEvent: string;
+  abstract listUpdateEvent: 'devicelistupdate' | 'grouplistupdate';
   bridgeOffline: boolean;
   // Maps a listener key to the capabilities it was registered for. Homey drops a capability
   // listener together with the capability, so the registered set has to be remembered rather than
@@ -112,8 +114,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   async onInit() {
     try {
       this.sessionId = crypto.randomBytes(4).toString('hex');
-      this.store = this.getStore();
-      this.settings = this.getSettings();
+      this.store = this.getStore() as DeviceStore;
+      this.settings = this.getSettings() as DeviceSettings;
       await this.connectBridge();
       await this.migrateStore();
       await this.registerHomeyEventListeners();
@@ -205,7 +207,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     // refreshed and the change reported even when the mapping itself cannot be checked yet.
     // Returning early without doing so would unset the same keys again on every list update.
     const finish = () => {
-      if (storeChanged) this.store = this.getStore();
+      if (storeChanged) this.store = this.getStore() as DeviceStore;
       return storeChanged;
     };
 
@@ -250,7 +252,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       // so the next update takes the cheap path. The mapping itself did not change, so this must
       // not report a change to the caller and trigger a pointless migration.
       await this.setStoreValue('mappingsSignature', mappingsSignature);
-      this.store = this.getStore();
+      this.store = this.getStore() as DeviceStore;
     }
 
     return finish();
@@ -326,7 +328,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
         let currentCapOptions: any = {};
         try {
           currentCapOptions = this.getCapabilityOptions(homeyCapability);
-        } catch (error) {
+        } catch {
           this.log(`${this.getName()} has no capability options set for ${homeyCapability}`);
         }
         if (currentCapOptions.units?.en !== capOptions.units?.en
@@ -487,7 +489,7 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
             let info: any = {};
             try {
               info = JSON.parse(message);
-            } catch (e) {
+            } catch {
               // fallback for plain text availability payloads
               if (topic === `${this.deviceTopic}/availability`) {
                 info = { state: message.toString() };

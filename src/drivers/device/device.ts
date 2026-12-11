@@ -26,7 +26,7 @@ import { Z2MDevice } from '../../types';
 import Zigbee2MQTTDevice from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeDevice extends Zigbee2MQTTDevice {
-  listUpdateEvent = 'devicelistupdate';
+  listUpdateEvent = 'devicelistupdate' as const;
   zigbee2MqttType = 'Device';
 
   getDeviceInfo() {

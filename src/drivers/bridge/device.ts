@@ -48,7 +48,7 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
   async onInit() {
     try {
       this.sessionId = crypto.randomBytes(4).toString('hex');
-      this.settings = this.getSettings();
+      this.settings = this.getSettings() as BridgeSettings;
       this.baseTopic = `${this.settings.topic}`; // default zigbee2mqtt
       this.devices = await this.getStoreValue('devices') || [];
       this.groups = await this.getStoreValue('groups') || [];
@@ -138,7 +138,7 @@ export default class Zigbee2MQTTBridge extends Homey.Device {
           let info: any = {};
           try {
             info = JSON.parse(message);
-          } catch (e) {
+          } catch {
             // Ignore JSON parse errors for plain text payloads like 'online' / 'offline'
             if (topic.includes('availability')) {
               info = { state: message.toString() };

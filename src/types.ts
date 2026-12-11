@@ -138,3 +138,12 @@ export interface GroupSettings extends DeviceSettings {
     members: Z2MGroupMember[];
     models: string;
 }
+
+// Events the bridge emits on this.homey for the devices and groups
+declare module 'homey/events' {
+  interface HomeyEventMap {
+    bridgeoffline: [offline: boolean];
+    devicelistupdate: [updated: boolean];
+    grouplistupdate: [updated: boolean];
+  }
+}

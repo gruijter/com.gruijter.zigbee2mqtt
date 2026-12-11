@@ -269,7 +269,7 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
       if (device?.homey?.clock) {
         timeZone = device.homey.clock.getTimezone() || 'UTC';
       }
-    } catch (e) {
+    } catch {
       // fallback to UTC
     }
 
@@ -290,7 +290,7 @@ const capabilityMap: { [key: string]: CapabilityMapEntry } = {
       const min = parts.find((p) => p.type === 'minute')?.value || '00';
 
       return `${dd}-${mm} ${hh}:${min}`;
-    } catch (e) {
+    } catch {
       // Fallback if Intl.DateTimeFormat fails
       const day = date.getDate().toString().padStart(2, '0');
       const month = (date.getMonth() + 1).toString().padStart(2, '0');

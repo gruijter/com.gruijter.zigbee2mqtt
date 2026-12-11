@@ -26,7 +26,7 @@ import { Z2MDevice, Z2MGroup } from '../../types';
 import Zigbee2MQTTDevice from '../Zigbee2MQTTDevice';
 
 module.exports = class ZigbeeGroup extends Zigbee2MQTTDevice {
-  listUpdateEvent = 'grouplistupdate';
+  listUpdateEvent = 'grouplistupdate' as const;
   zigbee2MqttType = 'Group';
 
   getDeviceInfo() {

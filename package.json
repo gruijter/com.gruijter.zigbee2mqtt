@@ -17,21 +17,21 @@
     "lint:fix": "eslint 'src/**/*.{ts,tsx}' --fix"
   },
   "dependencies": {
-    "mqtt": "^5.15.2",
+    "mqtt": "^5.17.0",
     "source-map-support": "^0.5.21"
   },
   "devDependencies": {
-    "@tsconfig/node22": "^22.0.6",
-    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
-    "@types/node": "^22.20.1",
+    "@tsconfig/node22": "^22.0.8",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
+    "@types/node": "^22.20.8",
     "@types/source-map-support": "^0.5.10",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
-    "eslint": "^7.32.0",
-    "eslint-config-athom": "^3.1.5",
-    "eslint-plugin-homey-app": "^1.0.2",
-    "typescript": "^5.9.3",
-    "zigbee-herdsman": "^7.0.6",
-    "zigbee-herdsman-converters": "^25.122.0"
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^8.57.1",
+    "eslint-config-athom": "^4.0.2",
+    "eslint-plugin-homey-app": "^3.0.0",
+    "typescript": "^6.0.3",
+    "zigbee-herdsman": "^11.4.0",
+    "zigbee-herdsman-converters": "^26.141.0"
   }
 }
