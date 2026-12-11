@@ -447,6 +447,11 @@ function collectFromExposes<T extends { property: string }>(
   return items;
 }
 
+// The name of a value in the flow cards, with its channel: the name is the same on every channel
+function flowLabel(expose: any): string {
+  return [expose.label || humanize(expose.name), expose.endpoint ? String(expose.endpoint).toUpperCase() : ''].join(' ').trim();
+}
+
 export interface FlowEnum {
   property: string;
   label: string;
@@ -474,7 +479,7 @@ export function flowEnums(device: Z2MDevice): FlowEnum[] {
     const exp = expose as any;
     return {
       property: exp.property,
-      label: exp.label || humanize(exp.name),
+      label: flowLabel(exp),
       values: exp.values,
       readable: (exp.access & 1) === 1,
       settable: (exp.access & 2) === 2,
@@ -582,15 +587,15 @@ const namedAlarms: { name: RegExp, capability: string }[] = [
 ];
 const alarmWords = /alarm|overload|warning|sos/;
 
-// A value the generic mapping and flow cards can use: no setting or diagnostic (Z2M category), not
-// the action of a button (it has its own cards) and not inside a composite, so its value is a top
-// level property of the state
 // Values that are no use in a capability or a flow card, so the generic mapping skips them
 const genericSkipList: RegExp[] = [
   /^schedule_/, // the weekly schedule of a thermostat, one text per day, e.g. the TV02
   /^pmtsd_from_w100_data$/, // raw data of the Aqara W100
 ];
 
+// A value the generic mapping and flow cards can use: no setting or diagnostic (Z2M category), not
+// the action of a button (it has its own cards) and not inside a composite, so its value is a top
+// level property of the state
 function isFlowValue(expose: zigbeeHerdsmanConverter.Expose, parentType?: string): boolean {
   const exp = expose as any;
   return ['numeric', 'binary', 'text'].includes(exp.type) && !!exp.property && !exp.category
@@ -639,7 +644,7 @@ export function flowValues(device: Z2MDevice): FlowValue[] {
     const exp = expose as any;
     return {
       property: exp.property,
-      label: exp.label || humanize(exp.name),
+      label: flowLabel(exp),
       type: exp.type,
       unit: exp.unit,
       min: exp.value_min,
@@ -784,7 +789,9 @@ export function getCapabilityConverters(z2mProperty: string, expose: zigbeeHerds
   const { caps: homeyCapabilities, z2mToHomey, homeyToZ2m } = resolved;
 
   return {
-    z2mToHomey,
+    // Z2M reports an unknown value as null: it leaves the capability as is, not 0 or false
+    z2mToHomey: (z2mVal, z2mState, device) => (z2mVal === null || z2mVal === undefined
+      ? null : z2mToHomey(z2mVal, z2mState, device)),
     homeyToZ2m: homeyToZ2m
       ? (changedValues: Record<string, any>, getCapValue: (cap: string) => any) => {
         // Merge current values with changed values for capabilities in this group
@@ -799,8 +806,8 @@ export function getCapabilityConverters(z2mProperty: string, expose: zigbeeHerds
 }
 
 // The expose fields the app acts on: the capability mapping itself (name, type, features), the
-// command handling (access, values) and the capability options (unit, name). Everything else that
-// Z2M puts in an expose (description, label, value_min/max/step, category, ...) can change in a
+// command handling (access, values) and the capability options (unit, name, endpoint, range).
+// Everything else that Z2M puts in an expose (description, label, category, ...) can change in a
 // Zigbee2MQTT release without any effect here, so it must not trigger a capability migration.
 function significantExpose(expose: zigbeeHerdsmanConverter.Expose) {
   const exp = expose as any;
@@ -813,6 +820,10 @@ function significantExpose(expose: zigbeeHerdsmanConverter.Expose) {
     values: exp.values,
     value_on: exp.value_on,
     value_off: exp.value_off,
+    value_min: exp.value_min,
+    value_max: exp.value_max,
+    value_step: exp.value_step,
+    endpoint: exp.endpoint,
     features: exp.features?.map((feature: any) => feature.name),
   };
 }
@@ -1079,13 +1090,16 @@ const measurementProperties: [string, string][] = [
   ['power', 'energy_meter.svg'],
 ];
 
-// Measurements a light itself can report. Any other measurement, such as CO2 or PM2.5, makes a
-// device with a light expose a sensor with a status light, not a light.
-const LIGHT_MEASUREMENTS = ['measure_power', 'measure_voltage', 'measure_current', 'measure_linkquality', 'measure_battery', 'measure_temperature.device'];
+// Measurements a light itself can report, with any sub-capability: its energy use, its own state and
+// the generic values. Any other measurement, such as CO2 or PM2.5, makes a device with a light
+// expose a sensor with a status light, not a light.
+const LIGHT_MEASUREMENTS = ['measure_power', 'measure_voltage', 'measure_voltage_mv', 'measure_current', 'measure_linkquality', 'measure_battery', 'measure_value'];
+const LIGHT_TEMPERATURES = ['measure_temperature.device', 'measure_temperature.internal'];
 
 export function measuresSomething(device: Z2MDevice) {
   return Object.values(mapCapabilities(device)).some((mapping) => mapping.homeyCapabilities
-    .some((cap) => cap.startsWith('measure_') && !LIGHT_MEASUREMENTS.includes(cap)));
+    .some((cap) => cap.startsWith('measure_') && !LIGHT_MEASUREMENTS.includes(cap.split('.')[0])
+      && !LIGHT_TEMPERATURES.includes(cap)));
 }
 
 // The properties of the exposes and of their direct features

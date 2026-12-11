@@ -65,6 +65,17 @@ test('a sensor with a status light is not classed as a light', () => {
   assert.deepEqual(mapClassAndIcon(co2), { homeyClass: 'sensor', icon: 'air_quality.svg' });
 });
 
+test('a light that reports its own state or a generic value is still a light', () => {
+  // Inovelli VZM31-SN: a dimmer with its internal temperature and a bind counter
+  const dimmer = device('2-in-1 switch + dimmer', [
+    { type: 'light', features: [{ type: 'binary', name: 'state', property: 'state', access: 7 }] },
+    { type: 'numeric', name: 'internalTemperature', property: 'internalTemperature', access: 1 },
+    { type: 'numeric', name: 'deviceBindNumber', property: 'deviceBindNumber', access: 1 },
+    { type: 'numeric', name: 'voltage', property: 'voltage', unit: 'mV', access: 1 },
+  ]);
+  assert.equal(mapClassAndIcon(dimmer).homeyClass, 'light');
+});
+
 test('a device without a definition falls back to other', () => {
   assert.deepEqual(mapClassAndIcon({}), { homeyClass: 'other', icon: 'icon.svg' });
 });
@@ -72,6 +83,9 @@ test('a device without a definition falls back to other', () => {
 test('the legacy mapping still gives the classes of app version 3.4', () => {
   assert.equal(legacyClassAndIcon(device('TRADFRI on/off switch')).homeyClass, 'sensor');
   assert.equal(legacyClassAndIcon(device('Water leak sensor')).homeyClass, 'other');
+  // A lamp without a keyword in its description was other: version 3.4 did not look at the exposes
+  const lamp = { type: 'light', features: [{ type: 'binary', name: 'state', property: 'state', access: 7 }] };
+  assert.equal(legacyClassAndIcon(device('Ceiling fixture', [lamp])).homeyClass, 'other');
 });
 
 test('every icon the mapping can return exists in both driver asset folders', () => {

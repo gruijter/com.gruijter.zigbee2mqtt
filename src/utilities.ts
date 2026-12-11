@@ -195,10 +195,8 @@ export function remainingSeconds(endTime: number | string | null | undefined, no
 }
 
 /**
- * Zigbee2MQTT sends the full cached state with every report. A report that arrives just after a
- * command, before the device confirmed it, still carries the old value and would undo the command
- * in Homey (and fire its flows). Such a value is skipped when it is unchanged since the previous
- * report and a command for it was sent recently. A changed value always passes, without delay.
+ * Skips an old value that a report just after a command still carries, so it does not undo the
+ * command in Homey. Only an unchanged value with a recent command is skipped.
  */
 export class StaleReportFilter {
   private lastReported = new Map<string, string>();

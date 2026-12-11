@@ -113,10 +113,8 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
   private flowValueCache: { device: Z2MDevice, values: FlowValue[] } | null = null;
   // Identifies this onInit run, so slow work can detect that a restart superseded it
   sessionId: string | null;
-  // Migrations are triggered both by the device list update and by a property discovered in a
-  // status report, which can overlap while Zigbee2MQTT restarts. syncCapabilities works from a
-  // capability snapshot taken before its per-capability waits, so a second run starting midway
-  // would remove and re-add from a stale list and lose the values the first run is restoring.
+  // Runs migrations one at a time: two overlapping runs would work from a stale capability list
+  // and lose the values the first one restores.
   private migrationChain: Promise<unknown> = Promise.resolve();
 
   // Runs fn after any migration that is already in flight for this device has settled
@@ -365,9 +363,13 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
       if (expose.type === 'numeric' && expose.unit) {
         capOptions.units = { en: standardUnit(homeyCapability, expose.unit)?.unit ?? expose.unit };
       }
-      // Manually mapped switches have their titles in the manifest
-      if (expose.name && (!homeyCapability.includes('onoff') || isGenericMapping(property, expose))) {
-        capOptions.title = { en: humanize(expose.name) };
+      // Most manually mapped switches have their titles in the manifest. The channel of a value
+      // is in its title, since the name is the same on every channel: L5, Temperature L2.
+      const isSwitch = homeyCapability.includes('onoff');
+      if (expose.name && (!isSwitch || isGenericMapping(property, expose)
+        || (homeyCapability.includes('.') && !this.manifestTitle(homeyCapability)))) {
+        const endpoint = (expose as any).endpoint ? String((expose as any).endpoint).toUpperCase() : '';
+        capOptions.title = { en: [isSwitch && endpoint ? '' : humanize(expose.name), endpoint].join(' ').trim() };
       }
       // Add duration support for eligible capabilities on devices that support transition
       if (supportsTransition && supportsDurationOption(homeyCapability)) {
@@ -402,6 +404,10 @@ export default abstract class Zigbee2MQTTDevice extends Homey.Device {
     } catch {
       return {};
     }
+  }
+
+  private manifestTitle(capability: string): unknown {
+    return (this.driver.manifest as any).capabilitiesOptions?.[capability]?.title;
   }
 
   private manifestEnumValues(capability: string): EnumValue[] {

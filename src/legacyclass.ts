@@ -25,7 +25,7 @@ along with com.gruijter.zigbee2mqtt.  If not, see <http://www.gnu.org/licenses/>
 // user chose. Remove once all devices have migrated.
 
 import { Z2MDevice } from './types';
-import { exposedProperties, measuresSomething } from './capabilitymap';
+import { exposedProperties } from './capabilitymap';
 
 // Map Z2M device description to Homey class and icon. First hit is chosen.
 // Format: '(part of) description': ['homeyClass', 'iconName']
@@ -122,10 +122,6 @@ export default function legacyClassAndIcon(device: Z2MDevice) {
   // SNZB-04 is described as 'Contact sensor' and the ZY-M100-S_2 as 'Mini human breathe
   // sensor', so keyword-only matching leaves such devices as a class-less 'other' device.
   // Fall back to the exposed properties in that case.
-  if (!descriptionMatched && device.definition?.exposes?.some((expose) => expose.type === 'light')
-    && !measuresSomething(device)) {
-    return { homeyClass: 'light', icon: 'light.svg' };
-  }
   if (!descriptionMatched && device.definition?.exposes) {
     const properties = exposedProperties(device);
     const match = Object.entries(propertyClassIconMap)

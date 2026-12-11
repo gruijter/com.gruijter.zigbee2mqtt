@@ -1,10 +1,8 @@
 {
   "extends": "@tsconfig/node22/tsconfig.json",
   "compilerOptions": {
-    // Homey runs apps in a Node 22 sandbox on every model from firmware v12.9.0 (see the version
-    // table at apps.developer.homey.app/the-basics/app). That is not the Node the core runs on,
-    // which is v12 on a Pro 2019 and v24 on a Pro 2023 - apps do not see it. This app requires
-    // >=12.11.0, so Node 22 is what it runs on everywhere.
+    // Homey runs apps in a Node 22 sandbox on every firmware this app supports, whatever Node the
+    // core itself runs on (apps.developer.homey.app/the-basics/app).
     "outDir": ".homeybuild/",
     "rootDir": "./src",
     "sourceMap": true,

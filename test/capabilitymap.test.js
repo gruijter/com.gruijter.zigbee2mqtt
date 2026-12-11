@@ -146,8 +146,8 @@ const withExpose = (overrides) => ({
 });
 
 test('the signature ignores expose fields the app never reads', () => {
-  const before = withExpose({ description: 'Brightness of this light', value_min: 0, value_max: 254, label: 'Brightness' });
-  const after = withExpose({ description: 'The brightness of this light', value_min: 1, value_max: 254, label: 'Brightness level' });
+  const before = withExpose({ description: 'Brightness of this light', label: 'Brightness' });
+  const after = withExpose({ description: 'The brightness of this light', label: 'Brightness level' });
   assert.equal(capabilityMappingsSignature(before), capabilityMappingsSignature(after),
     'a reworded description must not migrate every device');
 });
@@ -159,6 +159,10 @@ test('the signature changes when something the app acts on changes', () => {
     ['unit', withExpose({ unit: '%' })], // capability options change
     ['type', withExpose({ type: 'enum' })], // command validation changes
     ['name', withExpose({ name: 'brightness_l1' })], // capability title changes
+    ['endpoint', withExpose({ endpoint: 'l1' })], // capability title changes
+    ['value_min', withExpose({ value_min: 1 })], // range check and capability options change
+    ['value_max', withExpose({ value_max: 100 })],
+    ['value_step', withExpose({ value_step: 5 })],
   ];
   changes.forEach(([what, mappings]) => {
     assert.notEqual(capabilityMappingsSignature(base), capabilityMappingsSignature(mappings), what);
@@ -431,4 +435,15 @@ test('the name refines a unit that can mean several things', () => {
   assert.equal(cap('sensor_fault'), 'alarm_problem.sensor_fault');
   assert.equal(cap('sos_alarm'), 'alarm_generic.sos_alarm');
   assert.deepEqual(getCapabilityConverters('flow_rate', numeric('flow_rate', { unit: 'm³/h' })).z2mToHomey(0.6), { 'measure_water.flow_rate': 10 });
+});
+
+test('an unknown value (null) leaves the capability as is', () => {
+  ['temperature', 'humidity', 'contact', 'state'].forEach((property) => {
+    const expose = property === 'contact' || property === 'state'
+      ? { type: 'binary', name: property, property, access: 7, value_on: property === 'state' ? 'ON' : false, value_off: property === 'state' ? 'OFF' : true }
+      : { type: 'numeric', name: property, property, access: 1 };
+    const converters = getCapabilityConverters(property, expose);
+    assert.ok(converters, property);
+    assert.equal(converters.z2mToHomey(null, {}), null, property);
+  });
 });
