@@ -398,6 +398,8 @@ const configAllowList: string[] = [
   'child_lock', // useful in flows
   'state', // some devices mark their main switch as a setting, e.g. the _TZE204_3regm3h6 heater
   'effect', // Aqara T1M RGB effect (#95)
+  'external_temperature', // Aqara W100: set from a flow with another sensor's value
+  'external_humidity', // Aqara W100
 ];
 
 // Define the skip map for specific device models (model name -> capabilities to skip)
