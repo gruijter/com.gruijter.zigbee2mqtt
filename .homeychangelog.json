@@ -1,4 +1,7 @@
 {
+  "4.0.1": {
+    "en": "Aqara W100: external temperature and humidity are back."
+  },
   "4.0.0": {
     "en": "Device class and icon now follow what the device can do. All useful device values are mapped, with generic flow cards. Energy values in Homey's standard units. Pickers show the device's own modes and presets. Number ranges from the device. Devices keep updating after a bridge reconnect. Code refactoring and stability improvements."
   },
